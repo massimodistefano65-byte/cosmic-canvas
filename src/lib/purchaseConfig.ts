@@ -74,9 +74,30 @@ export const glazingOf = (r: Row): "vetro" | "plexiglass" | "" => {
 
 export interface FrameColor { name: string; extra: number; hex: string }
 const HEX: [RegExp, string][] = [
-  [/ner|black/i, "#151515"], [/bianc|white/i, "#f4f2ea"], [/avori|ivory/i, "#efe6cf"], [/argent|silver/i, "#c4c6c8"],
-  [/oro|gold/i, "#c9a94e"], [/rover|quercia|oak|natural/i, "#c49a6c"], [/noce|walnut/i, "#5c3b22"],
-  [/legno|wood/i, "#a77b4f"], [/grig|grey|gray/i, "#8a8a8a"], [/bronz/i, "#8c6b3f"],
+  // Bianchi e Avorio
+  [/bianc|white/i, "#FFFFFF"],
+  [/avori|ivory/i, "#FDFCF0"],
+  // Beige e Tortora
+  [/beige|sabbia|sand/i, "#d8c5a8"],
+  [/tortor|dove/i, "#9e8e82"],
+  // Legni naturali
+  [/betulla|legno chiaro|light wood|chiaro/i, "#edd7b2"],
+  [/rover|quercia|oak|natural|legno naturale/i, "#c49a6c"],
+  [/legno|wood/i, "#b58750"],
+  [/noce|walnut/i, "#5c3b22"],
+  // Marroni
+  [/marrone chiaro|light brown/i, "#a3704c"],
+  [/marron|brown/i, "#6b4423"],
+  // Neri e Antracite
+  [/antracit/i, "#383838"],
+  [/ner|black/i, "#151515"],
+  // Metalli (con finitura satinata/luminosa)
+  [/argent|silver/i, "linear-gradient(135deg, #f0f1f3 0%, #c5c8cc 50%, #e2e4e7 100%)"],
+  [/oro|gold/i, "linear-gradient(135deg, #f6e2a0 0%, #cba035 50%, #faebbe 100%)"],
+  [/bronz/i, "linear-gradient(135deg, #c49660 0%, #8c6032 50%, #d1a570 100%)"],
+  [/rame|copper/i, "linear-gradient(135deg, #d88665 0%, #aa5837 50%, #e29a7c 100%)"],
+  // Grigi
+  [/grig|grey|gray/i, "#8a8a8a"],
 ];
 /** COLORI CORNICE: "Nero, Bianco, Argento +8" */
 export const parseColors = (v?: string): FrameColor[] =>

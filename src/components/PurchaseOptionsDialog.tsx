@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -9,46 +9,92 @@ import { useI18n } from "@/lib/i18n";
 import { useSpamGuard } from "@/hooks/useSpamGuard";
 import PaymentIcons from "@/components/PaymentIcons";
 import {
-  MASTER_ID, TEXTS, fmtCm, fmtNum, fmtSize, formatShape, formatsForShapes, getSupports, glazingOf,
-  isFramed, norm, num, parseColors, parseMat, parseShapes, priceFor, type Row,
+  MASTER_ID,
+  TEXTS,
+  fmtCm,
+  fmtNum,
+  fmtSize,
+  formatShape,
+  formatsForShapes,
+  getSupports,
+  glazingOf,
+  isFramed,
+  norm,
+  num,
+  parseColors,
+  parseMat,
+  parseShapes,
+  priceFor,
+  type Row,
 } from "@/lib/purchaseConfig";
 
 const FORMSPREE_URL = "https://formspree.io/f/xpqyapgb";
 
 interface Props {
-  isOpen: boolean; onClose: () => void; artworkTitle: string;
-  discipline: string; shape?: string; price?: string; slug?: string; isConfigurable?: boolean;
-  preview?: string; squareImage?: string;
+  isOpen: boolean;
+  onClose: () => void;
+  artworkTitle: string;
+  discipline: string;
+  shape?: string;
+  price?: string;
+  slug?: string;
+  isConfigurable?: boolean;
+  preview?: string;
+  squareImage?: string;
 }
 
 type Step = "home" | "format" | "form" | "summary";
-interface Line { label: string; value: string }
-interface Choice { title: string; lines: Line[]; price: number | null; priceText: string; physical: boolean }
+interface Line {
+  label: string;
+  value: string;
+}
+interface Choice {
+  title: string;
+  lines: Line[];
+  price: number | null;
+  priceText: string;
+  physical: boolean;
+}
 
 const font = { fontFamily: "'Raleway', sans-serif" };
 const head = { fontFamily: "'Cormorant Garamond', serif" };
 
-export default function PurchaseOptionsDialog({ isOpen, onClose, artworkTitle, discipline, shape, price, isConfigurable, preview, squareImage }: Props) {
+export default function PurchaseOptionsDialog({
+  isOpen,
+  onClose,
+  artworkTitle,
+  discipline,
+  shape,
+  price,
+  isConfigurable,
+  preview,
+  squareImage,
+}: Props) {
   const { lang } = useI18n();
   const en = lang === "en";
   const t = (it: string, e: string) => (en ? e : it);
   const isPainting = discipline === "painting";
-  const configurable = !!isConfigurable && !isPainting; // dipinti: venduti come nella prima foto
+  const configurable = !!isConfigurable && !isPainting;
 
   const shapes = useMemo(() => parseShapes(shape), [shape]);
   const [shapeSel, setShapeSel] = useState<string>("");
   const activeShapes = shapeSel ? [shapeSel] : shapes;
-  const rows = useMemo(() => formatsForShapes(activeShapes), [activeShapes.join()]);
-  const allRows = useMemo(() => formatsForShapes(shapes), [shapes.join()]);
+  const rows = useMemo(() => formatsForShapes(activeShapes), [activeShapes]);
+  const allRows = useMemo(() => formatsForShapes(shapes), [shapes]);
 
-  const supports = useMemo(() => getSupports().filter((s) => {
-    const id = s["ID SUPPORTO"];
-    if (norm(id) === MASTER_ID) return discipline === "digital-art" && num(s["PREZZO"]) > 0;
-    return allRows.some((r) => priceFor(r, id));
-  }), [allRows, discipline]);
+  const supports = useMemo(
+    () =>
+      getSupports().filter((s) => {
+        const id = s["ID SUPPORTO"];
+        if (norm(id) === MASTER_ID) return discipline === "digital-art" && num(s["PREZZO"]) > 0;
+        return allRows.some((r) => priceFor(r, id));
+      }),
+    [allRows, discipline]
+  );
 
   const minFor = (id: string) => {
-    if (norm(id) === MASTER_ID) return num(getSupports().find((s) => norm(s["ID SUPPORTO"]) === MASTER_ID)?.["PREZZO"]);
+    if (norm(id) === MASTER_ID)
+      return num(getSupports().find((s) => norm(s["ID SUPPORTO"]) === MASTER_ID)?.["PREZZO"]);
     const v = allRows.map((r) => priceFor(r, id)).filter(Boolean);
     return v.length ? Math.min(...v) : 0;
   };
@@ -59,22 +105,52 @@ export default function PurchaseOptionsDialog({ isOpen, onClose, artworkTitle, d
   const [formatId, setFormatId] = useState("");
   const [colorIdx, setColorIdx] = useState(0);
   const [choice, setChoice] = useState<Choice | null>(null);
-  const [f, setF] = useState({ name: "", email: "", phone: "", city: "", zip: "", country: "", notes: "" });
+  
+  // Dati di contatto separati
+  const [f, setF] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    country: "",
+    city: "",
+    zip: "",
+    address: "",
+    notes: "",
+  });
+
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
-  const [infoOpen, setInfoOpen] = useState(true);
+  const [infoOpen, setInfoOpen] = useState(false);
   const guard = useSpamGuard();
+
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
-    setStep("home"); setHistory([]); setSent(false); setError(""); guard.reset();
-    setInfoOpen(typeof window === "undefined" || window.innerHeight > 640);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setStep("home");
+    setHistory([]);
+    setSent(false);
+    setError("");
+    setInfoOpen(false);
+    guard.reset();
   }, [isOpen]);
 
-  const go = (s: Step) => { setHistory((h) => [...h, step]); setStep(s); };
-  const back = () => setHistory((h) => { setStep(h[h.length - 1] ?? "home"); return h.slice(0, -1); });
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [step]);
+
+  const go = (s: Step) => {
+    setHistory((h) => [...h, step]);
+    setStep(s);
+  };
+  const back = () =>
+    setHistory((h) => {
+      setStep(h[h.length - 1] ?? "home");
+      return h.slice(0, -1);
+    });
 
   const support = getSupports().find((s) => s["ID SUPPORTO"] === supportId);
   const isMaster = norm(supportId) === MASTER_ID;
@@ -89,134 +165,328 @@ export default function PurchaseOptionsDialog({ isOpen, onClose, artworkTitle, d
   const showSquare = (shapeSel || shapes[0]) === "QUADRATO" && !!squareImage;
   const thumb = showSquare ? squareImage : preview;
 
+  const sampleFolder = (format?.["FOTO CAMPIONE"] || "").trim();
+  const [availablePhotos, setAvailablePhotos] = useState<{ url: string; label: string }[]>([]);
+  const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
+
+  useEffect(() => {
+    setSelectedPhotoIdx(0);
+    if (step !== "format" || !isFramed(supportId) || !sampleFolder) {
+      setAvailablePhotos([]);
+      return;
+    }
+
+    const baseFolder = `/images/cornici/${encodeURIComponent(sampleFolder)}`;
+    const colorSlug = color?.name ? color.name.toLowerCase().trim().replace(/\s+/g, "-") : "";
+
+    const candidates: { url: string; label: string }[] = [];
+    if (colorSlug) {
+      for (let i = 1; i <= 4; i++) {
+        candidates.push({ url: `${baseFolder}/${colorSlug}-${i}.webp`, label: `${color.name} (${i})` });
+      }
+    }
+    candidates.push({ url: `${baseFolder}/retro.webp`, label: en ? "Frame back" : "Retro cornice" });
+    candidates.push({ url: `${baseFolder}/spigolo.webp`, label: en ? "Corner" : "Spigolo" });
+    candidates.push({ url: `${baseFolder}/profilo.webp`, label: en ? "Profile" : "Profilo" });
+    candidates.push({ url: `${baseFolder}/dettaglio-1.webp`, label: en ? "Detail" : "Dettaglio" });
+
+    let isMounted = true;
+    const found: { url: string; label: string }[] = [];
+    let remaining = candidates.length;
+
+    candidates.forEach((cand) => {
+      const img = new Image();
+      img.onload = () => {
+        if (!isMounted) return;
+        found.push(cand);
+        remaining--;
+        if (remaining === 0) {
+          const sorted = candidates.filter((c) => found.some((f) => f.url === c.url));
+          setAvailablePhotos(sorted);
+        }
+      };
+      img.onerror = () => {
+        if (!isMounted) return;
+        remaining--;
+        if (remaining === 0) {
+          const sorted = candidates.filter((c) => found.some((f) => f.url === c.url));
+          setAvailablePhotos(sorted);
+        }
+      };
+      img.src = cand.url;
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [step, sampleFolder, supportId, color?.name, en]);
+
+  const currentPhoto = availablePhotos[selectedPhotoIdx] || availablePhotos[0];
+
   const detailLines = (r: Row, sid: string): Line[] => {
     const L: Line[] = [];
     const framed = isFramed(sid);
-    L.push({ label: framed ? t("Misura esterna del quadro", "Outer frame size") : t("Misura", "Size"), value: `${fmtNum(num(r["LARGHEZZA"]))} × ${fmtNum(num(r["ALTEZZA"]))} cm` });
+    L.push({
+      label: framed ? t("Misura esterna del quadro", "Outer frame size") : t("Misura del foglio", "Sheet size"),
+      value: `${fmtNum(num(r["LARGHEZZA"]))} × ${fmtNum(num(r["ALTEZZA"]))} cm`,
+    });
     if (framed) {
-      if (r["OPERA VISIBILE"]) L.push({ label: t("Opera visibile (luce)", "Visible artwork (sight size)"), value: fmtSize(r["OPERA VISIBILE"]) });
-      if (fmtCm(r["PROFONDITA CORNICE"])) L.push({ label: t("Profondità", "Depth"), value: fmtCm(r["PROFONDITA CORNICE"]) });
-      if (fmtCm(r["PROFILO FRONTALE"])) L.push({ label: t("Profilo frontale", "Front profile"), value: fmtCm(r["PROFILO FRONTALE"]) });
+      if (r["OPERA VISIBILE"])
+        L.push({ label: t("Opera visibile (luce)", "Visible artwork (sight size)"), value: fmtSize(r["OPERA VISIBILE"]) });
+      if (fmtCm(r["PROFONDITA CORNICE"]))
+        L.push({ label: t("Profondità", "Depth"), value: fmtCm(r["PROFONDITA CORNICE"]) });
+      if (fmtCm(r["PROFILO FRONTALE"]))
+        L.push({ label: t("Profilo frontale", "Front profile"), value: fmtCm(r["PROFILO FRONTALE"]) });
       const g = glazingOf(r);
-      if (g) L.push({ label: t("Protezione", "Glazing"), value: g === "vetro" ? t("Vetro", "Glass") : t("Plexiglass di protezione", "Protective plexiglass") });
+      if (g)
+        L.push({
+          label: t("Protezione", "Glazing"),
+          value: g === "vetro" ? t("Vetro", "Glass") : t("Plexiglass di protezione", "Protective plexiglass"),
+        });
       const m = parseMat(r["PASSEPARTOUT"]);
-      if (m) L.push({ label: "Passepartout", value: m.has ? `${t("Sì", "Yes")}${m.color ? ` · ${m.color}` : ""}` : t("No, a giorno", "No, float mounted") });
+      if (m)
+        L.push({
+          label: "Passepartout",
+          value: m.has ? `${t("Sì", "Yes")}${m.color ? ` · ${m.color}` : ""}` : t("No, a giorno", "No, float mounted"),
+        });
     }
     return L;
   };
 
   const openSupport = (id: string) => {
-    setSupportId(id); setColorIdx(0);
-    if (norm(id) !== MASTER_ID) setFormatId(rows.find((r) => priceFor(r, id))?.["ID FORMATO"] || allRows.find((r) => priceFor(r, id))?.["ID FORMATO"] || "");
+    setSupportId(id);
+    setColorIdx(0);
+    setSelectedPhotoIdx(0);
+    if (norm(id) !== MASTER_ID) {
+      setFormatId(
+        rows.find((r) => priceFor(r, id))?.["ID FORMATO"] ||
+          allRows.find((r) => priceFor(r, id))?.["ID FORMATO"] ||
+          ""
+      );
+    }
     go("format");
   };
 
   const confirmFormat = () => {
     const lines: Line[] = isMaster ? [] : format ? detailLines(format, supportId) : [];
-    if (color) lines.push({ label: t("Colore cornice", "Frame colour"), value: `${color.name}${color.extra ? ` (+${eur(color.extra)})` : ""}` });
-    if (shapes.length > 1) lines.unshift({ label: t("Forma", "Shape"), value: (shapeSel || shapes[0]) === "QUADRATO" ? t("Quadrata", "Square") : t("Rettangolare", "Rectangular") });
-    setChoice({ title: supName(support), lines, price: total, priceText: eur(total), physical: !isMaster });
+    if (color)
+      lines.push({
+        label: t("Colore cornice", "Frame colour"),
+        value: `${color.name}${color.extra ? ` (+${eur(color.extra)})` : ""}`,
+      });
+    if (shapes.length > 1)
+      lines.unshift({
+        label: t("Forma", "Shape"),
+        value: (shapeSel || shapes[0]) === "QUADRATO" ? t("Quadrata", "Square") : t("Rettangolare", "Rectangular"),
+      });
+    setChoice({
+      title: supName(support),
+      lines,
+      price: total,
+      priceText: eur(total),
+      physical: !isMaster,
+    });
     go("form");
   };
 
   const toSummary = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) { setError(t("Inserire un indirizzo email valido.", "Please enter a valid email address.")); return; }
-    setError(""); go("summary");
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) {
+      setError(t("Inserire un indirizzo email valido.", "Please enter a valid email address."));
+      return;
+    }
+    setError("");
+    go("summary");
   };
 
-  const contactLines = (): Line[] => ([
-    { label: "Email", value: f.email }, { label: t("Nome", "Name"), value: f.name }, { label: t("Telefono", "Phone"), value: f.phone },
-    { label: t("Città", "City"), value: f.city }, { label: t("CAP", "Postal code"), value: f.zip }, { label: t("Nazione", "Country"), value: f.country },
-    { label: t("Note", "Notes"), value: f.notes },
-  ].filter((l) => l.value.trim()));
+  const contactLines = (): Line[] =>
+    [
+      { label: "Email", value: f.email },
+      { label: t("Nome", "Name"), value: f.name },
+      { label: t("Telefono", "Phone"), value: f.phone },
+      { label: t("Nazione", "Country"), value: f.country },
+      { label: t("Città", "City"), value: f.city },
+      { label: t("CAP", "Postal code"), value: f.zip },
+      { label: t("Indirizzo", "Address"), value: f.address },
+      { label: t("Note", "Notes"), value: f.notes },
+    ].filter((l) => l.value.trim());
 
   const downloadPdf = () => {
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     let y = 22;
-    doc.setFont("times", "normal"); doc.setFontSize(20); doc.text("Massimo Di Stefano", 20, y); y += 8;
-    doc.setFontSize(10); doc.text(t("Riepilogo richiesta di preventivo", "Quote request summary") + " · " + new Date().toLocaleDateString(en ? "en-GB" : "it-IT"), 20, y); y += 12;
-    doc.setFontSize(15); doc.text(artworkTitle, 20, y); y += 8;
-    doc.setFontSize(11); doc.text(choice?.title || "", 20, y); y += 8;
+    doc.setFont("times", "normal");
+    doc.setFontSize(20);
+    doc.text("Massimo Di Stefano", 20, y);
+    y += 8;
     doc.setFontSize(10);
-    [...(choice?.lines || []), { label: t("Prezzo indicato (spedizione esclusa)", "Listed price (shipping excluded)"), value: choice?.priceText || "" }, ...contactLines()]
-      .forEach((l) => { doc.splitTextToSize(`${l.label}: ${l.value}`, 170).forEach((s: string) => { doc.text(s, 20, y); y += 5.5; }); });
+    doc.text(
+      t("Riepilogo richiesta di preventivo", "Quote request summary") +
+        " · " +
+        new Date().toLocaleDateString(en ? "en-GB" : "it-IT"),
+      20,
+      y
+    );
+    y += 12;
+    doc.setFontSize(15);
+    doc.text(artworkTitle, 20, y);
+    y += 8;
+    doc.setFontSize(11);
+    doc.text(choice?.title || "", 20, y);
+    y += 8;
+    doc.setFontSize(10);
+    [
+      ...(choice?.lines || []),
+      {
+        label: t("Prezzo indicato (spedizione esclusa)", "Listed price (shipping excluded)"),
+        value: choice?.priceText || "",
+      },
+      ...contactLines(),
+    ].forEach((l) => {
+      doc.splitTextToSize(`${l.label}: ${l.value}`, 170).forEach((s: string) => {
+        doc.text(s, 20, y);
+        y += 5.5;
+      });
+    });
     y += 6;
     doc.setFontSize(9);
     [TEXTS.intro, ...TEXTS.infoBox[en ? "en" : "it"].map((x) => ({ it: x, en: x }))].forEach((p) => {
-      doc.splitTextToSize(en ? p.en : p.it, 170).forEach((s: string) => { doc.text(s, 20, y); y += 4.6; }); y += 2;
+      doc.splitTextToSize(en ? p.en : p.it, 170).forEach((s: string) => {
+        doc.text(s, 20, y);
+        y += 4.6;
+      });
+      y += 2;
     });
-    doc.text(t("Condizioni di vendita e recesso: massimodistefano.com/condizioni-vendita", "Terms of Sale & Returns: massimodistefano.com/condizioni-vendita"), 20, y + 2);
+    doc.text(
+      t(
+        "Condizioni di vendita e recesso: massimodistefano.com/condizioni-vendita",
+        "Terms of Sale & Returns: massimodistefano.com/condizioni-vendita"
+      ),
+      20,
+      y + 2
+    );
     doc.text("arte@massimodistefano.com", 20, y + 7);
     doc.save(`richiesta-${artworkTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.pdf`);
   };
 
   const send = async () => {
-    if (guard.isBot()) { setSent(true); return; } // bot: finta conferma, nessun invio
-    setSending(true); setError("");
+    if (guard.isBot()) {
+      setSent(true);
+      return;
+    }
+    setSending(true);
+    setError("");
     try {
       const res = await fetch(FORMSPREE_URL, {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: `Richiesta preventivo: ${artworkTitle}`, _replyto: f.email, opera: artworkTitle, disciplina: discipline,
-          scelta: choice?.title, dettagli: choice?.lines.map((l) => `${l.label}: ${l.value}`).join(" | "), prezzo_indicato: choice?.priceText,
-          email: f.email, nome: f.name, telefono: f.phone, citta: f.city, cap: f.zip, nazione: f.country, note: f.notes, lingua: lang,
+          _subject: `Richiesta preventivo: ${artworkTitle}`,
+          _replyto: f.email,
+          opera: artworkTitle,
+          disciplina: discipline,
+          scelta: choice?.title,
+          dettagli: choice?.lines.map((l) => `${l.label}: ${l.value}`).join(" | "),
+          prezzo_indicato: choice?.priceText,
+          email: f.email,
+          nome: f.name,
+          telefono: f.phone,
+          nazione: f.country,
+          citta: f.city,
+          cap: f.zip,
+          indirizzo: f.address,
+          note: f.notes,
+          lingua: lang,
         }),
       });
       if (!res.ok) throw new Error();
       setSent(true);
-    } catch { setError(t("Invio non riuscito. Riprovare oppure scrivere a arte@massimodistefano.com.", "Sending failed. Please try again or write to arte@massimodistefano.com.")); }
-    finally { setSending(false); }
+    } catch {
+      setError(
+        t(
+          "Invio non riuscito. Riprovare oppure scrivere a arte@massimodistefano.com.",
+          "Sending failed. Please try again or write to arte@massimodistefano.com."
+        )
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
-  const chip = (active: boolean) =>
-    `px-3 py-2 rounded border text-[12px] text-left transition-colors duration-300 ${
-      active ? "border-[#2b2820] bg-[#2b2820] text-[#FDFCF0]" : "border-[#D4BE96] text-[#4a473e] hover:border-[#2b2820]"}`;
-  const label = "text-[9px] tracking-[0.25em] uppercase text-[#4a473e]/80 mb-2";
-  const input = "bg-white/60 border-[#D4BE96] text-[#2b2820]";
-  const primary = "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-[#2b2820] text-[#FDFCF0] hover:opacity-90 text-[11px] tracking-[0.3em] uppercase disabled:opacity-50";
-  const secondary = "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-[#2b2820] text-[#2b2820] hover:bg-[#2b2820]/5 text-[11px] tracking-[0.3em] uppercase";
+  const label = "text-[10px] tracking-[0.25em] uppercase text-black/80 font-bold mb-2";
+  const input = "bg-white border-[#D4BE96] text-black focus:border-black";
+  const primary =
+    "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-black text-[#FDFCF0] hover:bg-neutral-800 text-[11px] tracking-[0.3em] font-bold uppercase disabled:opacity-50 transition-colors shadow-sm cursor-pointer";
+  const secondary =
+    "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-black text-black hover:bg-black/10 text-[11px] tracking-[0.3em] font-bold uppercase transition-colors cursor-pointer";
 
   const Block = ({ title, desc, from, onClick }: { title: string; desc?: string; from?: string; onClick: () => void }) => (
-    <button type="button" onClick={onClick}
-      className="w-full flex items-center gap-3 p-4 rounded border border-[#D4BE96] hover:border-[#2b2820] text-left transition-colors duration-300">
-      <div className="flex-1">
-        <p className="text-lg text-[#2b2820]" style={head}>{title}</p>
-        {desc && <p className="text-[12px] text-[#4a473e]/80 leading-snug">{desc}</p>}
+    <button
+      type="button"
+      onClick={onClick}
+      className="w-full flex items-center justify-between gap-3 p-4 rounded border border-[#D4BE96] hover:border-black bg-white/60 hover:bg-white text-left transition-all duration-200 shadow-sm cursor-pointer group"
+    >
+      <div className="flex-1 pr-2">
+        <p className="text-lg sm:text-xl text-black font-bold tracking-tight">
+          {title}
+        </p>
+        {desc && <p className="text-[12.5px] text-[#2b2820] leading-snug mt-1 font-medium">{desc}</p>}
       </div>
-      {from && <span className="text-[12px] text-[#2b2820] whitespace-nowrap">{from}</span>}
-      <ChevronRight size={16} className="text-[#D4BE96]" />
+      <div className="flex items-center gap-2 flex-shrink-0">
+        {from && <span className="text-[13.5px] font-bold text-black whitespace-nowrap">{from}</span>}
+        <ChevronRight size={18} className="text-black/80 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
+      </div>
     </button>
   );
 
   const crumbs = [t("Supporto", "Support"), t("Formato", "Size"), t("Dati", "Details"), t("Riepilogo", "Summary")];
   const stepIdx = { home: 0, format: 1, form: 2, summary: 3 }[step];
   const Crumbs = () => (
-    <div className="flex items-center justify-between gap-2">
-      <button type="button" onClick={back} className="inline-flex items-center gap-1 text-[11px] tracking-[0.2em] uppercase text-[#4a473e] hover:text-[#2b2820]">
-        <ArrowLeft size={13} /> {t("Indietro", "Back")}
+    <div className="flex items-center justify-between gap-2 pb-1">
+      <button
+        type="button"
+        onClick={back}
+        className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] font-bold uppercase text-black hover:opacity-75 cursor-pointer"
+      >
+        <ArrowLeft size={14} /> {t("Indietro", "Back")}
       </button>
-      <span className="text-[9px] tracking-[0.2em] uppercase text-[#4a473e]/60">{crumbs.slice(0, stepIdx + 1).join(" › ")}</span>
+      <span className="text-[10px] tracking-[0.2em] uppercase text-black/60 font-semibold">
+        {crumbs.slice(0, stepIdx + 1).join(" › ")}
+      </span>
     </div>
   );
 
   const Lines = ({ lines }: { lines: Line[] }) => (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[12px]">
-      {lines.map((l) => (<div key={l.label} className="contents"><dt className="text-[#4a473e]/75">{l.label}</dt><dd className="text-[#2b2820]">{l.value}</dd></div>))}
+    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+      {lines.map((l) => (
+        <div key={l.label} className="contents">
+          <dt className="text-[#2b2820] font-medium">{l.label}</dt>
+          <dd className="text-black font-bold">{l.value}</dd>
+        </div>
+      ))}
     </dl>
   );
 
   const InfoBox = () => (
-    <div className="rounded border border-[#D4BE96]/80 bg-white/40">
-      <button type="button" onClick={() => setInfoOpen((o) => !o)} className="w-full flex items-center justify-between px-4 py-2.5 text-[10px] tracking-[0.25em] uppercase text-[#2b2820]">
-        {t("Tempi, spedizione e pagamento", "Timing, shipping and payment")}
-        <ChevronDown size={14} className={`transition-transform ${infoOpen ? "rotate-180" : ""}`} />
+    <div className="rounded border border-[#D4BE96] bg-white/50">
+      <button
+        type="button"
+        onClick={() => setInfoOpen((o) => !o)}
+        className="w-full flex items-center justify-between px-4 py-3 text-[11px] tracking-[0.25em] font-bold uppercase text-black cursor-pointer"
+      >
+        <span>{t("Tempi, spedizione e pagamento", "Timing, shipping and payment")}</span>
+        <ChevronDown size={15} className={`transition-transform duration-200 text-black ${infoOpen ? "rotate-180" : ""}`} />
       </button>
       {infoOpen && (
-        <div className="px-4 pb-3 space-y-1.5 text-[11.5px] leading-relaxed">
-          {TEXTS.infoBox[en ? "en" : "it"].map((p) => <p key={p}>{p}</p>)}
-          <PaymentIcons className="pt-1" />
-          <Link to="/condizioni-vendita" onClick={onClose} className="inline-block pt-1 text-[11px] underline underline-offset-2 text-[#2b2820]">
+        <div className="px-4 pb-3.5 space-y-2 text-[12.5px] leading-relaxed text-black border-t border-[#D4BE96]/60 pt-2.5">
+          {TEXTS.infoBox[en ? "en" : "it"].map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <PaymentIcons className="pt-1.5" />
+          <Link
+            to="/condizioni-vendita"
+            onClick={onClose}
+            className="inline-block pt-1 text-[11.5px] underline underline-offset-2 font-bold text-black"
+          >
             {t("Condizioni di vendita e recesso", "Terms of Sale & Returns")}
           </Link>
         </div>
@@ -226,191 +496,524 @@ export default function PurchaseOptionsDialog({ isOpen, onClose, artworkTitle, d
 
   const paintingDesc = t(
     "Venduta esattamente come appare nella prima foto della galleria: se è visibile una cornice di presentazione, è inclusa nel prezzo; se l'opera è presentata senza cornice (ad es. su tavola), viene venduta così.",
-    "Sold exactly as shown in the first gallery photo: if a presentation frame is visible it is included in the price; if the work is shown unframed (e.g. on panel) it is sold that way.");
-  const fixedPrice = num(price);
+    "Sold exactly as shown in the first gallery photo: if a presentation frame is shown, it is included in the price; if shown without frame, it is sold as shown."
+  );
+  const fixedPrice = price && num(price) > 0 ? num(price) : null;
 
   return (
     <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto border-[#D4BE96] text-[#4a473e]" style={{ background: "#FDFCF0" }}>
-        <DialogHeader>
+      <DialogContent
+        ref={scrollRef}
+        className="max-w-2xl md:max-w-4xl max-h-[90vh] overflow-y-auto border-[#D4BE96] text-black p-5 sm:p-7 shadow-2xl transition-all"
+        style={{ background: "#FDFCF0" }}
+      >
+        <DialogHeader className="pr-6">
           <div className="flex items-center gap-3">
-            {thumb && <img src={thumb} alt={artworkTitle} className="w-14 h-14 object-cover rounded-sm border border-[#D4BE96]/70" />}
-            <DialogTitle className="text-2xl font-light text-[#2b2820] text-left" style={head}>{artworkTitle}</DialogTitle>
+            {thumb && (
+              <img
+                src={thumb}
+                alt={artworkTitle}
+                className="w-14 h-14 object-cover rounded border border-[#D4BE96]/80 flex-shrink-0"
+              />
+            )}
+            <DialogTitle className="text-2xl font-bold text-black text-left leading-tight" style={head}>
+              {artworkTitle}
+            </DialogTitle>
           </div>
         </DialogHeader>
 
         <div style={font} className="space-y-4">
           {sent ? (
             <div className="py-6 space-y-4 text-center">
-              <p className="text-sm text-[#2b2820] leading-relaxed">{en ? TEXTS.sent.en : TEXTS.sent.it}</p>
-              <button type="button" onClick={downloadPdf} className={secondary}><Download size={13} /> {t("Scarica il riepilogo PDF", "Download PDF summary")}</button>
+              <p className="text-base text-black font-medium leading-relaxed">{en ? TEXTS.sent.en : TEXTS.sent.it}</p>
+              <button type="button" onClick={downloadPdf} className={secondary}>
+                <Download size={14} /> {t("Scarica il riepilogo PDF", "Download PDF summary")}
+              </button>
             </div>
           ) : step === "home" ? (
-            <>
-              <p className="text-[12.5px] leading-relaxed">{en ? TEXTS.intro.en : TEXTS.intro.it}</p>
-              <InfoBox />
-              <p className={label}>{isPainting ? t("Opzioni disponibili", "Available options") : t("Scelta del supporto", "Choose the support")}</p>
-              <div className="space-y-2">
-                {isPainting && (
-                  <Block title={t("Opera originale, così come appare", "Original artwork, as shown")} desc={paintingDesc}
-                    from={fixedPrice ? eur(fixedPrice) : undefined}
-                    onClick={() => { setChoice({ title: t("Opera originale, come nella prima foto", "Original artwork, as in the first photo"), lines: [], price: fixedPrice || null, priceText: fixedPrice ? eur(fixedPrice) : t("Su preventivo", "On quote"), physical: true }); go("form"); }} />
-                )}
-                {isPainting && (
-                  <Block title={t("Cornice diversa", "Different frame")}
-                    desc={t("Una cornice diversa da quella mostrata può essere richiesta separatamente: descriverla nelle note per ricevere un preventivo dedicato.", "A frame other than the one shown can be requested separately: describe it in the notes to receive a dedicated quote.")}
-                    onClick={() => { setChoice({ title: t("Opera originale + richiesta cornice diversa", "Original artwork + different frame request"), lines: [], price: null, priceText: t("Su preventivo", "On quote"), physical: true }); go("form"); }} />
-                )}
-                {configurable && supports.map((s) => {
-                  const min = minFor(s["ID SUPPORTO"]);
-                  const desc = t(s["DESCRIZIONE IT"] || "", s["DESCRIZIONE EN"] || s["DESCRIZIONE IT"] || "");
-                  return (
-                    <Block key={s["ID SUPPORTO"]} title={supName(s)} desc={desc ? desc.split(". ")[0].replace(/\.$/, "") + "." : undefined}
-                      from={min ? `${norm(s["ID SUPPORTO"]) === MASTER_ID ? "" : t("da ", "from ")}${eur(min)}` : undefined}
-                      onClick={() => openSupport(s["ID SUPPORTO"])} />
-                  );
-                })}
-                {!isPainting && !configurable && (
-                  <Block title={t("Richiesta informazioni", "Information request")} desc={t("Richiesta di disponibilità e prezzo per quest'opera.", "Request availability and price for this work.")}
-                    onClick={() => { setChoice({ title: t("Richiesta informazioni", "Information request"), lines: [], price: null, priceText: t("Su richiesta", "On request"), physical: true }); go("form"); }} />
-                )}
-              </div>
-            </>
-          ) : step === "format" && support ? (
-            <>
-              <Crumbs />
-              <p className="text-xl text-[#2b2820]" style={head}>{supName(support)}</p>
+            <div className="space-y-4">
+              <p className="text-[13px] leading-relaxed text-black font-normal">{en ? TEXTS.intro.en : TEXTS.intro.it}</p>
 
-              {!isMaster && shapes.length > 1 && (
+              {/* 1. SCELTA DEL SUPPORTO */}
+              <div className="space-y-2.5">
+                <p className={label}>{isPainting ? t("Opzioni disponibili", "Available options") : t("Scelta del supporto", "Choose the support")}</p>
+                <div className="space-y-2.5">
+                  {isPainting && (
+                    <Block
+                      title={t("Opera originale, così come appare", "Original artwork, as shown")}
+                      desc={paintingDesc}
+                      from={fixedPrice ? eur(fixedPrice) : undefined}
+                      onClick={() => {
+                        setChoice({
+                          title: t("Opera originale, come nella prima foto", "Original artwork, as in the first photo"),
+                          lines: [],
+                          price: fixedPrice || null,
+                          priceText: fixedPrice ? eur(fixedPrice) : t("Su preventivo", "On quote"),
+                          physical: true,
+                        });
+                        go("form");
+                      }}
+                    />
+                  )}
+                  {isPainting && (
+                    <Block
+                      title={t("Cornice diversa", "Different frame")}
+                      desc={t(
+                        "Una cornice diversa da quella mostrata può essere richiesta separatamente: descriverla nelle note per ricevere un preventivo dedicato.",
+                        "A frame other than the one shown can be requested separately: describe it in the notes to receive a dedicated quote."
+                      )}
+                      onClick={() => {
+                        setChoice({
+                          title: t("Opera originale + richiesta cornice diversa", "Original artwork + different frame request"),
+                          lines: [],
+                          price: null,
+                          priceText: t("Su preventivo", "On quote"),
+                          physical: true,
+                        });
+                        go("form");
+                      }}
+                    />
+                  )}
+                  {configurable &&
+                    supports.map((s) => {
+                      const min = minFor(s["ID SUPPORTO"]);
+                      const desc = t(s["DESCRIZIONE IT"] || "", s["DESCRIZIONE EN"] || s["DESCRIZIONE IT"] || "");
+                      return (
+                        <Block
+                          key={s["ID SUPPORTO"]}
+                          title={supName(s)}
+                          desc={desc ? desc.split(". ")[0].replace(/\.$/, "") + "." : undefined}
+                          from={min ? `${norm(s["ID SUPPORTO"]) === MASTER_ID ? "" : t("da ", "from ")}${eur(min)}` : undefined}
+                          onClick={() => openSupport(s["ID SUPPORTO"])}
+                        />
+                      );
+                    })}
+                  {!isPainting && !configurable && (
+                    <Block
+                      title={t("Richiesta informazioni", "Information request")}
+                      desc={t("Richiesta di disponibilità e prezzo per quest'opera.", "Request availability and price for this work.")}
+                      onClick={() => {
+                        setChoice({
+                          title: t("Richiesta informazioni", "Information request"),
+                          lines: [],
+                          price: null,
+                          priceText: t("Su richiesta", "On request"),
+                          physical: true,
+                        });
+                        go("form");
+                      }}
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* 2. TEMPI, SPEDIZIONE E PAGAMENTO */}
+              <div className="pt-1">
+                <InfoBox />
+              </div>
+            </div>
+          ) : step === "format" ? (
+            <div className="space-y-4">
+              <Crumbs />
+              <p className="text-2xl font-bold text-black" style={head}>
+                {supName(support)}
+              </p>
+
+              {shapes.length > 1 && (
                 <div>
                   <p className={label}>{t("Forma", "Shape")}</p>
                   <div className="flex gap-2">
-                    {shapes.map((s) => (
-                      <button key={s} type="button" className={chip((shapeSel || shapes[0]) === s)}
-                        onClick={() => { setShapeSel(s); setFormatId(formatsForShapes([s]).find((r) => priceFor(r, supportId))?.["ID FORMATO"] || ""); }}>
-                        {s === "QUADRATO" ? t("Quadrata", "Square") : s === "RETTANGOLARE" ? t("Rettangolare", "Rectangular") : s.charAt(0) + s.slice(1).toLowerCase()}
-                      </button>
-                    ))}
-                  </div>
-                  {(shapeSel || shapes[0]) === "QUADRATO" && (
-                    <p className="text-[10.5px] mt-1.5 text-[#4a473e]/80">{t("Versione quadrata: ritaglio dell'opera approvato dall'artista, visibile nell'anteprima.", "Square version: a crop of the artwork approved by the artist, shown in the preview.")}</p>
-                  )}
-                </div>
-              )}
-
-              {!isMaster && (
-                sizeRows.length ? (
-                  <div>
-                    <p className={label}>{t("Formato", "Size")}</p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      {sizeRows.map((r) => (
-                        <button type="button" key={r["ID FORMATO"]} className={chip(r["ID FORMATO"] === format?.["ID FORMATO"])} onClick={() => { setFormatId(r["ID FORMATO"]); setColorIdx(0); }}>
-                          {fmtNum(num(r["LARGHEZZA"]))} × {fmtNum(num(r["ALTEZZA"]))} cm<br /><span className="opacity-75 text-[11px]">{eur(priceFor(r, supportId))}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : <p className="text-[12px]">{t("Nessun formato disponibile per questa forma.", "No size available for this shape.")}</p>
-              )}
-
-              {format && !isMaster && (
-                <div className="rounded border border-[#D4BE96]/70 p-3 space-y-2">
-                  <Lines lines={detailLines(format, supportId)} />
-                  {format["DESCRIZIONE CORNICE E STAMPA"] && <p className="text-[11.5px] leading-relaxed pt-1">{format["DESCRIZIONE CORNICE E STAMPA"]}</p>}
-                </div>
-              )}
-
-              {colors.length > 0 && (
-                <div>
-                  <p className={label}>{t("Colore cornice", "Frame colour")}</p>
-                  <div className="flex flex-wrap gap-3">
-                    {colors.map((c, i) => {
-                      const active = colors.length > 1 && i === colorIdx;
-                      const Tag = colors.length > 1 ? "button" : "div";
+                    {shapes.map((s) => {
+                      const active = (shapeSel || shapes[0]) === s;
                       return (
-                        <Tag key={c.name} type={colors.length > 1 ? "button" : undefined} onClick={colors.length > 1 ? () => setColorIdx(i) : undefined}
-                          title={c.name} className="flex flex-col items-center gap-1 w-16">
-                          <span className={`w-8 h-8 rounded-full border ${active ? "ring-2 ring-offset-2 ring-[#2b2820] ring-offset-[#FDFCF0]" : ""}`} style={{ background: c.hex, borderColor: "#00000033" }} />
-                          <span className="text-[10.5px] text-center leading-tight text-[#2b2820]">{c.name}{c.extra ? <><br />+{eur(c.extra)}</> : null}</span>
-                        </Tag>
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => {
+                            setShapeSel(s);
+                            setFormatId("");
+                          }}
+                          className={`px-3.5 py-2 rounded text-[12.5px] font-bold transition-all cursor-pointer ${
+                            active
+                              ? "bg-white border-2 border-black text-black shadow-sm"
+                              : "bg-white/60 border border-[#D4BE96] text-black hover:border-black"
+                          }`}
+                        >
+                          {formatShape(s, en)}
+                        </button>
                       );
                     })}
                   </div>
-                  {colors.length === 1 && <p className="text-[10.5px] mt-1 text-[#4a473e]/75">{t("Unica finitura disponibile per questa cornice.", "Only finish available for this frame.")}</p>}
                 </div>
               )}
 
-              <div className="space-y-2 text-[12px] leading-relaxed">
-                <p className={label}>{t("Scheda tecnica", "Technical sheet")}</p>
-                {t(support["DESCRIZIONE IT"] || "", support["DESCRIZIONE EN"] || "") && <p>{t(support["DESCRIZIONE IT"] || "", support["DESCRIZIONE EN"] || support["DESCRIZIONE IT"] || "")}</p>}
-                {isMaster ? (
-                  <p className="text-[11px]">{t("Esemplare unico: dopo la vendita l'opera viene ritirata definitivamente dal commercio e non viene più stampata. Il file viene inviato solo dopo il pagamento; licenza d'uso personale, diritti d'autore riservati all'artista.",
-                    "Unique edition: after the sale the work is permanently withdrawn and never printed again. The file is sent only after payment; personal-use licence, copyright reserved to the artist.")}</p>
-                ) : t(support["IMBALLAGGIO IT"] || "", support["IMBALLAGGIO EN"] || "") ? (
-                  <p><span className="text-[#4a473e]/75">{t("Imballaggio", "Packaging")}: </span>{t(support["IMBALLAGGIO IT"] || "", support["IMBALLAGGIO EN"] || support["IMBALLAGGIO IT"] || "")}</p>
-                ) : null}
+              {isMaster ? (
+                <div className="rounded border border-[#D4BE96] p-4 bg-white/50 space-y-2">
+                  <p className="text-xl font-bold text-black" style={head}>
+                    {supName(support)}
+                  </p>
+                  <p className="text-[13px] text-black leading-relaxed">
+                    {t(support?.["DESCRIZIONE IT"], support?.["DESCRIZIONE EN"])}
+                  </p>
+                  <p className="text-2xl font-bold text-black pt-1">{eur(total)}</p>
+                </div>
+              ) : (
+                /* LAYOUT PULITO A 2 COLONNE: ZERO RIPETIZIONI */
+                <div className="space-y-5">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+                    
+                    {/* COLONNA SINISTRA: Solo Formati e Scelta Colore (Super compatto) */}
+                    <div className="space-y-4 md:col-span-7">
+                      <div>
+                        <p className={label}>{t("Formati disponibili", "Available sizes")}</p>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                          {sizeRows.map((r) => {
+                            const fid = r["ID FORMATO"];
+                            const p = priceFor(r, supportId);
+                            const active = (format?.["ID FORMATO"] || sizeRows[0]?.["ID FORMATO"]) === fid;
+                            const w = fmtNum(num(r["LARGHEZZA"]));
+                            const h = fmtNum(num(r["ALTEZZA"]));
+                            return (
+                              <button
+                                key={fid}
+                                type="button"
+                                onClick={() => {
+                                  setFormatId(fid);
+                                  setColorIdx(0);
+                                  setSelectedPhotoIdx(0);
+                                }}
+                                className={`p-3 rounded text-left transition-all cursor-pointer ${
+                                  active
+                                    ? "bg-white border-2 border-black shadow-md ring-1 ring-black/20"
+                                    : "bg-white/60 border border-[#D4BE96] hover:border-black"
+                                }`}
+                              >
+                                <span className="block text-[13px] font-bold text-black">
+                                  {w && h ? `${w} × ${h} cm` : fid}
+                                </span>
+                                <span className="block text-[12.5px] font-extrabold text-black mt-1">
+                                  {eur(p)}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {colors.length > 0 && (
+                        <div>
+                          <p className={label}>{t("Colore cornice", "Frame colour")}</p>
+                          <div className="flex flex-wrap gap-2.5">
+                            {colors.map((c, i) => {
+                              const active = colorIdx === i;
+                              return (
+                                <button
+                                  key={c.name}
+                                  type="button"
+                                  onClick={() => {
+                                    setColorIdx(i);
+                                    setSelectedPhotoIdx(0);
+                                  }}
+                                  className={`flex items-center gap-2 px-3 py-1.5 rounded transition-all cursor-pointer ${
+                                    active
+                                      ? "bg-white border-2 border-black shadow-sm"
+                                      : "bg-white/60 border border-[#D4BE96] hover:border-black"
+                                  }`}
+                                >
+                                  <span
+                                    className="w-3.5 h-3.5 rounded-full border border-black/30 flex-shrink-0"
+                                    style={{ backgroundColor: c.hex }}
+                                  />
+                                  <span className="text-[12.5px] font-bold text-black">{c.name}</span>
+                                  {c.extra ? <span className="text-[11px] font-medium text-black/80">+{eur(c.extra)}</span> : null}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* COLONNA DESTRA: Foto Campionario + Caratteristiche Tecniche + Materiale Cornice dall'Excel */}
+                    <div className="space-y-4 md:col-span-5">
+                      {isFramed(supportId) && (
+                        <div className="rounded border border-[#D4BE96] p-3.5 bg-white/50 space-y-2.5">
+                          <p className="text-[10.5px] tracking-[0.25em] uppercase font-bold text-black">
+                            {t("Campione fotografico cornice", "Frame sample photo")}
+                          </p>
+
+                          {availablePhotos.length > 0 ? (
+                            <div className="space-y-2.5">
+                              <div className="rounded overflow-hidden border border-[#D4BE96] bg-neutral-900/5 p-2 flex items-center justify-center min-h-[220px] max-h-[300px]">
+                                <img
+                                  src={currentPhoto?.url}
+                                  alt={currentPhoto?.label}
+                                  className="max-h-[280px] w-auto max-w-full object-contain mx-auto"
+                                />
+                              </div>
+
+                              {availablePhotos.length > 1 && (
+                                <div className="flex gap-2 overflow-x-auto pb-1 pt-0.5">
+                                  {availablePhotos.map((p, idx) => {
+                                    const isSel = idx === selectedPhotoIdx;
+                                    return (
+                                      <button
+                                        key={p.url}
+                                        type="button"
+                                        onClick={() => setSelectedPhotoIdx(idx)}
+                                        className={`flex-shrink-0 w-16 h-14 rounded overflow-hidden border-2 transition-all p-0.5 bg-white cursor-pointer ${
+                                          isSel
+                                            ? "border-black ring-2 ring-black/30 shadow-sm"
+                                            : "border-[#D4BE96]/70 opacity-70 hover:opacity-100 hover:border-black"
+                                        }`}
+                                        title={p.label}
+                                      >
+                                        <img src={p.url} alt={p.label} className="w-full h-full object-cover rounded-sm" />
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-3 p-3 rounded border border-dashed border-[#D4BE96] bg-white/40 text-[12px] text-black">
+                              {thumb && (
+                                <img
+                                  src={thumb}
+                                  alt={artworkTitle}
+                                  className="w-12 h-12 object-cover rounded border border-[#D4BE96]/70 flex-shrink-0"
+                                />
+                              )}
+                              <p className="leading-relaxed">
+                                {t(
+                                  "Campione reale in allestimento fotografico.",
+                                  "Real frame sample in photography setup."
+                                )}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Box Caratteristiche Tecniche (Solo Misure Oggettive) */}
+                      <div className="rounded border border-[#D4BE96] p-3.5 bg-white/50 space-y-2">
+                        <p className="text-[10.5px] tracking-[0.25em] uppercase font-bold text-black">
+                          {t("Caratteristiche tecniche", "Technical specifications")}
+                        </p>
+                        {format && <Lines lines={detailLines(format, supportId)} />}
+                      </div>
+
+                      {/* Box UNICO per Materiale e Finitura Cornice (Preso direttamente dal tuo Excel) */}
+                      {format?.["DESCRIZIONE CORNICE E STAMPA"] && String(format["DESCRIZIONE CORNICE E STAMPA"]).trim() && (
+                        <div className="rounded border border-[#D4BE96] p-3.5 bg-white/60 space-y-1.5 shadow-sm">
+                          <p className="text-[10.5px] tracking-[0.25em] uppercase font-bold text-black">
+                            {t("Materiale e lavorazione cornice", "Frame material & craftsmanship")}
+                          </p>
+                          <p className="text-[12px] text-black leading-relaxed font-medium">
+                            {String(format["DESCRIZIONE CORNICE E STAMPA"]).trim()}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* FASCIA INFERIORE: Totale e Pulsante d'Azione */}
+                  <div className="border-t border-[#D4BE96] pt-3.5 space-y-3">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-[11.5px] tracking-[0.2em] font-bold uppercase text-black">
+                        {t("Totale indicato (spedizione esclusa)", "Listed price (shipping excluded)")}
+                      </span>
+                      <span className="text-2xl font-bold text-black" style={head}>
+                        {eur(total)}
+                      </span>
+                    </div>
+
+                    <button type="button" onClick={confirmFormat} className={primary}>
+                      {t("Configura e richiedi preventivo", "Configure and request a quote")}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : step === "form" ? (
+            /* MODULO DATI DI CONTATTO */
+            <form onSubmit={toSummary} className="space-y-4">
+              {/* TRAPPOLA INVISIBILE ANTI-SPAM (HONEYPOT BOT TRAP) */}
+              <input {...guard.trapProps} />
+
+              <Crumbs />
+              <div>
+                <p className="text-xl font-bold text-black" style={head}>
+                  {choice?.title}
+                </p>
+                <p className="text-base font-bold text-black mt-0.5">{choice?.priceText}</p>
+              </div>
+              <p className="text-[12.5px] text-black">
+                {t(
+                  "Inserisci i tuoi recapiti per ricevere il preventivo completo di spese di spedizione personalizzate. Nessun pagamento anticipato.",
+                  "Enter your details to receive a full quote including custom shipping. No advance payment."
+                )}
+              </p>
+
+              {/* RIGA 1: Email e Nome */}
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
+                    Email *
+                  </label>
+                  <Input
+                    type="email"
+                    required
+                    value={f.email}
+                    onChange={(e) => setF({ ...f, email: e.target.value })}
+                    className={input}
+                    placeholder="tua@email.com"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
+                    {t("Nome e Cognome", "Full name")}
+                  </label>
+                  <Input
+                    value={f.name}
+                    onChange={(e) => setF({ ...f, name: e.target.value })}
+                    className={input}
+                    placeholder={t("Mario Rossi", "John Doe")}
+                  />
+                </div>
               </div>
 
-              <div className="flex items-baseline justify-between border-y border-[#D4BE96]/60 py-3">
-                <span className="text-[11px] tracking-[0.2em] uppercase">{t("Prezzo", "Price")}</span>
-                <span className="text-3xl text-[#2b2820]" style={head}>{eur(total)}</span>
+              {/* RIGA 2: Telefono e Nazione */}
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
+                    {t("Telefono", "Phone")}
+                  </label>
+                  <Input
+                    value={f.phone}
+                    onChange={(e) => setF({ ...f, phone: e.target.value })}
+                    className={input}
+                    placeholder="+39 …"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
+                    {t("Nazione", "Country")}
+                  </label>
+                  <Input
+                    value={f.country}
+                    onChange={(e) => setF({ ...f, country: e.target.value })}
+                    className={input}
+                    placeholder={t("Italia, Francia, Germania…", "Italy, France, Germany…")}
+                  />
+                </div>
               </div>
-              {!isMaster && <p className="text-[10.5px] -mt-2 text-[#4a473e]/75">{t("Spedizione esclusa, indicata nel preventivo in base alla destinazione.", "Shipping excluded, stated in the quote according to destination.")}</p>}
-              <button type="button" className={primary} disabled={!isMaster && !format} onClick={confirmFormat}>{t("Continua", "Continue")}</button>
-            </>
-          ) : step === "form" ? (
-            <form onSubmit={toSummary} className="space-y-4" noValidate>
-              <Crumbs />
-              <div className="flex items-baseline justify-between gap-4 border-y border-[#D4BE96]/60 py-3">
-                <span className="text-[12px]">{choice?.title}</span>
-                <span className="text-xl text-[#2b2820] whitespace-nowrap" style={head}>{choice?.priceText}</span>
+
+              {/* RIGA 3: Città, CAP e Indirizzo civico */}
+              <div className="grid sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
+                    {t("Città", "City")}
+                  </label>
+                  <Input
+                    value={f.city}
+                    onChange={(e) => setF({ ...f, city: e.target.value })}
+                    className={input}
+                    placeholder={t("Roma", "Paris")}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
+                    {t("CAP", "Postal code")}
+                  </label>
+                  <Input
+                    value={f.zip}
+                    onChange={(e) => setF({ ...f, zip: e.target.value })}
+                    className={input}
+                    placeholder="00100"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
+                    {t("Indirizzo (Via e n.)", "Street address")}
+                  </label>
+                  <Input
+                    value={f.address}
+                    onChange={(e) => setF({ ...f, address: e.target.value })}
+                    className={input}
+                    placeholder={t("Via Roma 10", "10 High Street")}
+                  />
+                </div>
               </div>
-              <p className={label}>{t("Dati per il preventivo", "Details for the quote")}</p>
-              <input {...guard.trapProps} />
-              <div className="grid sm:grid-cols-2 gap-2">
-                <Input className={`sm:col-span-2 ${input}`} type="email" required placeholder={t("Email (obbligatoria) *", "Email (required) *")} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
-                <Input className={input} placeholder={t("Nome (facoltativo)", "First name (optional)")} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-                <Input className={input} type="tel" placeholder={t("Telefono (facoltativo)", "Phone (optional)")} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
-                {choice?.physical && <>
-                  <Input className={input} placeholder={t("Città (facoltativa)", "City (optional)")} value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} />
-                  <Input className={input} placeholder={t("CAP (facoltativo)", "Postal code (optional)")} value={f.zip} onChange={(e) => setF({ ...f, zip: e.target.value })} />
-                  <Input className={`sm:col-span-2 ${input}`} placeholder={t("Nazione (facoltativa)", "Country (optional)")} value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })} />
-                </>}
+
+              {/* RIGA 4: Note */}
+              <div>
+                <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
+                  {t("Note o richieste particolari", "Notes or special requests")}
+                </label>
+                <Textarea
+                  rows={3}
+                  value={f.notes}
+                  onChange={(e) => setF({ ...f, notes: e.target.value })}
+                  className={input}
+                  placeholder={t("Es. tempi desiderati, dedica, richiesta cornice personalizzata…", "E.g. preferred timing, dedication, custom frame…")}
+                />
               </div>
-              {choice?.physical && <p className="text-[10.5px] -mt-2 text-[#4a473e]/80">{t("Città, CAP e nazione sono facoltativi, ma velocizzano il preventivo della spedizione.", "City, postal code and country are optional, but speed up the shipping quote.")}</p>}
-              <Textarea className={input} rows={2} placeholder={t("Note (facoltative)", "Notes (optional)")} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
-              <p className="text-[10.5px] leading-relaxed text-[#4a473e]/80">
-                {en ? TEXTS.privacy.en : TEXTS.privacy.it}{" "}
-                <Link to="/privacy-policy" onClick={onClose} className="underline underline-offset-2">Privacy Policy</Link>
+
+              {error && <p className="text-[12.5px] font-bold text-destructive">{error}</p>}
+
+              <p className="text-[11px] text-black">
+                {t("Trattamento dati personali secondo la ", "Personal data processed according to ")}{" "}
+                <Link to="/privacy-policy" onClick={onClose} className="underline underline-offset-2 font-bold text-black">
+                  Privacy Policy
+                </Link>
+                .
               </p>
-              {error && <p className="text-[12px] text-destructive">{error}</p>}
-              <button type="submit" className={primary}>{t("Vai al riepilogo", "Go to summary")}</button>
+
+              <button type="submit" className={primary}>
+                {t("Verifica riepilogo", "Review summary")}
+              </button>
             </form>
           ) : (
+            /* STEP 4: RIEPILOGO */
             <div className="space-y-4">
               <Crumbs />
-              <p className={label}>{t("Riepilogo della richiesta", "Request summary")}</p>
-              <div className="rounded border border-[#D4BE96]/70 p-3 space-y-3">
-                <p className="text-lg text-[#2b2820]" style={head}>{choice?.title}</p>
-                {!!choice?.lines.length && <Lines lines={choice.lines} />}
-                <div className="flex items-baseline justify-between border-t border-[#D4BE96]/60 pt-2">
-                  <span className="text-[11px] tracking-[0.2em] uppercase">{t("Prezzo indicato", "Listed price")}</span>
-                  <span className="text-2xl text-[#2b2820]" style={head}>{choice?.priceText}</span>
-                </div>
-                {choice?.physical && <p className="text-[10.5px] text-[#4a473e]/75">{t("Spedizione esclusa.", "Shipping excluded.")}</p>}
-              </div>
-              <div className="rounded border border-[#D4BE96]/70 p-3"><Lines lines={contactLines()} /></div>
-              <p className="text-[11.5px] leading-relaxed">{TEXTS.infoBox[en ? "en" : "it"][0]}</p>
-              <PaymentIcons />
-              <p className="text-[10.5px] text-[#4a473e]/80">
-                {t("L'invio non costituisce un acquisto. ", "Sending this is not a purchase. ")}
-                <Link to="/condizioni-vendita" onClick={onClose} className="underline underline-offset-2">{t("Condizioni di vendita e recesso", "Terms of Sale & Returns")}</Link>
+              <p className="text-xl font-bold text-black" style={head}>
+                {t("Riepilogo preventivo", "Quote summary")}
               </p>
-              {error && <p className="text-[12px] text-destructive">{error}</p>}
-              <div className="grid sm:grid-cols-2 gap-2">
-                <button type="button" onClick={downloadPdf} className={secondary}><Download size={13} /> PDF</button>
+              <div className="rounded border border-[#D4BE96] p-4 bg-white/60 space-y-3">
+                <p className="text-lg font-bold text-black">{choice?.title}</p>
+                {choice?.lines && choice.lines.length > 0 && <Lines lines={choice.lines} />}
+                <div className="flex items-baseline justify-between border-t border-[#D4BE96] pt-2.5">
+                  <span className="text-[12px] tracking-[0.2em] font-bold uppercase text-black">
+                    {t("Prezzo indicato", "Listed price")}
+                  </span>
+                  <span className="text-2xl font-bold text-black" style={head}>
+                    {choice?.priceText}
+                  </span>
+                </div>
+                {choice?.physical && (
+                  <p className="text-[11.5px] text-black/85 font-medium">{t("Spedizione esclusa.", "Shipping excluded.")}</p>
+                )}
+              </div>
+              <div className="rounded border border-[#D4BE96] p-4 bg-white/40">
+                <Lines lines={contactLines()} />
+              </div>
+              <p className="text-[12.5px] leading-relaxed text-black font-medium">{TEXTS.infoBox[en ? "en" : "it"][0]}</p>
+              <PaymentIcons />
+              <p className="text-[11px] text-black">
+                {t("L'invio non costituisce un acquisto. ", "Sending this is not a purchase. ")}
+                <Link to="/condizioni-vendita" onClick={onClose} className="underline underline-offset-2 font-bold text-black">
+                  {t("Condizioni di vendita e recesso", "Terms of Sale & Returns")}
+                </Link>
+              </p>
+              {error && <p className="text-[12.5px] font-bold text-destructive">{error}</p>}
+              <div className="grid sm:grid-cols-2 gap-2.5">
+                <button type="button" onClick={downloadPdf} className={secondary}>
+                  <Download size={14} /> PDF
+                </button>
                 <button type="button" disabled={sending} onClick={send} className={primary}>
-                  <Send size={13} aria-hidden="true" /> {sending ? t("Invio…", "Sending…") : t("Invia richiesta", "Send request")}
+                  <Send size={14} aria-hidden="true" /> {sending ? t("Invio…", "Sending…") : t("Invia richiesta", "Send request")}
                 </button>
               </div>
             </div>
