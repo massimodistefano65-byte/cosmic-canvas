@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -231,7 +230,6 @@ export default function PurchaseOptionsDialog({
 
   const currentPhoto = availablePhotos[selectedPhotoIdx] || availablePhotos[0];
 
-  // Specifiche tecniche bilingue
   const detailLines = (r: Row, sid: string): Line[] => {
     const L: Line[] = [];
     const framed = isFramed(sid);
@@ -265,7 +263,6 @@ export default function PurchaseOptionsDialog({
     return L;
   };
 
-  // Lettura bilingue della descrizione cornice da Excel
   const frameDescription = useMemo(() => {
     if (!format) return "";
     const itDesc = String(format["DESCRIZIONE CORNICE E STAMPA"] || "").trim();
@@ -312,12 +309,38 @@ export default function PurchaseOptionsDialog({
     go("form");
   };
 
+  // VALIDAZIONE CONTATTI + FILTRO EURISTICO SUI CONTENUTI
   const toSummary = (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) {
       setError(t("Inserire un indirizzo email valido.", "Please enter a valid email address."));
       return;
     }
+
+    // 1. Controllo link multipli nelle note (antispam per elenchi siti malevoli)
+    const urlMatches = f.notes.match(/(https?:\/\/|www\.)/gi) || [];
+    if (urlMatches.length > 1) {
+      setError(
+        t(
+          "Per motivi di sicurezza non è consentito inserire più di un link nelle note.",
+          "For security reasons, multiple links are not allowed in the notes."
+        )
+      );
+      return;
+    }
+
+    // 2. Controllo parole chiave spam commerciale/SEO/crypto
+    const spamRegex = /\b(crypto|bitcoin|casino|viagra|backlink|seo\s+services?|guest\s+posts?)\b/i;
+    if (spamRegex.test(f.notes)) {
+      setError(
+        t(
+          "Il testo delle note contiene termini promozionali non consentiti.",
+          "The notes text contains disallowed promotional terms."
+        )
+      );
+      return;
+    }
+
     setError("");
     go("summary");
   };
@@ -886,7 +909,7 @@ export default function PurchaseOptionsDialog({
               )}
             </div>
           ) : step === "form" ? (
-            /* MODULO DATI DI CONTATTO IN NERO SCURO NITIDO */
+            /* MODULO DATI DI CONTATTO IN NERO SCURO NITIDO CON FILTRI ANTISPAM */
             <form onSubmit={toSummary} className="space-y-4">
               <input {...guard.trapProps} />
 
@@ -1043,7 +1066,12 @@ export default function PurchaseOptionsDialog({
                 />
               </div>
 
-              {error && <p className="text-[12.5px] font-bold text-destructive">{error}</p>}
+              {/* MESSAGGIO ERRORE IN EVIDENZA (SE SCATTA IL FILTRO EMAIL O SPAM NOTE) */}
+              {error && (
+                <div className="p-3 rounded-[6px] bg-red-50 border border-red-200">
+                  <p className="text-[12.5px] font-bold text-[#a62b2b]">{error}</p>
+                </div>
+              )}
 
               <p className="text-[12px] text-[#18181B] font-medium">
                 {t("Trattamento dati personali secondo la ", "Personal data processed according to ")}{" "}
@@ -1104,7 +1132,11 @@ export default function PurchaseOptionsDialog({
                 </Link>
               </p>
 
-              {error && <p className="text-[12.5px] font-bold text-destructive">{error}</p>}
+              {error && (
+                <div className="p-3 rounded-[6px] bg-red-50 border border-red-200">
+                  <p className="text-[12.5px] font-bold text-[#a62b2b]">{error}</p>
+                </div>
+              )}
 
               <div className="grid sm:grid-cols-2 gap-2.5">
                 <button type="button" onClick={downloadPdf} className={secondaryBtn}>
