@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -56,9 +57,6 @@ interface Choice {
   physical: boolean;
 }
 
-const font = { fontFamily: "'Raleway', sans-serif" };
-const head = { fontFamily: "'Cormorant Garamond', serif" };
-
 export default function PurchaseOptionsDialog({
   isOpen,
   onClose,
@@ -105,8 +103,7 @@ export default function PurchaseOptionsDialog({
   const [formatId, setFormatId] = useState("");
   const [colorIdx, setColorIdx] = useState(0);
   const [choice, setChoice] = useState<Choice | null>(null);
-  
-  // Dati di contatto separati
+
   const [f, setF] = useState({
     name: "",
     email: "",
@@ -155,7 +152,7 @@ export default function PurchaseOptionsDialog({
   const support = getSupports().find((s) => s["ID SUPPORTO"] === supportId);
   const isMaster = norm(supportId) === MASTER_ID;
 
-  // ORDINAMENTO AUTOMATICO DAL PIÙ PICCOLO AL PIÙ GRANDE (per area cm²)
+  // ORDINAMENTO AUTOMATICO DAL PIÙ PICCOLO AL PIÙ GRANDE
   const sizeRows = useMemo(() => {
     return rows
       .filter((r) => priceFor(r, supportId))
@@ -234,6 +231,7 @@ export default function PurchaseOptionsDialog({
 
   const currentPhoto = availablePhotos[selectedPhotoIdx] || availablePhotos[0];
 
+  // Specifiche tecniche bilingue
   const detailLines = (r: Row, sid: string): Line[] => {
     const L: Line[] = [];
     const framed = isFramed(sid);
@@ -266,6 +264,14 @@ export default function PurchaseOptionsDialog({
     }
     return L;
   };
+
+  // Lettura bilingue della descrizione cornice da Excel
+  const frameDescription = useMemo(() => {
+    if (!format) return "";
+    const itDesc = String(format["DESCRIZIONE CORNICE E STAMPA"] || "").trim();
+    const enDesc = String(format["DESCRIZIONE CORNICE E STAMPA EN"] || format["DESCRIZIONE CORNICE E STAMPA INGLESE"] || "").trim();
+    return en && enDesc ? enDesc : itDesc;
+  }, [format, en]);
 
   const openSupport = (id: string) => {
     setSupportId(id);
@@ -319,7 +325,7 @@ export default function PurchaseOptionsDialog({
   const contactLines = (): Line[] =>
     [
       { label: "Email", value: f.email },
-      { label: t("Nome", "Name"), value: f.name },
+      { label: t("Nome e Cognome", "Name"), value: f.name },
       { label: t("Telefono", "Phone"), value: f.phone },
       { label: t("Nazione", "Country"), value: f.country },
       { label: t("Città", "City"), value: f.city },
@@ -429,28 +435,37 @@ export default function PurchaseOptionsDialog({
     }
   };
 
-  const label = "text-[10px] tracking-[0.25em] uppercase text-black/80 font-bold mb-2";
-  const input = "bg-white border-[#D4BE96] text-black focus:border-black";
-  const primary =
-    "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-black text-[#FDFCF0] hover:bg-neutral-800 text-[11px] tracking-[0.3em] font-bold uppercase disabled:opacity-50 transition-colors shadow-sm cursor-pointer";
-  const secondary =
-    "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded border border-black text-black hover:bg-black/10 text-[11px] tracking-[0.3em] font-bold uppercase transition-colors cursor-pointer";
+  // TITOLI DI SEZIONE IN NERO ANTRACITE FORTE #18181B
+  const sectionLabel = "text-[12px] font-extrabold uppercase tracking-[0.06em] text-[#18181B] mb-2.5 block";
+  const input = "bg-white border-[#D4CEBF] text-[#18181B] font-medium rounded-[6px] focus:border-[#18181B] focus:ring-1 focus:ring-[#18181B]";
+  const primaryBtn =
+    "w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[8px] bg-[#18181B] text-[#FDFCF0] hover:bg-black text-[12px] font-bold tracking-[0.06em] uppercase disabled:opacity-50 transition-colors shadow-sm cursor-pointer";
+  const secondaryBtn =
+    "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] border-2 border-[#18181B] text-[#18181B] hover:bg-[#18181B]/5 text-[12px] font-bold tracking-[0.06em] uppercase transition-colors cursor-pointer";
 
   const Block = ({ title, desc, from, onClick }: { title: string; desc?: string; from?: string; onClick: () => void }) => (
     <button
       type="button"
       onClick={onClick}
-      className="w-full flex items-center justify-between gap-3 p-4 rounded border border-[#D4BE96] hover:border-black bg-white/60 hover:bg-white text-left transition-all duration-200 shadow-sm cursor-pointer group"
+      className="w-full flex items-center justify-between gap-4 p-4 rounded-[10px] border border-[#D4CEBF] hover:border-[#18181B] bg-white/75 hover:bg-white text-left transition-all duration-200 shadow-sm cursor-pointer group"
     >
       <div className="flex-1 pr-2">
-        <p className="text-lg sm:text-xl text-black font-bold tracking-tight">
+        <p className="text-[16px] sm:text-[17px] text-[#18181B] font-bold tracking-tight leading-snug">
           {title}
         </p>
-        {desc && <p className="text-[12.5px] text-[#2b2820] leading-snug mt-1 font-medium">{desc}</p>}
+        {desc && (
+          <p className="text-[13.5px] text-[#27272A] leading-relaxed mt-1 font-medium">
+            {desc}
+          </p>
+        )}
       </div>
       <div className="flex items-center gap-2 flex-shrink-0">
-        {from && <span className="text-[13.5px] font-bold text-black whitespace-nowrap">{from}</span>}
-        <ChevronRight size={18} className="text-black/80 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
+        {from && (
+          <span className="text-[14.5px] font-bold text-[#18181B] whitespace-nowrap">
+            {from}
+          </span>
+        )}
+        <ChevronRight size={18} className="text-[#18181B] flex-shrink-0 group-hover:translate-x-1 transition-transform" />
       </div>
     </button>
   );
@@ -462,39 +477,40 @@ export default function PurchaseOptionsDialog({
       <button
         type="button"
         onClick={back}
-        className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.2em] font-bold uppercase text-black hover:opacity-75 cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.06em] font-bold uppercase text-[#18181B] hover:opacity-70 cursor-pointer transition-opacity"
       >
         <ArrowLeft size={14} /> {t("Indietro", "Back")}
       </button>
-      <span className="text-[10px] tracking-[0.2em] uppercase text-black/60 font-semibold">
+      <span className="text-[11px] tracking-[0.06em] uppercase text-[#18181B]/80 font-bold">
         {crumbs.slice(0, stepIdx + 1).join(" › ")}
       </span>
     </div>
   );
 
+  // TABELLA SPECIFICHE TECNICHE
   const Lines = ({ lines }: { lines: Line[] }) => (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+    <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[13.5px]">
       {lines.map((l) => (
         <div key={l.label} className="contents">
-          <dt className="text-[#2b2820] font-medium">{l.label}</dt>
-          <dd className="text-black font-bold">{l.value}</dd>
+          <dt className="text-[#27272A] font-medium">{l.label}</dt>
+          <dd className="text-[#18181B] font-bold">{l.value}</dd>
         </div>
       ))}
     </dl>
   );
 
   const InfoBox = () => (
-    <div className="rounded border border-[#D4BE96] bg-white/50">
+    <div className="rounded-[10px] border border-[#D4CEBF] bg-white/75">
       <button
         type="button"
         onClick={() => setInfoOpen((o) => !o)}
-        className="w-full flex items-center justify-between px-4 py-3 text-[11px] tracking-[0.25em] font-bold uppercase text-black cursor-pointer"
+        className="w-full flex items-center justify-between px-4 py-3.5 text-[12px] tracking-[0.06em] font-extrabold uppercase text-[#18181B] cursor-pointer hover:bg-white/50 transition-colors rounded-[10px]"
       >
         <span>{t("Tempi, spedizione e pagamento", "Timing, shipping and payment")}</span>
-        <ChevronDown size={15} className={`transition-transform duration-200 text-black ${infoOpen ? "rotate-180" : ""}`} />
+        <ChevronDown size={16} className={`transition-transform duration-200 text-[#18181B] ${infoOpen ? "rotate-180" : ""}`} />
       </button>
       {infoOpen && (
-        <div className="px-4 pb-3.5 space-y-2 text-[12.5px] leading-relaxed text-black border-t border-[#D4BE96]/60 pt-2.5">
+        <div className="px-4 pb-4 space-y-2.5 text-[13.5px] leading-relaxed text-[#18181B] font-medium border-t border-[#D4CEBF] pt-3">
           {TEXTS.infoBox[en ? "en" : "it"].map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -502,7 +518,7 @@ export default function PurchaseOptionsDialog({
           <Link
             to="/condizioni-vendita"
             onClick={onClose}
-            className="inline-block pt-1 text-[11.5px] underline underline-offset-2 font-bold text-black"
+            className="inline-block pt-1 text-[12px] underline underline-offset-2 font-bold text-[#18181B] hover:opacity-80"
           >
             {t("Condizioni di vendita e recesso", "Terms of Sale & Returns")}
           </Link>
@@ -519,9 +535,18 @@ export default function PurchaseOptionsDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
+      {/* INIEZIONE GLOBALE DIRETTA FONT GOOGLE DM SANS CON NUMERI LINING TABULARI */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+        .dm-sans-dialog, .dm-sans-dialog * {
+          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+          font-variant-numeric: lining-nums tabular-nums !important;
+        }
+      `}</style>
+
       <DialogContent
         ref={scrollRef}
-        className="max-w-2xl md:max-w-4xl max-h-[90vh] overflow-y-auto border-[#D4BE96] text-black p-5 sm:p-7 shadow-2xl transition-all"
+        className="dm-sans-dialog max-w-2xl md:max-w-4xl max-h-[90vh] overflow-y-auto border-[#D4CEBF] text-[#18181B] p-5 sm:p-7 shadow-2xl transition-all"
         style={{ background: "#FDFCF0" }}
       >
         <DialogHeader className="pr-6">
@@ -530,30 +555,30 @@ export default function PurchaseOptionsDialog({
               <img
                 src={thumb}
                 alt={artworkTitle}
-                className="w-14 h-14 object-cover rounded border border-[#D4BE96]/80 flex-shrink-0"
+                className="w-14 h-14 object-cover rounded-[8px] border border-[#D4CEBF] flex-shrink-0"
               />
             )}
-            <DialogTitle className="text-2xl font-bold text-black text-left leading-tight" style={head}>
+            <DialogTitle className="text-[20px] font-bold text-[#18181B] text-left leading-tight">
               {artworkTitle}
             </DialogTitle>
           </div>
         </DialogHeader>
 
-        <div style={font} className="space-y-4">
+        <div className="space-y-4">
           {sent ? (
-            <div className="py-6 space-y-4 text-center">
-              <p className="text-base text-black font-medium leading-relaxed">{en ? TEXTS.sent.en : TEXTS.sent.it}</p>
-              <button type="button" onClick={downloadPdf} className={secondary}>
-                <Download size={14} /> {t("Scarica il riepilogo PDF", "Download PDF summary")}
+            <div className="py-8 space-y-4 text-center">
+              <p className="text-[17px] text-[#18181B] font-bold leading-relaxed">{en ? TEXTS.sent.en : TEXTS.sent.it}</p>
+              <button type="button" onClick={downloadPdf} className={secondaryBtn}>
+                <Download size={15} /> {t("Scarica il riepilogo PDF", "Download PDF summary")}
               </button>
             </div>
           ) : step === "home" ? (
             <div className="space-y-4">
-              <p className="text-[13px] leading-relaxed text-black font-normal">{en ? TEXTS.intro.en : TEXTS.intro.it}</p>
+              <p className="text-[13.5px] leading-relaxed text-[#18181B] font-medium">{en ? TEXTS.intro.en : TEXTS.intro.it}</p>
 
               {/* 1. SCELTA DEL SUPPORTO */}
               <div className="space-y-2.5">
-                <p className={label}>{isPainting ? t("Opzioni disponibili", "Available options") : t("Scelta del supporto", "Choose the support")}</p>
+                <span className={sectionLabel}>{isPainting ? t("Opzioni disponibili", "Available options") : t("Scelta del supporto", "Choose the support")}</span>
                 <div className="space-y-2.5">
                   {isPainting && (
                     <Block
@@ -625,20 +650,20 @@ export default function PurchaseOptionsDialog({
               </div>
 
               {/* 2. TEMPI, SPEDIZIONE E PAGAMENTO */}
-              <div className="pt-1">
+              <div className="pt-1.5">
                 <InfoBox />
               </div>
             </div>
           ) : step === "format" ? (
             <div className="space-y-4">
               <Crumbs />
-              <p className="text-2xl font-bold text-black" style={head}>
+              <p className="text-[22px] font-bold tracking-[-0.02em] text-[#18181B]">
                 {supName(support)}
               </p>
 
               {shapes.length > 1 && (
                 <div>
-                  <p className={label}>{t("Forma", "Shape")}</p>
+                  <span className={sectionLabel}>{t("Forma", "Shape")}</span>
                   <div className="flex gap-2">
                     {shapes.map((s) => {
                       const active = (shapeSel || shapes[0]) === s;
@@ -650,10 +675,10 @@ export default function PurchaseOptionsDialog({
                             setShapeSel(s);
                             setFormatId("");
                           }}
-                          className={`px-3.5 py-2 rounded text-[12.5px] font-bold transition-all cursor-pointer ${
+                          className={`px-3.5 py-2 rounded-[8px] text-[13px] font-bold transition-all cursor-pointer ${
                             active
-                              ? "bg-white border-2 border-black text-black shadow-sm"
-                              : "bg-white/60 border border-[#D4BE96] text-black hover:border-black"
+                              ? "bg-white border-2 border-[#18181B] text-[#18181B] shadow-sm"
+                              : "bg-white/70 border border-[#D4CEBF] text-[#18181B] hover:border-[#18181B]"
                           }`}
                         >
                           {formatShape(s, en)}
@@ -665,25 +690,25 @@ export default function PurchaseOptionsDialog({
               )}
 
               {isMaster ? (
-                <div className="rounded border border-[#D4BE96] p-4 bg-white/50 space-y-2">
-                  <p className="text-xl font-bold text-black" style={head}>
+                <div className="rounded-[10px] border border-[#D4CEBF] p-4 bg-white/75 space-y-2">
+                  <p className="text-[18px] font-bold text-[#18181B]">
                     {supName(support)}
                   </p>
-                  <p className="text-[13px] text-black leading-relaxed">
+                  <p className="text-[13.5px] text-[#18181B] font-medium leading-relaxed">
                     {t(support?.["DESCRIZIONE IT"], support?.["DESCRIZIONE EN"])}
                   </p>
-                  <p className="text-2xl font-bold text-black pt-1">{eur(total)}</p>
+                  <p className="text-[22px] font-bold text-[#18181B] pt-1">{eur(total)}</p>
                 </div>
               ) : (
-                /* LAYOUT REATTIVO A 2 COLONNE SU DESKTOP */
+                /* LAYOUT A 2 COLONNE SECONDO SPECIFICHE */
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
                     
-                    {/* COLONNA SINISTRA: Formati ordinati per grandezza con targhetta ID FORMATO */}
+                    {/* COLONNA SINISTRA: SCHEDE DEI FORMATI */}
                     <div className="space-y-4 md:col-span-7">
                       <div>
-                        <p className={label}>{t("Formati disponibili", "Available sizes")}</p>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        <span className={sectionLabel}>{t("Formati disponibili", "Available sizes")}</span>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                           {sizeRows.map((r) => {
                             const fid = r["ID FORMATO"];
                             const p = priceFor(r, supportId);
@@ -699,24 +724,23 @@ export default function PurchaseOptionsDialog({
                                   setColorIdx(0);
                                   setSelectedPhotoIdx(0);
                                 }}
-                                className={`p-3 rounded text-left transition-all cursor-pointer flex flex-col justify-between ${
+                                className={`rounded-[10px] p-3 text-left transition-all cursor-pointer flex flex-col justify-between ${
                                   active
-                                    ? "bg-white border-2 border-black shadow-md ring-1 ring-black/20"
-                                    : "bg-white/60 border border-[#D4BE96] hover:border-black"
+                                    ? "bg-[#FFFFFF] border-2 border-[#18181B] shadow-sm"
+                                    : "bg-white/75 border border-[#D4CEBF] hover:border-[#18181B]"
                                 }`}
                               >
                                 <div>
-                                  {/* TARGHETTA IDENTIFICATIVA (M6, M7, W1, SB1...) */}
                                   {fid && (
-                                    <span className="inline-block text-[9.5px] tracking-wider uppercase font-extrabold text-black/70 bg-black/5 px-1.5 py-0.5 rounded border border-black/10 mb-1.5">
+                                    <span className="inline-block text-[11px] font-bold text-[#18181B] bg-[#EFECE6] px-[6px] py-[2px] rounded-[4px] mb-2 w-fit border border-[#D4CEBF]/60">
                                       {fid}
                                     </span>
                                   )}
-                                  <span className="block text-[13px] font-bold text-black leading-snug">
+                                  <span className="block text-[15px] font-bold text-[#18181B] leading-snug">
                                     {w && h ? `${w} × ${h} cm` : fid}
                                   </span>
                                 </div>
-                                <span className="block text-[12.5px] font-extrabold text-black mt-2">
+                                <span className="block text-[14px] font-bold text-[#18181B] mt-2">
                                   {eur(p)}
                                 </span>
                               </button>
@@ -725,9 +749,10 @@ export default function PurchaseOptionsDialog({
                         </div>
                       </div>
 
+                      {/* SELETTORE COLORE CORNICE */}
                       {colors.length > 0 && (
                         <div>
-                          <p className={label}>{t("Colore cornice", "Frame colour")}</p>
+                          <span className={sectionLabel}>{t("Colore cornice", "Frame colour")}</span>
                           <div className="flex flex-wrap gap-2.5">
                             {colors.map((c, i) => {
                               const active = colorIdx === i;
@@ -739,18 +764,18 @@ export default function PurchaseOptionsDialog({
                                     setColorIdx(i);
                                     setSelectedPhotoIdx(0);
                                   }}
-                                  className={`flex items-center gap-2 px-3 py-1.5 rounded transition-all cursor-pointer ${
+                                  className={`flex items-center gap-2 px-3 py-1.5 rounded-[8px] transition-all cursor-pointer ${
                                     active
-                                      ? "bg-white border-2 border-black shadow-sm"
-                                      : "bg-white/60 border border-[#D4BE96] hover:border-black"
+                                      ? "bg-white border-2 border-[#18181B] shadow-sm"
+                                      : "bg-white/75 border border-[#D4CEBF] hover:border-[#18181B]"
                                   }`}
                                 >
                                   <span
                                     className="w-3.5 h-3.5 rounded-full border border-black/30 flex-shrink-0"
                                     style={{ backgroundColor: c.hex }}
                                   />
-                                  <span className="text-[12.5px] font-bold text-black">{c.name}</span>
-                                  {c.extra ? <span className="text-[11px] font-medium text-black/80">+{eur(c.extra)}</span> : null}
+                                  <span className="text-[13px] font-bold text-[#18181B]">{c.name}</span>
+                                  {c.extra ? <span className="text-[12px] font-semibold text-[#18181B]">+{eur(c.extra)}</span> : null}
                                 </button>
                               );
                             })}
@@ -759,17 +784,17 @@ export default function PurchaseOptionsDialog({
                       )}
                     </div>
 
-                    {/* COLONNA DESTRA: Foto Campionario + Caratteristiche Tecniche + Materiale Cornice dall'Excel */}
+                    {/* COLONNA DESTRA: FOTO CAMPIONE + CARATTERISTICHE TECNICHE NITIDE */}
                     <div className="space-y-4 md:col-span-5">
                       {isFramed(supportId) && (
-                        <div className="rounded border border-[#D4BE96] p-3.5 bg-white/50 space-y-2.5">
-                          <p className="text-[10.5px] tracking-[0.25em] uppercase font-bold text-black">
+                        <div className="rounded-[10px] border border-[#D4CEBF] p-3.5 bg-white/75 space-y-2.5">
+                          <span className={sectionLabel}>
                             {t("Campione fotografico cornice", "Frame sample photo")}
-                          </p>
+                          </span>
 
                           {availablePhotos.length > 0 ? (
                             <div className="space-y-2.5">
-                              <div className="rounded overflow-hidden border border-[#D4BE96] bg-neutral-900/5 p-2 flex items-center justify-center min-h-[220px] max-h-[300px]">
+                              <div className="rounded-[8px] overflow-hidden border border-[#D4CEBF] bg-white p-2 flex items-center justify-center min-h-[220px] max-h-[300px]">
                                 <img
                                   src={currentPhoto?.url}
                                   alt={currentPhoto?.label}
@@ -786,10 +811,10 @@ export default function PurchaseOptionsDialog({
                                         key={p.url}
                                         type="button"
                                         onClick={() => setSelectedPhotoIdx(idx)}
-                                        className={`flex-shrink-0 w-16 h-14 rounded overflow-hidden border-2 transition-all p-0.5 bg-white cursor-pointer ${
+                                        className={`flex-shrink-0 w-16 h-14 rounded-[6px] overflow-hidden border-2 transition-all p-0.5 bg-white cursor-pointer ${
                                           isSel
-                                            ? "border-black ring-2 ring-black/30 shadow-sm"
-                                            : "border-[#D4BE96]/70 opacity-70 hover:opacity-100 hover:border-black"
+                                            ? "border-[#18181B] ring-2 ring-[#18181B]/20 shadow-sm"
+                                            : "border-[#D4CEBF] opacity-80 hover:opacity-100 hover:border-[#18181B]"
                                         }`}
                                         title={p.label}
                                       >
@@ -801,15 +826,15 @@ export default function PurchaseOptionsDialog({
                               )}
                             </div>
                           ) : (
-                            <div className="flex items-center gap-3 p-3 rounded border border-dashed border-[#D4BE96] bg-white/40 text-[12px] text-black">
+                            <div className="flex items-center gap-3 p-3 rounded-[8px] border border-dashed border-[#D4CEBF] bg-white text-[12.5px] text-[#18181B]">
                               {thumb && (
                                 <img
                                   src={thumb}
                                   alt={artworkTitle}
-                                  className="w-12 h-12 object-cover rounded border border-[#D4BE96]/70 flex-shrink-0"
+                                  className="w-12 h-12 object-cover rounded-[6px] border border-[#D4CEBF] flex-shrink-0"
                                 />
                               )}
-                              <p className="leading-relaxed">
+                              <p className="leading-relaxed font-medium">
                                 {t(
                                   "Campione reale in allestimento fotografico.",
                                   "Real frame sample in photography setup."
@@ -820,40 +845,40 @@ export default function PurchaseOptionsDialog({
                         </div>
                       )}
 
-                      {/* Box Caratteristiche Tecniche (Misure Oggettive) */}
-                      <div className="rounded border border-[#D4BE96] p-3.5 bg-white/50 space-y-2">
-                        <p className="text-[10.5px] tracking-[0.25em] uppercase font-bold text-black">
+                      {/* TABELLA CARATTERISTICHE TECNICHE IN NERO SCURO NITIDO */}
+                      <div className="rounded-[10px] border border-[#D4CEBF] p-3.5 bg-white/75 space-y-2">
+                        <span className={sectionLabel}>
                           {t("Caratteristiche tecniche", "Technical specifications")}
-                        </p>
+                        </span>
                         {format && <Lines lines={detailLines(format, supportId)} />}
                       </div>
 
-                      {/* Box UNICO per Materiale e Finitura Cornice (Preso direttamente dal tuo Excel) */}
-                      {format?.["DESCRIZIONE CORNICE E STAMPA"] && String(format["DESCRIZIONE CORNICE E STAMPA"]).trim() && (
-                        <div className="rounded border border-[#D4BE96] p-3.5 bg-white/60 space-y-1.5 shadow-sm">
-                          <p className="text-[10.5px] tracking-[0.25em] uppercase font-bold text-black">
+                      {/* BOX MATERIALE E FINITURA CORNICE BILINGUE (IT / EN) DALL'EXCEL */}
+                      {frameDescription && (
+                        <div className="rounded-[10px] border border-[#D4CEBF] p-3.5 bg-white space-y-1.5 shadow-sm">
+                          <span className={sectionLabel}>
                             {t("Materiale e lavorazione cornice", "Frame material & craftsmanship")}
-                          </p>
-                          <p className="text-[12px] text-black leading-relaxed font-medium">
-                            {String(format["DESCRIZIONE CORNICE E STAMPA"]).trim()}
+                          </span>
+                          <p className="text-[13px] text-[#18181B] leading-relaxed font-medium">
+                            {frameDescription}
                           </p>
                         </div>
                       )}
                     </div>
                   </div>
 
-                  {/* FASCIA INFERIORE: Totale e Pulsante d'Azione */}
-                  <div className="border-t border-[#D4BE96] pt-3.5 space-y-3">
+                  {/* FASCIA INFERIORE: TOTALE INDICATO E PULSANTE AZIONE */}
+                  <div className="border-t border-[#D4CEBF] pt-3.5 space-y-3">
                     <div className="flex items-baseline justify-between">
-                      <span className="text-[11.5px] tracking-[0.2em] font-bold uppercase text-black">
+                      <span className="text-[12px] tracking-[0.06em] font-extrabold uppercase text-[#18181B]">
                         {t("Totale indicato (spedizione esclusa)", "Listed price (shipping excluded)")}
                       </span>
-                      <span className="text-2xl font-bold text-black" style={head}>
+                      <span className="text-[26px] font-bold text-[#18181B]">
                         {eur(total)}
                       </span>
                     </div>
 
-                    <button type="button" onClick={confirmFormat} className={primary}>
+                    <button type="button" onClick={confirmFormat} className={primaryBtn}>
                       {t("Configura e richiedi preventivo", "Configure and request a quote")}
                     </button>
                   </div>
@@ -861,27 +886,27 @@ export default function PurchaseOptionsDialog({
               )}
             </div>
           ) : step === "form" ? (
-            /* MODULO DATI DI CONTATTO: MASSIMA CHIAREZZA E ZERO PRESSIONE */
+            /* MODULO DATI DI CONTATTO IN NERO SCURO NITIDO */
             <form onSubmit={toSummary} className="space-y-4">
               <input {...guard.trapProps} />
 
               <Crumbs />
               <div>
-                <p className="text-xl font-bold text-black" style={head}>
+                <p className="text-[20px] font-bold text-[#18181B]">
                   {choice?.title}
                 </p>
-                <p className="text-base font-bold text-black mt-0.5">{choice?.priceText}</p>
+                <p className="text-[16px] font-bold text-[#18181B] mt-0.5">{choice?.priceText}</p>
               </div>
 
-              {/* BOX RASSICURANTE: SOLO EMAIL NECESSARIA, IL RESTO FACOLTATIVO */}
-              <div className="rounded border border-[#D4BE96] bg-white/60 p-3.5 space-y-1.5 shadow-sm">
-                <p className="text-[13px] text-black font-bold leading-snug">
+              {/* BOX RASSICURANTE IN NERO SCURO */}
+              <div className="rounded-[10px] border border-[#D4CEBF] bg-white/75 p-3.5 space-y-1.5 shadow-sm">
+                <p className="text-[13.5px] text-[#18181B] font-bold leading-snug">
                   {t(
                     "L'email è l'unico dato necessario per ricevere il preventivo. Nessun pagamento anticipato.",
                     "Your email is the only required detail to receive the quote. No advance payment."
                   )}
                 </p>
-                <p className="text-[12px] text-black/75 leading-relaxed font-medium">
+                <p className="text-[12.5px] text-[#27272A] leading-relaxed font-medium">
                   {t(
                     "I dati di località (Nazione e CAP) sono del tutto facoltativi: compilarli ti permette di ricevere subito il costo esatto di spedizione nel preventivo.",
                     "Location details (Country and Postal Code) are completely optional: filling them in allows you to receive the exact shipping cost right away."
@@ -889,12 +914,12 @@ export default function PurchaseOptionsDialog({
                 </p>
               </div>
 
-              {/* RIGA 1: Email (Obbligatoria) e Nome (Facoltativo) */}
+              {/* RIGA 1: Email (Obbligatoria) e Nome */}
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10.5px] tracking-[0.15em] uppercase font-bold text-black mb-1">
+                  <label className="block text-[11px] tracking-[0.06em] uppercase font-extrabold text-[#18181B] mb-1">
                     Email <span className="text-[#a62b2b] text-[13px] font-black">*</span>{" "}
-                    <span className="text-[9.5px] text-[#a62b2b] font-bold normal-case tracking-normal">
+                    <span className="text-[10px] text-[#a62b2b] font-bold normal-case tracking-normal">
                       ({t("Unico campo obbligatorio", "Required field")})
                     </span>
                   </label>
@@ -908,9 +933,9 @@ export default function PurchaseOptionsDialog({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                  <label className="block text-[11px] tracking-[0.06em] uppercase font-bold text-[#18181B] mb-1">
                     {t("Nome e Cognome", "Full name")}{" "}
-                    <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                    <span className="text-[10px] text-[#3F3F46] font-medium normal-case tracking-normal">
                       ({t("facoltativo", "optional")})
                     </span>
                   </label>
@@ -923,12 +948,12 @@ export default function PurchaseOptionsDialog({
                 </div>
               </div>
 
-              {/* RIGA 2: Telefono (Facoltativo) e Nazione (Consigliata per la spedizione) */}
+              {/* RIGA 2: Telefono e Nazione */}
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                  <label className="block text-[11px] tracking-[0.06em] uppercase font-bold text-[#18181B] mb-1">
                     {t("Telefono", "Phone")}{" "}
-                    <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                    <span className="text-[10px] text-[#3F3F46] font-medium normal-case tracking-normal">
                       ({t("facoltativo", "optional")})
                     </span>
                   </label>
@@ -940,9 +965,9 @@ export default function PurchaseOptionsDialog({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black mb-1">
+                  <label className="block text-[11px] tracking-[0.06em] uppercase font-bold text-[#18181B] mb-1">
                     {t("Nazione", "Country")}{" "}
-                    <span className="text-[9.5px] text-black/70 font-semibold normal-case tracking-normal">
+                    <span className="text-[10px] text-[#18181B] font-bold normal-case tracking-normal">
                       ({t("consigliata per spedizione", "recommended for shipping")})
                     </span>
                   </label>
@@ -955,12 +980,12 @@ export default function PurchaseOptionsDialog({
                 </div>
               </div>
 
-              {/* RIGA 3: Città, CAP (Consigliato per spedizione) e Indirizzo */}
+              {/* RIGA 3: Città, CAP e Indirizzo */}
               <div className="grid sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                  <label className="block text-[11px] tracking-[0.06em] uppercase font-bold text-[#18181B] mb-1">
                     {t("Città", "City")}{" "}
-                    <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                    <span className="text-[10px] text-[#3F3F46] font-medium normal-case tracking-normal">
                       ({t("facoltativa", "optional")})
                     </span>
                   </label>
@@ -972,9 +997,9 @@ export default function PurchaseOptionsDialog({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black mb-1">
+                  <label className="block text-[11px] tracking-[0.06em] uppercase font-bold text-[#18181B] mb-1">
                     {t("CAP", "Postal code")}{" "}
-                    <span className="text-[9.5px] text-black/70 font-semibold normal-case tracking-normal">
+                    <span className="text-[10px] text-[#18181B] font-bold normal-case tracking-normal">
                       ({t("consigliato per spedizione", "recommended for shipping")})
                     </span>
                   </label>
@@ -986,9 +1011,9 @@ export default function PurchaseOptionsDialog({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                  <label className="block text-[11px] tracking-[0.06em] uppercase font-bold text-[#18181B] mb-1">
                     {t("Indirizzo (Via e n.)", "Street address")}{" "}
-                    <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                    <span className="text-[10px] text-[#3F3F46] font-medium normal-case tracking-normal">
                       ({t("facoltativo", "optional")})
                     </span>
                   </label>
@@ -1001,11 +1026,11 @@ export default function PurchaseOptionsDialog({
                 </div>
               </div>
 
-              {/* RIGA 4: Note (Facoltative) */}
+              {/* RIGA 4: Note */}
               <div>
-                <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                <label className="block text-[11px] tracking-[0.06em] uppercase font-bold text-[#18181B] mb-1">
                   {t("Note o richieste particolari", "Notes or special requests")}{" "}
-                  <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                  <span className="text-[10px] text-[#3F3F46] font-medium normal-case tracking-normal">
                     ({t("facoltative", "optional")})
                   </span>
                 </label>
@@ -1020,58 +1045,73 @@ export default function PurchaseOptionsDialog({
 
               {error && <p className="text-[12.5px] font-bold text-destructive">{error}</p>}
 
-              <p className="text-[11px] text-black">
+              <p className="text-[12px] text-[#18181B] font-medium">
                 {t("Trattamento dati personali secondo la ", "Personal data processed according to ")}{" "}
-                <Link to="/privacy-policy" onClick={onClose} className="underline underline-offset-2 font-bold text-black">
+                <Link to="/privacy-policy" onClick={onClose} className="underline underline-offset-2 font-bold text-[#18181B]">
                   Privacy Policy
                 </Link>
                 .
               </p>
 
-              <button type="submit" className={primary}>
+              <button type="submit" className={primaryBtn}>
                 {t("Verifica riepilogo", "Review summary")}
               </button>
             </form>
           ) : (
-            /* STEP 4: RIEPILOGO */
+            /* STEP 4: RIEPILOGO AD ALTO CONTRASTO NERO PURO */
             <div className="space-y-4">
               <Crumbs />
-              <p className="text-xl font-bold text-black" style={head}>
+              <p className="text-[22px] font-bold text-[#18181B]">
                 {t("Riepilogo preventivo", "Quote summary")}
               </p>
-              <div className="rounded border border-[#D4BE96] p-4 bg-white/60 space-y-3">
-                <p className="text-lg font-bold text-black">{choice?.title}</p>
+              
+              {/* SCHEDA DETTAGLI CONFIGURAZIONE */}
+              <div className="rounded-[10px] border border-[#D4CEBF] p-4 bg-white/80 space-y-3 shadow-sm">
+                <p className="text-[17px] font-bold text-[#18181B]">{choice?.title}</p>
                 {choice?.lines && choice.lines.length > 0 && <Lines lines={choice.lines} />}
-                <div className="flex items-baseline justify-between border-t border-[#D4BE96] pt-2.5">
-                  <span className="text-[12px] tracking-[0.2em] font-bold uppercase text-black">
+                
+                <div className="flex items-baseline justify-between border-t border-[#D4CEBF] pt-3">
+                  <span className="text-[12px] tracking-[0.08em] font-extrabold uppercase text-[#18181B]">
                     {t("Prezzo indicato", "Listed price")}
                   </span>
-                  <span className="text-2xl font-bold text-black" style={head}>
+                  <span className="text-[26px] font-black text-[#18181B]">
                     {choice?.priceText}
                   </span>
                 </div>
                 {choice?.physical && (
-                  <p className="text-[11.5px] text-black/85 font-medium">{t("Spedizione esclusa.", "Shipping excluded.")}</p>
+                  <p className="text-[13px] text-[#18181B] font-semibold">{t("Spedizione esclusa.", "Shipping excluded.")}</p>
                 )}
               </div>
-              <div className="rounded border border-[#D4BE96] p-4 bg-white/40">
+
+              {/* SCHEDA DATI CONTATTO */}
+              <div className="rounded-[10px] border border-[#D4CEBF] p-4 bg-white/80 shadow-sm">
                 <Lines lines={contactLines()} />
               </div>
-              <p className="text-[12.5px] leading-relaxed text-black font-medium">{TEXTS.infoBox[en ? "en" : "it"][0]}</p>
+
+              {/* BOX LABORATORI ESTERNI */}
+              <div className="rounded-[8px] border border-[#D4CEBF] bg-white/70 p-3.5">
+                <p className="text-[13.5px] leading-relaxed text-[#18181B] font-medium">
+                  {TEXTS.infoBox[en ? "en" : "it"][0]}
+                </p>
+              </div>
+
               <PaymentIcons />
-              <p className="text-[11px] text-black">
+
+              <p className="text-[12px] text-[#18181B] font-medium">
                 {t("L'invio non costituisce un acquisto. ", "Sending this is not a purchase. ")}
-                <Link to="/condizioni-vendita" onClick={onClose} className="underline underline-offset-2 font-bold text-black">
+                <Link to="/condizioni-vendita" onClick={onClose} className="underline underline-offset-2 font-bold text-[#18181B]">
                   {t("Condizioni di vendita e recesso", "Terms of Sale & Returns")}
                 </Link>
               </p>
+
               {error && <p className="text-[12.5px] font-bold text-destructive">{error}</p>}
+
               <div className="grid sm:grid-cols-2 gap-2.5">
-                <button type="button" onClick={downloadPdf} className={secondary}>
-                  <Download size={14} /> PDF
+                <button type="button" onClick={downloadPdf} className={secondaryBtn}>
+                  <Download size={15} /> PDF
                 </button>
-                <button type="button" disabled={sending} onClick={send} className={primary}>
-                  <Send size={14} aria-hidden="true" /> {sending ? t("Invio…", "Sending…") : t("Invia richiesta", "Send request")}
+                <button type="button" disabled={sending} onClick={send} className={primaryBtn}>
+                  <Send size={15} aria-hidden="true" /> {sending ? t("Invio…", "Sending…") : t("Invia richiesta", "Send request")}
                 </button>
               </div>
             </div>

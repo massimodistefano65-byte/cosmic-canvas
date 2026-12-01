@@ -278,6 +278,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "29,7x21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero o bianco con finitura opaca e protezione frontale in plexiglass. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black or white with a protective plexiglass front. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco",
     "PROTEZIONE": "8",
     "FOTO CAMPIONE": "carol-far-rettangolare"
@@ -292,6 +293,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "30X24",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero o bianco con finitura opaca e protezione frontale in plexiglass. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black or white with a protective plexiglass front. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "carol-far-rettangolare"
@@ -307,6 +309,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "30x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice quadrata realizzata in legno colore nero o bianco con finitura opaca e protezione frontale in plexiglass. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black or white with a protective plexiglass front. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "carol-far-quadrato"
@@ -322,6 +325,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "35X25",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero o bianco con finitura opaca e protezione frontale in plexiglass. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black or white with a protective plexiglass front. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "carol-far-rettangolare"
@@ -336,6 +340,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "42x29,7",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero o bianco con finitura opaca e protezione frontale in plexiglass. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black or white with a protective plexiglass front. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "carol-far-rettangolare"
@@ -350,6 +355,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero o bianco con finitura opaca e protezione frontale in plexiglass. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black or white with a protective plexiglass front. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "carol-far-rettangolare"
@@ -364,6 +370,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "29,7x21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice senza passe partout, realizzata in plastica colore tortora satinato. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Frameless-style mat-free frame in satin taupe plastic. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Tortora",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "sweet-inspire-rettangolare"
@@ -378,6 +385,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice senza passe partout, realizzata in plastica colore beige satinato. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Frameless-style mat-free frame in satin taupe plastic. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Tortora",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "sweet-inspire-rettangolare"
@@ -393,6 +401,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "Si",
     "OPERA VISIBILE": "29,7X21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare in vero legno con passe-partout . Aggiunge carattere e un tocco di naturalezza ai vostri interni. Fissaggi orizzontali e verticali. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular real wood frame with a mat. It adds character and a natural touch to your interior. Ready for both horizontal and vertical hanging. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "toundra-inspire-rettangolare-pass"
@@ -407,6 +416,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare in vero legno. Aggiunge carattere e un tocco di naturalezza ai vostri interni. Senza passe-partout. Fissaggi orizzontali e verticali. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular real wood frame with a mat. It adds character and a natural touch to your interior. Ready for both horizontal and vertical hanging. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "toundra-inspire-rettangolare-nopass"
@@ -422,6 +432,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "Si",
     "OPERA VISIBILE": "29x20",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in metallo dorato lucido spazzolato con passe-partout a taglio smussato e vetro di protezione Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Brushed glossy gold metal frame with a bevel-cut mat and protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Oro",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "glam-inspire-rettangolare-pass"
@@ -436,6 +447,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in metallo dorato lucido spazzolato senza passe-partout. Vetro di protezione Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Brushed glossy gold metal frame with a bevel-cut mat and protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Oro",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "glam-inspire-rettangolare-nopass"
@@ -451,6 +463,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "Si",
     "OPERA VISIBILE": "39X29",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in metallo dorato lucido spazzolato con passe-partout a taglio smussato e vetro di protezione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Brushed glossy gold metal frame with a bevel-cut mat and protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Oro",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "glam-inspire-rettangolare"
@@ -465,6 +478,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare senza passe-partout, realizzata in MDF colore nero o beige con finitura opaca e protezione frontale in plexiglass. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular mat-free MDF frame in matte black or beige with a protective plexiglass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Beige",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "pente-ariane-rettangolare-nopass"
@@ -480,6 +494,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "SI",
     "OPERA VISIBILE": "29X20",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare senza passe-partout, realizzata in MDF colore nero o beige con finitura opaca e protezione frontale in plexiglass. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular mat-free MDF frame in matte black or beige with a protective plexiglass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Beige",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "pente-ariane-rettangolare-pass"
@@ -495,6 +510,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "SI",
     "OPERA VISIBILE": "39x29",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare senza passe-partout, realizzata in MDF colore nero o beige con finitura opaca e protezione frontale in plexiglass. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular mat-free MDF frame in matte black or beige with a protective plexiglass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Beige",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "pente-ariane-rettangolare"
@@ -509,6 +525,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "29,7X21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare senza passe-partout, realizzata in legno colore nero, bianco, argento, rosso, blu, bianco con finitura lucida e beige con finitura opaca. Protezione frontale in vetro. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular mat-free wooden frame available in glossy black, white, silver, red, or blue, and matte beige. Features a protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Argento, Beige",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "tondy-rettangolare"
@@ -523,6 +540,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30x24",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare senza passe-partout, realizzata in legno colore nero, bianco, argento, rosso, blu, bianco con finitura lucida e beige con finitura opaca. Protezione frontale in vetro. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular mat-free wooden frame available in glossy black, white, silver, red, or blue, and matte beige. Features a protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Argento, Beige",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "tondy-rettangolare"
@@ -537,6 +555,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "35x25",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare senza passe-partout, realizzata in legno colore nero, bianco, argento, rosso, blu, bianco con finitura lucida e beige con finitura opaca. Protezione frontale in vetro. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular mat-free wooden frame available in glossy black, white, silver, red, or blue, and matte beige. Features a protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Argento, Beige",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "tondy-rettangolare"
@@ -551,6 +570,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X24",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore nero, noce o bianco con finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Mat-free wooden frame in matte black, walnut, or white with a protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Noce, Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-inspire-rettangolare-nopass"
@@ -566,6 +586,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "Si",
     "OPERA VISIBILE": "39X29",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in fibra di legno. Colore bianco, noce e legno chiaro e nero con finitura opaca Vetro di protezione, passepartout a taglio smussato. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Mat-free wooden frame in matte black, walnut, or white with a protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Noce, Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-inspire-rettangolare"
@@ -581,6 +602,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "Si",
     "OPERA VISIBILE": "29x29",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in fibra di legno finitura opaca, vetro di protezione, passepartout a taglio smussato. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Matte fiberboard frame with a protective glass front and a bevel-cut mat. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-inspire-quadrato-pass"
@@ -596,6 +618,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in fibra di legno finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Matte fiberboard frame without a mat, featuring a protective glass front. Printed on high-color-density 300gsm satin paper",
     "COLORI CORNICE": "Nero, Noce",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-inspire-quadrato-nopass"
@@ -611,6 +634,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "Si",
     "OPERA VISIBILE": "29x20",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in fibra di legno. Con passepartout a taglio smussato. Colore bianco, noce o legno chiaro con finitura opaca. Vetro di protezione. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Fiberboard frame in matte white, walnut, or light wood with a bevel-cut mat and protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Bianco, Noce, Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-inspire-rettangolare-pass"
@@ -625,6 +649,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "No",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in fibra di legno. Colore bianco, noce o legno chiaro con finitura opaca. Vetro di protezione. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Fiberboard frame in matte white, walnut, or light wood with a bevel-cut mat and protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Bianco, Noce, Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-inspire-rettangolare-nopass"
@@ -639,6 +664,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore legno naturale chiaro con finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Mat-free wooden frame in matte natural light wood with a protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-case-rettangolare-nopass"
@@ -654,6 +680,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "SI",
     "OPERA VISIBILE": "29X20",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore legno naturale chiaro con finitura opaca, vetro di protezione, con passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Frame in matte natural light wood with a mat and protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-case-rettangolare-pass"
@@ -669,6 +696,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore legno naturale chiaro con finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Mat-free wooden frame in matte natural light wood with a protective glass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-case-quadrato"
@@ -684,6 +712,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "SI",
     "OPERA VISIBILE": "30X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore argento finitura opaca, vetro di protezione, con passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Wooden frame in matte silver with a protective glass front and a matboard. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-2-inspire-quadrato-pass"
@@ -698,6 +727,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore argento finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Wooden frame in matte silver with a protective glass front, without a matboard. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-2-inspire-quadrato-nopass"
@@ -713,6 +743,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "SI",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore argento finitura opaca, vetro di protezione, con passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Wooden frame in matte silver with a protective glass front and a matboard. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-pass"
@@ -727,6 +758,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30x24",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore argento finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Wooden frame in matte silver with a protective glass front, without a matboard. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-nopass"
@@ -741,6 +773,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "29,7x21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore argento finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Wooden frame in matte silver with a protective glass front, without a matboard. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-nopass"
@@ -756,6 +789,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "SI",
     "OPERA VISIBILE": "29,7x21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore argento finitura opaca, vetro di protezione, con passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Wooden frame in matte silver with a protective glass front and a matboard. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-pass"
@@ -770,6 +804,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore argento finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Wooden frame in matte silver with a protective glass front, without a matboard. Printed on high-color-density 300gsm satin paper",
     "COLORI CORNICE": "Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-nopass"
@@ -784,6 +819,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "29,7x21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno chiaro naturale e plexiglass di protezione. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Natural light wood frame with a protective plexiglass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Betulla",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "natural-wood-rettangolare"
@@ -798,6 +834,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice quadrata in legno chiaro naturale e plexiglass di protezione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Natural light wood frame with a protective plexiglass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Betulla",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "natural-wood-quadrato"
@@ -812,6 +849,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno chiaro naturale e plexiglass di protezione. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Natural light wood frame with a protective plexiglass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Betulla",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "natural-wood-rettangolare"
@@ -827,6 +865,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "42x29,7",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno chiaro naturale e plexiglass di protezione. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Natural light wood frame with a protective plexiglass front. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Betulla",
     "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "natural-wood-rettangolare"
@@ -842,6 +881,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice quadrata realizzata in legno colore nero con finitura opaca e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Square wooden frame in matte black with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. Fine Art print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "sbang-inspire-quadrato"
@@ -856,6 +896,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero con finitura opaca e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. HD print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "sbang-inspire-rettangolare"
@@ -871,6 +912,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "45X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero con finitura opaca e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. HD print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "sbang-inspire-rettangolare"
@@ -885,6 +927,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "42x29,7",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero con finitura opaca e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. HD print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "sbang-inspire-rettangolare"
@@ -899,6 +942,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore grigio/argento, nero, bianco, giallo/dorato o beige con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti . Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular aluminum frame in satin gray/silver, black, white, yellow/gold, or beige with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting. Fine Art print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento, Nero, Bianco, Oro, Beige",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
@@ -914,6 +958,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "42x29,7",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore nero, con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular aluminum frame in satin black with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting. HD print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
@@ -928,6 +973,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30x20",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore nero o bianco con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular aluminum frame in satin black or white with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting. HD print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
@@ -942,6 +988,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "29,7X21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore nero, bianco, grigio/argento o beige, con la protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular aluminum frame in black, white, gray/silver, or beige with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting. HD print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento, Nero, Bianco, Beige",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
@@ -956,6 +1003,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X24",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore grigio/argento, nero, bianco, giallo/dorato o beige con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular aluminum frame in satin gray/silver, black, white, yellow/gold, or beige with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting. HD print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento, Nero, Bianco, Oro, Beige",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
@@ -971,6 +1019,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice quadrata realizzata in alluminio colore grigio/argento, nero, bianco, con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Square aluminum frame in satin gray/silver, black, or white with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting. HD print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento, Nero, Bianco",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "accent-nielsen-quadrato"
@@ -985,6 +1034,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "42X29,7",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice realizzata in legno colore argento satinato e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Wooden frame in satin silver with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. Fine Art print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "diagonal-inspire-rettangolare"
@@ -999,6 +1049,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "29,7x21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice senza passeparteau realizzata in mdf colore nero,bianco, noce o rovere con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Mat-free MDF frame in satin black, white, walnut, or oak with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. Fine Art print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Noce, Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "house-3-rettangolare"
@@ -1014,6 +1065,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X24",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice senza passeparteau realizzata in mdf colore nero,bianco, noce o rovere con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Mat-free MDF frame in satin black, white, walnut, or oak with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. Fine Art print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Noce, Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "house-3-rettangolare"
@@ -1028,6 +1080,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice senza passeparteau realizzata in mdf colore nero,bianco, noce o rovere con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Mat-free MDF frame in satin black, white, walnut, or oak with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. Fine Art print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Noce, Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "house-3-rettangolare"
@@ -1042,6 +1095,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice senza passeparteau realizzata in PVC colore nero ,bianco, argento o oro con finitura lucida. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità",
+    "DESCRIZIONE CORNICE E STAMPA EN": "Mat-free PVC frame in glossy black, white, silver, or gold with a protective glass front. It features two hangers on the back for either horizontal or vertical wall mounting, allowing it to easily adapt to your space. Fine Art print on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco, Oro, Argento",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "lila-rettangolare"
@@ -1054,6 +1108,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "CARTA 300G": "20",
     "OPERA VISIBILE": "39,5X29,5",
     "DESCRIZIONE CORNICE E STAMPA": "Stampa HD su carta satinata 300g/m² ad alta densità cromatica. Viene spedita arrotolata in tubo o in scatola piatta di cartone.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "HD print on high-color-density 300gsm satin paper. Shipped rolled in a protective tube or flat in a cardboard box.",
     "FOTO CAMPIONE": "carta-norm"
   },
   {
@@ -1064,6 +1119,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "CARTA 300G": "20",
     "OPERA VISIBILE": "44,2X31,5",
     "DESCRIZIONE CORNICE E STAMPA": "Stampa HD su carta satinata 300g/m² ad alta densità cromatica. Viene spedita arrotolata in tubo o in scatola piatta di cartone.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "HD print on high-color-density 300gsm satin paper. Shipped rolled in a protective tube or flat in a cardboard box.",
     "FOTO CAMPIONE": "carta-max"
   },
   {
@@ -1074,6 +1130,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "CARTA 300G": "20",
     "OPERA VISIBILE": "31,5X31,5",
     "DESCRIZIONE CORNICE E STAMPA": "Stampa HD su carta satinata 300g/m² ad alta densità cromatica. Viene spedita arrotolata in tubo o in scatola piatta di cartone.",
+    "DESCRIZIONE CORNICE E STAMPA EN": "HD print on high-color-density 300gsm satin paper. Shipped rolled in a protective tube or flat in a cardboard box.",
     "FOTO CAMPIONE": "carta-quad"
   }
 ];
