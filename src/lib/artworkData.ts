@@ -269,11 +269,10 @@ export function getArtwork(discipline: string, artworkId: string): ArtworkFullDa
 // Generato dalla scheda FORMATI E PREZZI (colonne private escluse)
 export const formatsAndPrices: Record<string, string>[] = [
   {
-    "ID FORMATO": "R-31,7X23-CAROL",
+    "ID FORMATO": "C1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "31.7",
     "ALTEZZA": "23",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1.4",
     "PROFILO FRONTALE": "1.4",
     "PASSEPARTOUT": "No",
@@ -284,11 +283,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carol-far-rettangolare"
   },
   {
-    "ID FORMATO": "R-32X26-CAROL",
+    "ID FORMATO": "C2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "32",
     "ALTEZZA": "26",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1.4",
     "PROFILO FRONTALE": "1.4",
     "PASSEPARTOUT": "No",
@@ -299,7 +297,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carol-far-rettangolare"
   },
   {
-    "ID FORMATO": "Q-32X32-CAROL",
+    "ID FORMATO": "C3",
     "FORMA": "quadrato",
     "LARGHEZZA": "32",
     "ALTEZZA": "32",
@@ -314,7 +312,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carol-far-quadrato"
   },
   {
-    "ID FORMATO": "R-37X27-CAROL",
+    "ID FORMATO": "C4",
     "FORMA": "rettangolare",
     "LARGHEZZA": "37",
     "ALTEZZA": "27",
@@ -329,11 +327,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carol-far-rettangolare"
   },
   {
-    "ID FORMATO": "R-44X31,7-CAROL",
+    "ID FORMATO": "C5",
     "FORMA": "rettangolare",
     "LARGHEZZA": "44",
     "ALTEZZA": "31.7",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1.4",
     "PROFILO FRONTALE": "1.4",
     "PASSEPARTOUT": "No",
@@ -344,11 +341,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carol-far-rettangolare"
   },
   {
-    "ID FORMATO": "R-42X32-CAROL",
+    "ID FORMATO": "C6",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "1.4",
     "PROFILO FRONTALE": "1.4",
     "PASSEPARTOUT": "No",
@@ -359,11 +355,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carol-far-rettangolare"
   },
   {
-    "ID FORMATO": "R-32,7X24-SWEET",
+    "ID FORMATO": "S1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "32.7",
     "ALTEZZA": "24",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "2",
     "PASSEPARTOUT": "No",
@@ -374,11 +369,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "sweet-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "R-43X33-SWEET",
+    "ID FORMATO": "S2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "43",
     "ALTEZZA": "33",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "2",
     "PASSEPARTOUT": "No",
@@ -389,7 +383,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "sweet-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "R-42X32-TOUNDRA-PASS",
+    "ID FORMATO": "T1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
@@ -404,14 +398,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "toundra-inspire-rettangolare-pass"
   },
   {
-    "ID FORMATO": "R-42X32-TOUNDRA-NOPASS",
+    "ID FORMATO": "T2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "2",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare in vero legno. Aggiunge carattere e un tocco di naturalezza ai vostri interni. Senza passe-partout. Fissaggi orizzontali e verticali. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Rovere",
@@ -419,11 +412,11 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "toundra-inspire-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-40,8x30,8-GLAM-PASS",
+    "ID FORMATO": "G1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "40.8",
     "ALTEZZA": "30.8",
-    "CARTA INCORNICIATA": "59",
+    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "0.85",
     "PROFILO FRONTALE": "2",
     "PASSEPARTOUT": "Si",
@@ -434,14 +427,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "glam-inspire-rettangolare-pass"
   },
   {
-    "ID FORMATO": "R-40,8x30,8-GLAM-NOPASS",
+    "ID FORMATO": "G2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "40.8",
     "ALTEZZA": "30.8",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "0.85",
     "PROFILO FRONTALE": "2",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in metallo dorato lucido spazzolato senza passe-partout. Vetro di protezione Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Oro",
@@ -449,11 +441,11 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "glam-inspire-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-50,8X40,8-GLAM",
+    "ID FORMATO": "G3",
     "FORMA": "rettangolare",
     "LARGHEZZA": "50.8",
     "ALTEZZA": "40.8",
-    "CARTA INCORNICIATA": "59",
+    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "0.85",
     "PROFILO FRONTALE": "2",
     "PASSEPARTOUT": "Si",
@@ -464,14 +456,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "glam-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "R-42,5X32,5-ARIANE-NOPASS",
+    "ID FORMATO": "A1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42.5",
     "ALTEZZA": "32.5",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "5",
     "PROFILO FRONTALE": "2",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare senza passe-partout, realizzata in MDF colore nero o beige con finitura opaca e protezione frontale in plexiglass. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Nero, Beige",
@@ -479,11 +470,11 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "pente-ariane-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-42,5X32,5-ARIANE-PASS",
+    "ID FORMATO": "A2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42.5",
     "ALTEZZA": "32.5",
-    "CARTA INCORNICIATA": "59",
+    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "5",
     "PROFILO FRONTALE": "2",
     "PASSEPARTOUT": "SI",
@@ -494,7 +485,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "pente-ariane-rettangolare-pass"
   },
   {
-    "ID FORMATO": "R-52,5X42,5-ARIANE",
+    "ID FORMATO": "A3",
     "FORMA": "rettangolare",
     "LARGHEZZA": "52.5",
     "ALTEZZA": "42.5",
@@ -509,11 +500,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "pente-ariane-rettangolare"
   },
   {
-    "ID FORMATO": "R-32X23-TONDY",
+    "ID FORMATO": "T1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "32",
     "ALTEZZA": "23",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "1.3",
     "PASSEPARTOUT": "NO",
@@ -524,11 +514,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "tondy-rettangolare"
   },
   {
-    "ID FORMATO": "R-32X26-TONDY",
+    "ID FORMATO": "T2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "32",
     "ALTEZZA": "26",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "1.3",
     "PASSEPARTOUT": "NO",
@@ -539,11 +528,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "tondy-rettangolare"
   },
   {
-    "ID FORMATO": "R-37X27-TONDY",
+    "ID FORMATO": "T3",
     "FORMA": "rettangolare",
     "LARGHEZZA": "37",
     "ALTEZZA": "27",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "1.3",
     "PASSEPARTOUT": "NO",
@@ -554,11 +542,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "tondy-rettangolare"
   },
   {
-    "ID FORMATO": "R-32X26-MILO-INSPIRE",
+    "ID FORMATO": "M1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "32",
     "ALTEZZA": "26",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "3",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "NO",
@@ -569,11 +556,11 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-inspire-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-52X42-MILO-INSPIRE",
+    "ID FORMATO": "M2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "52",
     "ALTEZZA": "42",
-    "CARTA INCORNICIATA": "59",
+    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "3",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "Si",
@@ -584,11 +571,11 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "Q-42x42-MILO-INSPIRE",
+    "ID FORMATO": "M3",
     "FORMA": "quadrato",
     "LARGHEZZA": "42",
     "ALTEZZA": "42",
-    "CARTA INCORNICIATA": "59",
+    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "3",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "Si",
@@ -599,7 +586,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-inspire-quadrato-pass"
   },
   {
-    "ID FORMATO": "Q-32X32-MILO-INSPIRE",
+    "ID FORMATO": "M4",
     "FORMA": "quadrato",
     "LARGHEZZA": "32",
     "ALTEZZA": "32",
@@ -614,7 +601,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-inspire-quadrato-nopass"
   },
   {
-    "ID FORMATO": "R-42x32-MILO-INSPIRE-PASS",
+    "ID FORMATO": "M5",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
@@ -629,11 +616,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-inspire-rettangolare-pass"
   },
   {
-    "ID FORMATO": "R-42x32-MILO-INSPIRE--NOPASS",
+    "ID FORMATO": "M6",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "3",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "No",
@@ -644,22 +630,21 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-inspire-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-42,5X32,5-MILO-CASE-NOPASS",
+    "ID FORMATO": "M7",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42.5",
     "ALTEZZA": "32.5",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "4.5",
     "PROFILO FRONTALE": "1.8",
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore legno naturale chiaro con finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica",
-    "COLORI CORNICE": "Betulla",
+    "COLORI CORNICE": "Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-case-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-42,5X32,5-MILO-CASE-PASS",
+    "ID FORMATO": "M8",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42.5",
     "ALTEZZA": "32.5",
@@ -669,12 +654,12 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "SI",
     "OPERA VISIBILE": "29X20",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore legno naturale chiaro con finitura opaca, vetro di protezione, con passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica",
-    "COLORI CORNICE": "Betulla",
+    "COLORI CORNICE": "Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-case-rettangolare-pass"
   },
   {
-    "ID FORMATO": "Q-32,5X32,5-MILO-CASE",
+    "ID FORMATO": "M9",
     "FORMA": "quadrato",
     "LARGHEZZA": "32.5",
     "ALTEZZA": "32.5",
@@ -684,12 +669,12 @@ export const formatsAndPrices: Record<string, string>[] = [
     "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno colore legno naturale chiaro con finitura opaca, vetro di protezione, senza passepartout. Stampa interna su carta satinata 300g/m² ad alta densità cromatica",
-    "COLORI CORNICE": "Betulla",
+    "COLORI CORNICE": "Rovere",
     "PROTEZIONE": "Vetro",
     "FOTO CAMPIONE": "milo-case-quadrato"
   },
   {
-    "ID FORMATO": "Q-42X42-MILO-2",
+    "ID FORMATO": "M10",
     "FORMA": "quadrato",
     "LARGHEZZA": "42",
     "ALTEZZA": "42",
@@ -704,11 +689,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-2-inspire-quadrato-pass"
   },
   {
-    "ID FORMATO": "Q-32X32-MILO-2",
+    "ID FORMATO": "M11",
     "FORMA": "quadrato",
     "LARGHEZZA": "32",
     "ALTEZZA": "32",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "NO",
@@ -719,7 +703,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-2-inspire-quadrato-nopass"
   },
   {
-    "ID FORMATO": "R-52X42-MILO-2",
+    "ID FORMATO": "M12",
     "FORMA": "rettangolare",
     "LARGHEZZA": "52",
     "ALTEZZA": "42",
@@ -734,11 +718,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-pass"
   },
   {
-    "ID FORMATO": "R-32X26-MILO-2",
+    "ID FORMATO": "M13",
     "FORMA": "rettangolare",
     "LARGHEZZA": "32",
     "ALTEZZA": "26",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "NO",
@@ -749,11 +732,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-31,2X22,5-MILO-2",
+    "ID FORMATO": "M14",
     "FORMA": "rettangolare",
     "LARGHEZZA": "31.2",
     "ALTEZZA": "22.5",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "NO",
@@ -764,7 +746,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-42X32-MILO-2-PASS",
+    "ID FORMATO": "M15",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
@@ -779,11 +761,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-pass"
   },
   {
-    "ID FORMATO": "R-42X32-MILO-2-NOPASS",
+    "ID FORMATO": "M16",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "NO",
@@ -794,14 +775,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "milo-2-inspire-rettangolare-nopass"
   },
   {
-    "ID FORMATO": "R-31,5X23-NWOOD",
+    "ID FORMATO": "W1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "31.5",
     "ALTEZZA": "23",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "1.5",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "29,7x21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno chiaro naturale e plexiglass di protezione. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Betulla",
@@ -809,14 +789,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "natural-wood-rettangolare"
   },
   {
-    "ID FORMATO": "Q-31,8X31,8-NWOOD",
+    "ID FORMATO": "W2",
     "FORMA": "quadrata",
     "LARGHEZZA": "31.8",
     "ALTEZZA": "31.8",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "1.5",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice quadrata in legno chiaro naturale e plexiglass di protezione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Betulla",
@@ -824,14 +803,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "natural-wood-quadrato"
   },
   {
-    "ID FORMATO": "R-40X32-NWOOD",
+    "ID FORMATO": "W3",
     "FORMA": "rettangolare",
     "LARGHEZZA": "40",
     "ALTEZZA": "32",
-    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "1.5",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno chiaro naturale e plexiglass di protezione. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Betulla",
@@ -839,14 +817,14 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "natural-wood-rettangolare"
   },
   {
-    "ID FORMATO": "R-45x32,7-NWOOD",
+    "ID FORMATO": "W4",
     "FORMA": "rettangolare",
     "LARGHEZZA": "45",
     "ALTEZZA": "32.7",
     "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "1.5",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "42x29,7",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice in legno chiaro naturale e plexiglass di protezione. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Betulla",
@@ -854,14 +832,14 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "natural-wood-rettangolare"
   },
   {
-    "ID FORMATO": "Q-32,8X32,8-SBANG",
+    "ID FORMATO": "SB1",
     "FORMA": "quadrato",
     "LARGHEZZA": "32.8",
     "ALTEZZA": "32.8",
     "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "3.4",
     "PROFILO FRONTALE": "1.7",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30x30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice quadrata realizzata in legno colore nero con finitura opaca e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Nero",
@@ -869,14 +847,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "sbang-inspire-quadrato"
   },
   {
-    "ID FORMATO": "R-42,4X32,4-SBANG",
+    "ID FORMATO": "SB2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42.4",
     "ALTEZZA": "32.4",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "3.4",
     "PROFILO FRONTALE": "1.7",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero con finitura opaca e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Nero",
@@ -884,14 +861,14 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "sbang-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "R-47,4X32,4-SBANG",
+    "ID FORMATO": "SB3",
     "FORMA": "rettangolare",
     "LARGHEZZA": "47.4",
     "ALTEZZA": "32.4",
     "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "3.4",
     "PROFILO FRONTALE": "1.7",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "45X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero con finitura opaca e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti, per adattarsi allo spazio che hai a disposizione. Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Nero",
@@ -899,14 +876,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "sbang-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "R-44,8X32,5-SBANG",
+    "ID FORMATO": "SB4",
     "FORMA": "rettangolare",
     "LARGHEZZA": "44.8",
     "ALTEZZA": "32.5",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "3.4",
     "PROFILO FRONTALE": "1.7",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "42x29,7",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero con finitura opaca e protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Nero",
@@ -914,14 +890,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "sbang-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "R-41X31-NIELSEN",
+    "ID FORMATO": "NS1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "41",
     "ALTEZZA": "31",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "1",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "40X30",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore grigio/argento, nero, bianco, giallo/dorato o beige con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti . Stampa interna Fine Art su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Argento, Nero, Bianco, Oro, Beige",
@@ -929,14 +904,14 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
   },
   {
-    "ID FORMATO": "R-43X30,7-NIELSEN",
+    "ID FORMATO": "NS2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "43",
     "ALTEZZA": "30.7",
     "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "2",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "42x29,7",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore nero, con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Nero",
@@ -944,14 +919,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
   },
   {
-    "ID FORMATO": "R-32X22-NIELSEN",
+    "ID FORMATO": "NS3",
     "FORMA": "rettangolare",
     "LARGHEZZA": "32",
     "ALTEZZA": "22",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "1",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "30x20",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore nero o bianco con finitura satinata. Protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Nero, Bianco",
@@ -959,14 +933,13 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
   },
   {
-    "ID FORMATO": "R-30,7X22-NIELSEN",
+    "ID FORMATO": "NS4",
     "FORMA": "rettangolare",
     "LARGHEZZA": "30.7",
     "ALTEZZA": "22",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "1",
-    "PASSEPARTOUT": "No",
+    "PASSEPARTOUT": "NO",
     "OPERA VISIBILE": "29,7X21",
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in alluminio colore nero, bianco, grigio/argento o beige, con la protezione frontale in vetro. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna HD su carta satinata 300g/m² ad alta densità cromatica.",
     "COLORI CORNICE": "Argento, Nero, Bianco, Beige",
@@ -974,11 +947,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
   },
   {
-    "ID FORMATO": "R-31X25-NIELSEN",
+    "ID FORMATO": "NS5",
     "FORMA": "rettangolare",
     "LARGHEZZA": "31",
     "ALTEZZA": "25",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "2",
     "PROFILO FRONTALE": "1",
     "PASSEPARTOUT": "NO",
@@ -989,7 +961,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "accent-nielsen-rettangolare"
   },
   {
-    "ID FORMATO": "Q-31X31-NIELSEN",
+    "ID FORMATO": "NS6",
     "FORMA": "quadrato",
     "LARGHEZZA": "31",
     "ALTEZZA": "31",
@@ -1004,11 +976,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "accent-nielsen-quadrato"
   },
   {
-    "ID FORMATO": "R-45X32,7-DIAGONAL",
+    "ID FORMATO": "D1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "45",
     "ALTEZZA": "32.7",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "3.4",
     "PROFILO FRONTALE": "1.7",
     "PASSEPARTOUT": "NO",
@@ -1019,11 +990,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "diagonal-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "R-32,7X24-HOUSE",
+    "ID FORMATO": "H1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "32.7",
     "ALTEZZA": "24",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "1.5",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "NO",
@@ -1034,11 +1004,11 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "house-3-rettangolare"
   },
   {
-    "ID FORMATO": "R-33X27-HOUSE",
+    "ID FORMATO": "H2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "33",
     "ALTEZZA": "27",
-    "CARTA INCORNICIATA": "69",
+    "CARTA INCORNICIATA": "59",
     "PROFONDITA CORNICE": "1.5",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "NO",
@@ -1049,11 +1019,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "house-3-rettangolare"
   },
   {
-    "ID FORMATO": "R-43X33-HOUSE",
+    "ID FORMATO": "H3",
     "FORMA": "rettangolare",
     "LARGHEZZA": "43",
     "ALTEZZA": "33",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "1.5",
     "PROFILO FRONTALE": "1.5",
     "PASSEPARTOUT": "NO",
@@ -1064,11 +1033,10 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "house-3-rettangolare"
   },
   {
-    "ID FORMATO": "R-41X31-LILA",
+    "ID FORMATO": "L1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "41",
     "ALTEZZA": "31",
-    "CARTA INCORNICIATA": "69",
     "PROFONDITA CORNICE": "1",
     "PROFILO FRONTALE": "1",
     "PASSEPARTOUT": "NO",
@@ -1079,7 +1047,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "lila-rettangolare"
   },
   {
-    "ID FORMATO": "C-NORM-39,5X29,5",
+    "ID FORMATO": "C1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "39.5",
     "ALTEZZA": "29.5",
@@ -1089,7 +1057,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carta-norm"
   },
   {
-    "ID FORMATO": "C-MAX-44,2X31,5",
+    "ID FORMATO": "C2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "44.2",
     "ALTEZZA": "31.5",
@@ -1099,7 +1067,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carta-max"
   },
   {
-    "ID FORMATO": "C-QUAD-31,5X31,5",
+    "ID FORMATO": "C3",
     "FORMA": "quadrata",
     "LARGHEZZA": "31.5",
     "ALTEZZA": "31.5",

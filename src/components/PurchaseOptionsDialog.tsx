@@ -154,7 +154,18 @@ export default function PurchaseOptionsDialog({
 
   const support = getSupports().find((s) => s["ID SUPPORTO"] === supportId);
   const isMaster = norm(supportId) === MASTER_ID;
-  const sizeRows = rows.filter((r) => priceFor(r, supportId));
+
+  // ORDINAMENTO AUTOMATICO DAL PIÙ PICCOLO AL PIÙ GRANDE (per area cm²)
+  const sizeRows = useMemo(() => {
+    return rows
+      .filter((r) => priceFor(r, supportId))
+      .sort((a, b) => {
+        const areaA = num(a["LARGHEZZA"]) * num(a["ALTEZZA"]);
+        const areaB = num(b["LARGHEZZA"]) * num(b["ALTEZZA"]);
+        return areaA - areaB;
+      });
+  }, [rows, supportId]);
+
   const format: Row | undefined = sizeRows.find((r) => r["ID FORMATO"] === formatId) || sizeRows[0];
   const colors = format && isFramed(supportId) ? parseColors(format["COLORI CORNICE"]) : [];
   const color = colors[Math.min(colorIdx, Math.max(colors.length - 1, 0))];
@@ -226,6 +237,9 @@ export default function PurchaseOptionsDialog({
   const detailLines = (r: Row, sid: string): Line[] => {
     const L: Line[] = [];
     const framed = isFramed(sid);
+    if (r["ID FORMATO"]) {
+      L.push({ label: t("Codice modello", "Model code"), value: r["ID FORMATO"] });
+    }
     L.push({
       label: framed ? t("Misura esterna del quadro", "Outer frame size") : t("Misura del foglio", "Sheet size"),
       value: `${fmtNum(num(r["LARGHEZZA"]))} × ${fmtNum(num(r["ALTEZZA"]))} cm`,
@@ -258,11 +272,14 @@ export default function PurchaseOptionsDialog({
     setColorIdx(0);
     setSelectedPhotoIdx(0);
     if (norm(id) !== MASTER_ID) {
-      setFormatId(
-        rows.find((r) => priceFor(r, id))?.["ID FORMATO"] ||
-          allRows.find((r) => priceFor(r, id))?.["ID FORMATO"] ||
-          ""
-      );
+      const sorted = rows
+        .filter((r) => priceFor(r, id))
+        .sort((a, b) => num(a["LARGHEZZA"]) * num(a["ALTEZZA"]) - num(b["LARGHEZZA"]) * num(b["ALTEZZA"]));
+      const match =
+        sorted[0]?.["ID FORMATO"] ||
+        allRows.find((r) => priceFor(r, id))?.["ID FORMATO"] ||
+        "";
+      setFormatId(match);
     }
     go("format");
   };
@@ -658,11 +675,11 @@ export default function PurchaseOptionsDialog({
                   <p className="text-2xl font-bold text-black pt-1">{eur(total)}</p>
                 </div>
               ) : (
-                /* LAYOUT PULITO A 2 COLONNE: ZERO RIPETIZIONI */
+                /* LAYOUT REATTIVO A 2 COLONNE SU DESKTOP */
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
                     
-                    {/* COLONNA SINISTRA: Solo Formati e Scelta Colore (Super compatto) */}
+                    {/* COLONNA SINISTRA: Formati ordinati per grandezza con targhetta ID FORMATO */}
                     <div className="space-y-4 md:col-span-7">
                       <div>
                         <p className={label}>{t("Formati disponibili", "Available sizes")}</p>
@@ -682,16 +699,24 @@ export default function PurchaseOptionsDialog({
                                   setColorIdx(0);
                                   setSelectedPhotoIdx(0);
                                 }}
-                                className={`p-3 rounded text-left transition-all cursor-pointer ${
+                                className={`p-3 rounded text-left transition-all cursor-pointer flex flex-col justify-between ${
                                   active
                                     ? "bg-white border-2 border-black shadow-md ring-1 ring-black/20"
                                     : "bg-white/60 border border-[#D4BE96] hover:border-black"
                                 }`}
                               >
-                                <span className="block text-[13px] font-bold text-black">
-                                  {w && h ? `${w} × ${h} cm` : fid}
-                                </span>
-                                <span className="block text-[12.5px] font-extrabold text-black mt-1">
+                                <div>
+                                  {/* TARGHETTA IDENTIFICATIVA (M6, M7, W1, SB1...) */}
+                                  {fid && (
+                                    <span className="inline-block text-[9.5px] tracking-wider uppercase font-extrabold text-black/70 bg-black/5 px-1.5 py-0.5 rounded border border-black/10 mb-1.5">
+                                      {fid}
+                                    </span>
+                                  )}
+                                  <span className="block text-[13px] font-bold text-black leading-snug">
+                                    {w && h ? `${w} × ${h} cm` : fid}
+                                  </span>
+                                </div>
+                                <span className="block text-[12.5px] font-extrabold text-black mt-2">
                                   {eur(p)}
                                 </span>
                               </button>
@@ -795,7 +820,7 @@ export default function PurchaseOptionsDialog({
                         </div>
                       )}
 
-                      {/* Box Caratteristiche Tecniche (Solo Misure Oggettive) */}
+                      {/* Box Caratteristiche Tecniche (Misure Oggettive) */}
                       <div className="rounded border border-[#D4BE96] p-3.5 bg-white/50 space-y-2">
                         <p className="text-[10.5px] tracking-[0.25em] uppercase font-bold text-black">
                           {t("Caratteristiche tecniche", "Technical specifications")}
@@ -836,9 +861,8 @@ export default function PurchaseOptionsDialog({
               )}
             </div>
           ) : step === "form" ? (
-            /* MODULO DATI DI CONTATTO */
+            /* MODULO DATI DI CONTATTO: MASSIMA CHIAREZZA E ZERO PRESSIONE */
             <form onSubmit={toSummary} className="space-y-4">
-              {/* TRAPPOLA INVISIBILE ANTI-SPAM (HONEYPOT BOT TRAP) */}
               <input {...guard.trapProps} />
 
               <Crumbs />
@@ -848,18 +872,31 @@ export default function PurchaseOptionsDialog({
                 </p>
                 <p className="text-base font-bold text-black mt-0.5">{choice?.priceText}</p>
               </div>
-              <p className="text-[12.5px] text-black">
-                {t(
-                  "Inserisci i tuoi recapiti per ricevere il preventivo completo di spese di spedizione personalizzate. Nessun pagamento anticipato.",
-                  "Enter your details to receive a full quote including custom shipping. No advance payment."
-                )}
-              </p>
 
-              {/* RIGA 1: Email e Nome */}
+              {/* BOX RASSICURANTE: SOLO EMAIL NECESSARIA, IL RESTO FACOLTATIVO */}
+              <div className="rounded border border-[#D4BE96] bg-white/60 p-3.5 space-y-1.5 shadow-sm">
+                <p className="text-[13px] text-black font-bold leading-snug">
+                  {t(
+                    "L'email è l'unico dato necessario per ricevere il preventivo. Nessun pagamento anticipato.",
+                    "Your email is the only required detail to receive the quote. No advance payment."
+                  )}
+                </p>
+                <p className="text-[12px] text-black/75 leading-relaxed font-medium">
+                  {t(
+                    "I dati di località (Nazione e CAP) sono del tutto facoltativi: compilarli ti permette di ricevere subito il costo esatto di spedizione nel preventivo.",
+                    "Location details (Country and Postal Code) are completely optional: filling them in allows you to receive the exact shipping cost right away."
+                  )}
+                </p>
+              </div>
+
+              {/* RIGA 1: Email (Obbligatoria) e Nome (Facoltativo) */}
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
-                    Email *
+                  <label className="block text-[10.5px] tracking-[0.15em] uppercase font-bold text-black mb-1">
+                    Email <span className="text-[#a62b2b] text-[13px] font-black">*</span>{" "}
+                    <span className="text-[9.5px] text-[#a62b2b] font-bold normal-case tracking-normal">
+                      ({t("Unico campo obbligatorio", "Required field")})
+                    </span>
                   </label>
                   <Input
                     type="email"
@@ -871,8 +908,11 @@ export default function PurchaseOptionsDialog({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
-                    {t("Nome e Cognome", "Full name")}
+                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                    {t("Nome e Cognome", "Full name")}{" "}
+                    <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                      ({t("facoltativo", "optional")})
+                    </span>
                   </label>
                   <Input
                     value={f.name}
@@ -883,11 +923,14 @@ export default function PurchaseOptionsDialog({
                 </div>
               </div>
 
-              {/* RIGA 2: Telefono e Nazione */}
+              {/* RIGA 2: Telefono (Facoltativo) e Nazione (Consigliata per la spedizione) */}
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
-                    {t("Telefono", "Phone")}
+                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                    {t("Telefono", "Phone")}{" "}
+                    <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                      ({t("facoltativo", "optional")})
+                    </span>
                   </label>
                   <Input
                     value={f.phone}
@@ -897,8 +940,11 @@ export default function PurchaseOptionsDialog({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
-                    {t("Nazione", "Country")}
+                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black mb-1">
+                    {t("Nazione", "Country")}{" "}
+                    <span className="text-[9.5px] text-black/70 font-semibold normal-case tracking-normal">
+                      ({t("consigliata per spedizione", "recommended for shipping")})
+                    </span>
                   </label>
                   <Input
                     value={f.country}
@@ -909,11 +955,14 @@ export default function PurchaseOptionsDialog({
                 </div>
               </div>
 
-              {/* RIGA 3: Città, CAP e Indirizzo civico */}
+              {/* RIGA 3: Città, CAP (Consigliato per spedizione) e Indirizzo */}
               <div className="grid sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
-                    {t("Città", "City")}
+                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                    {t("Città", "City")}{" "}
+                    <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                      ({t("facoltativa", "optional")})
+                    </span>
                   </label>
                   <Input
                     value={f.city}
@@ -923,8 +972,11 @@ export default function PurchaseOptionsDialog({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
-                    {t("CAP", "Postal code")}
+                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black mb-1">
+                    {t("CAP", "Postal code")}{" "}
+                    <span className="text-[9.5px] text-black/70 font-semibold normal-case tracking-normal">
+                      ({t("consigliato per spedizione", "recommended for shipping")})
+                    </span>
                   </label>
                   <Input
                     value={f.zip}
@@ -934,8 +986,11 @@ export default function PurchaseOptionsDialog({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
-                    {t("Indirizzo (Via e n.)", "Street address")}
+                  <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                    {t("Indirizzo (Via e n.)", "Street address")}{" "}
+                    <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                      ({t("facoltativo", "optional")})
+                    </span>
                   </label>
                   <Input
                     value={f.address}
@@ -946,17 +1001,20 @@ export default function PurchaseOptionsDialog({
                 </div>
               </div>
 
-              {/* RIGA 4: Note */}
+              {/* RIGA 4: Note (Facoltative) */}
               <div>
-                <label className="block text-[10px] tracking-[0.2em] uppercase font-bold text-black mb-1">
-                  {t("Note o richieste particolari", "Notes or special requests")}
+                <label className="block text-[10px] tracking-[0.15em] uppercase font-bold text-black/75 mb-1">
+                  {t("Note o richieste particolari", "Notes or special requests")}{" "}
+                  <span className="text-[9.5px] text-black/50 font-medium normal-case tracking-normal">
+                    ({t("facoltative", "optional")})
+                  </span>
                 </label>
                 <Textarea
                   rows={3}
                   value={f.notes}
                   onChange={(e) => setF({ ...f, notes: e.target.value })}
                   className={input}
-                  placeholder={t("Es. tempi desiderati, dedica, richiesta cornice personalizzata…", "E.g. preferred timing, dedication, custom frame…")}
+                  placeholder={t("Es. dedica, esigenze di consegna, richiesta cornice personalizzata…", "E.g. dedication, delivery timing, custom frame…")}
                 />
               </div>
 
