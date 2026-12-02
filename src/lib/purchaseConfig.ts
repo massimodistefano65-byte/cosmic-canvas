@@ -115,18 +115,21 @@ export const TEXTS = {
     it: "Configurazione dell'opera e invio della richiesta di preventivo. Non si tratta ancora di un acquisto: il preventivo verrà inviato via email e il pagamento avverrà solo dopo la sua accettazione.",
     en: "Configure the artwork and send a quote request. This is not a purchase yet: the quote will be sent by email and payment is made only after it has been accepted.",
   },
-  infoBox: {
+    infoBox: {
     it: [
       "Stampe e cornici vengono realizzate tramite laboratori e fornitori esterni: disponibilità e tempi vengono verificati alla ricezione della richiesta e comunicati nel preventivo, prima di qualsiasi conferma.",
+      "Ogni opera viene spedita con certificato di autenticità firmato dall'artista.",
       "Spedizione esclusa dai prezzi indicati: il costo dipende dalla destinazione e viene indicato nel preventivo.",
       "Pagamento solo dopo l'accettazione del preventivo: bonifico bancario o PayPal (anche con carta Visa e Mastercard).",
     ],
     en: [
       "Prints and frames are produced through external laboratories and suppliers: availability and timing are checked when the request is received and stated in the quote, before any confirmation.",
+      "Each artwork is shipped with a certificate of authenticity signed by the artist.",
       "Shipping is not included in the prices shown: the cost depends on the destination and is stated in the quote.",
       "Payment only after the quote is accepted: bank transfer or PayPal (Visa and Mastercard cards accepted via PayPal).",
     ],
   },
+
   privacy: {
     it: "Titolare del trattamento: Massimo Di Stefano, arte@massimodistefano.com. I dati vengono raccolti esclusivamente per formulare e inviare il preventivo, sono conservati per il tempo strettamente necessario e non vengono ceduti a terzi né usati per scopi promozionali. È obbligatoria solo l'email.",
     en: "Data controller: Massimo Di Stefano, arte@massimodistefano.com. Data is collected solely to prepare and send the quote, kept only for the time strictly necessary, and never shared with third parties or used for marketing. Only the email is required.",

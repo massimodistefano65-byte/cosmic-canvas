@@ -14,7 +14,6 @@ import {
   fmtCm,
   fmtNum,
   fmtSize,
-  formatShape,
   formatsForShapes,
   getSupports,
   glazingOf,
@@ -126,6 +125,7 @@ export default function PurchaseOptionsDialog({
     if (!isOpen) return;
     setStep("home");
     setHistory([]);
+    setShapeSel("");
     setSent(false);
     setError("");
     setInfoOpen(false);
@@ -169,6 +169,16 @@ export default function PurchaseOptionsDialog({
   const total = basePrice + (color?.extra || 0);
   const supName = (s?: Row) => (s ? t(s["NOME IT"], s["NOME EN"] || s["NOME IT"]) : "");
   const eur = (n: number) => `€ ${fmtNum(n)}`;
+  const shapeLabel = (s: string) =>
+    s === "QUADRATO"
+      ? t("Quadrata", "Square")
+      : s === "RETTANGOLARE"
+      ? t("Rettangolare", "Rectangular")
+      : s === "PANORAMICO"
+      ? t("Panoramica", "Panoramic")
+      : s === "TONDO"
+      ? t("Tonda", "Round")
+      : s;
   const showSquare = (shapeSel || shapes[0]) === "QUADRATO" && !!squareImage;
   const thumb = showSquare ? squareImage : preview;
 
@@ -297,7 +307,7 @@ export default function PurchaseOptionsDialog({
     if (shapes.length > 1)
       lines.unshift({
         label: t("Forma", "Shape"),
-        value: (shapeSel || shapes[0]) === "QUADRATO" ? t("Quadrata", "Square") : t("Rettangolare", "Rectangular"),
+        value: shapeLabel(shapeSel || shapes[0]),
       });
     setChoice({
       title: supName(support),
@@ -687,7 +697,7 @@ export default function PurchaseOptionsDialog({
               {shapes.length > 1 && (
                 <div>
                   <span className={sectionLabel}>{t("Forma", "Shape")}</span>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {shapes.map((s) => {
                       const active = (shapeSel || shapes[0]) === s;
                       return (
@@ -704,7 +714,7 @@ export default function PurchaseOptionsDialog({
                               : "bg-white/70 border border-[#D4CEBF] text-[#18181B] hover:border-[#18181B]"
                           }`}
                         >
-                          {formatShape(s, en)}
+                          {shapeLabel(s)}
                         </button>
                       );
                     })}
@@ -795,7 +805,7 @@ export default function PurchaseOptionsDialog({
                                 >
                                   <span
                                     className="w-3.5 h-3.5 rounded-full border border-black/30 flex-shrink-0"
-                                    style={{ backgroundColor: c.hex }}
+                                    style={{ background: c.hex }}
                                   />
                                   <span className="text-[13px] font-bold text-[#18181B]">{c.name}</span>
                                   {c.extra ? <span className="text-[12px] font-semibold text-[#18181B]">+{eur(c.extra)}</span> : null}

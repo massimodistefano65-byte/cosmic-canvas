@@ -280,7 +280,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "DESCRIZIONE CORNICE E STAMPA": "Cornice rettangolare realizzata in legno colore nero o bianco con finitura opaca e protezione frontale in plexiglass. La cornice ha due ganci sul retro del telaio per il fissaggio orizzontale o verticale sulle pareti. Stampa interna su carta satinata 300g/m² ad alta densità cromatica.",
     "DESCRIZIONE CORNICE E STAMPA EN": "Rectangular wooden frame in matte black or white with a protective plexiglass front. It features two hangers on the back for either horizontal or vertical wall mounting. Printed on high-color-density 300gsm satin paper.",
     "COLORI CORNICE": "Nero, Bianco",
-    "PROTEZIONE": "8",
+    "PROTEZIONE": "Plexiglass",
     "FOTO CAMPIONE": "carol-far-rettangolare"
   },
   {
@@ -391,7 +391,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "sweet-inspire-rettangolare"
   },
   {
-    "ID FORMATO": "T1",
+    "ID FORMATO": "TD1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
@@ -407,7 +407,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "toundra-inspire-rettangolare-pass"
   },
   {
-    "ID FORMATO": "T2",
+    "ID FORMATO": "TD2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "42",
     "ALTEZZA": "32",
@@ -1101,7 +1101,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "lila-rettangolare"
   },
   {
-    "ID FORMATO": "C1",
+    "ID FORMATO": "CT1",
     "FORMA": "rettangolare",
     "LARGHEZZA": "39.5",
     "ALTEZZA": "29.5",
@@ -1112,7 +1112,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carta-norm"
   },
   {
-    "ID FORMATO": "C2",
+    "ID FORMATO": "CT2",
     "FORMA": "rettangolare",
     "LARGHEZZA": "44.2",
     "ALTEZZA": "31.5",
@@ -1123,7 +1123,7 @@ export const formatsAndPrices: Record<string, string>[] = [
     "FOTO CAMPIONE": "carta-max"
   },
   {
-    "ID FORMATO": "C3",
+    "ID FORMATO": "CT3",
     "FORMA": "quadrata",
     "LARGHEZZA": "31.5",
     "ALTEZZA": "31.5",
