@@ -1,9 +1,9 @@
-Golden Dream
+**Golden Dream**
 
 Nel silenzio del subconscio possono emergere immagini che sembrano provenire da uno spazio più profondo della realtà ordinaria.
 Visioni interiori che non si spiegano: si attraversano.
 
-Significato dell’opera
+**Significato dell’opera**
 
 “Golden Dream” nasce da una lunga ricerca personale sul mondo dei sogni, della meditazione e delle immagini interiori che emergono dagli strati più profondi della coscienza.
 Per me il sogno non è soltanto un fenomeno mentale, ma una soglia attraverso cui il subconscio comunica attraverso simboli, energie e forme difficili da tradurre con il linguaggio razionale.
@@ -14,7 +14,8 @@ Il contrasto tra il viola profondo e la luce dorata suggerisce l’incontro tra 
 “Golden Dream” rappresenta per me un’immagine positiva:
 un’apparizione energetica che porta con sé trasformazione, apertura interiore e possibilità di evoluzione.
 
-Tecnica e materia
+**Tecnica e materia**
 
 L’opera è realizzata con tecnica mista su supporto di recupero, utilizzando la superficie di un pianale di tavolino Ikea trasformato attraverso interventi materici e stratificazioni successive.
 Colle viniliche, gesso, acrilici e pigmenti puri costruiscono una materia vibrante e organica, mentre le incisioni concentriche della forma centrale generano un senso di espansione energetica e movimento interiore.
+
