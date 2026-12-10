@@ -1,6 +1,6 @@
 Esistono momenti in cui il cambiamento non è ancora visibile, ma può essere percepito chiaramente come una tensione nell’aria, un movimento sotterraneo che precede la trasformazione.
 
-Significato dell’opera
+**Significato dell’opera**
 
 “Something is Happening” nasce dalla percezione di uno stato di trasformazione imminente.
 Quella sensazione sottile e inquieta che precede un evento, un cambiamento interiore o uno spostamento dell’equilibrio emotivo e percettivo.
@@ -13,9 +13,10 @@ Nulla appare stabile o definitivo: tutto sembra attraversato da un processo di m
 L’opera parla quindi del cambiamento come stato energetico ed emotivo, di quelle trasformazioni profonde che iniziano silenziosamente dentro di noi prima ancora di assumere una forma chiara e riconoscibile.
 “Something is Happening” rappresenta la percezione intuitiva di un movimento invisibile già in atto.
 
-Tecnica e materia
+**Tecnica e materia**
 
 Realizzata su pannello di polistirene, l’opera nasce attraverso una lavorazione diretta della superficie tramite l’utilizzo del calore.
 La materia viene trasformata senza aggiunte esterne, modificando il supporto stesso fino a ottenere rilievi, cavità e strutture organiche che generano una superficie irregolare e vibrante pur partendo da una tavola originariamente piatta.
 Il calore modella il polistirene creando tensioni visive, espansioni e forme circolari che accentuano il senso di energia in movimento presente nell’opera.
 L’intervento cromatico con acrilici, colle, sabbia e aniline amplifica la profondità della superficie e contribuisce a creare un’atmosfera sospesa e dinamica, attraversata da una sensazione di trasformazione imminente.
+

@@ -1,5 +1,5 @@
-
 Un'esplosione materica della dimensione onirica, dove la memoria tridimensionale del subconscio affiora tra solchi di calore, bagliori metallici e sedimentazioni cromatiche.
+
 
 
 ### Significato dell'opera
@@ -9,13 +9,12 @@ Un'esplosione materica della dimensione onirica, dove la memoria tridimensionale
 La tensione espressiva risiede nell'equilibrio dinamico tra le campiture calde e vibranti — che spaziano dalle tonalità del rame arso a quelle del rosso terroso — e le ampie velature minerali e azzurrine che fluttuano sullo sfondo. Questa contrapposizione cromatica e materica simboleggia il contrasto tra l'intensità emotiva della visione onirica e la distanza sospesa del tempo. L'opera diventa così un catalizzatore di introspezione, dove ogni solco e ogni riflesso invitano chi osserva a rintracciare i frammenti del proprio vissuto interiore.
 
 
+
 ### Tecnica e materiali
 
 L'opera sfrutta le peculiarità plastiche del polistirene con uno spessore di 3 cm, lavorato attraverso un processo di modellazione a caldo che ne scava e ne altera la struttura originaria. Su questa superficie tridimensionale e accidentata si sovrappongono strati di colori acrilici, pigmentazioni metalliche e leganti che mettono in risalto la porosità del materiale e la profondità dei solchi. Le zone incise catturano la luce in modo cangiante, conferendo all'opera una spiccata presenza tattile e scultorea.
 
 
-### Web & Social (Siti & Marketplace / Social)
 
-• **Descrizione breve:** Opera materica di grandi dimensioni (120x60x3 cm, 2014) intitolata "Unforgettable dream", realizzata con tecnica mista e modellazione a caldo su polistirene. Un potente rilievo scultoreo e cromatico dove toni rame, rossi terrosi e sfumature eteree tracciano le mappe tridimensionali dell'inconscio e della memoria onirica.  
+### 
 
-• **Tag / Hashtag:** #UnforgettableDream #ContemporaryArt #AbstractArt #MixedMedia #SculpturalPainting #TexturedArt #PolystyreneArt #OniricArt #VisualArt #FineArt
