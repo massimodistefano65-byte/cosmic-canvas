@@ -9,7 +9,7 @@ import { useSectionAudio } from "@/hooks/useSectionAudio";
 import { otherProjects, getOtherProjectBySlug } from "@/lib/archiveData";
 
 const ProgettiIndex = () => {
-  useSectionAudio("archive");
+  useSectionAudio("home");
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
   const current = slug ? getOtherProjectBySlug(slug) : null;

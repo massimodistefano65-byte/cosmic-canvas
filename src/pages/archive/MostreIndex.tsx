@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { exhibitions } from "@/lib/archiveData";
 
 const MostreIndex = () => {
-  useSectionAudio("archive");
+  useSectionAudio("home");
   const { t } = useI18n();
 
   return (

@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { getSlugGradient } from "@/lib/slugGradient";
 
@@ -63,53 +62,35 @@ const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
       {items.map((item, idx) => {
         const size = getSizeForIndex(idx);
         return (
-          <motion.div
+          <div
             key={item.id}
             role="listitem"
-            className="rounded-lg overflow-visible cursor-pointer group relative"
+            className="rounded-lg overflow-hidden cursor-pointer group relative shadow-[0_0_16px_2px_rgba(255,255,255,0.25)] hover:shadow-[0_0_24px_4px_rgba(255,255,255,0.45)] transition-shadow duration-700 border border-white/5"
             style={{
               gridColumn: `span ${size.col}`,
               gridRow: `span ${size.row}`,
+              background: getSlugGradient(item.id),
             }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: (idx % 12) * 0.04 }}
-            viewport={{ once: true }}
             onClick={() => handleSelect(item.id)}
           >
-            <div className="absolute -inset-[3px] rounded-lg opacity-50 group-hover:opacity-80 transition-opacity duration-700 blur-[6px] pointer-events-none bg-white/50" />
-            <div className="relative rounded-lg overflow-hidden w-full h-full border border-white/5">
-              {item.thumbnailUrl ? (
-                <img
-                  src={item.thumbnailUrl}
-                  alt={`${item.title} di Massimo Di Stefano`}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    target.style.display = "none";
-                    const fallback = target.nextElementSibling as HTMLElement | null;
-                    if (fallback) fallback.style.display = "block";
-                  }}
-                />
-              ) : null}
-              <div
-                className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-110"
-                style={{
-                  background: getSlugGradient(item.id),
-                  display: item.thumbnailUrl ? "none" : "block",
+            {item.thumbnailUrl ? (
+              <img
+                src={item.thumbnailUrl}
+                alt={`${item.title} di Massimo Di Stefano`}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                loading={idx < 12 ? "eager" : "lazy"}
+                decoding="async"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
                 }}
-                role="img"
-                aria-label={item.title}
               />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex items-end">
-                <p className="text-white font-medium text-sm p-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 ease-out">
-                  {item.title}
-                </p>
-              </div>
+            ) : null}
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex items-end">
+              <p className="text-white font-medium text-sm p-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 ease-out">
+                {item.title}
+              </p>
             </div>
-          </motion.div>
+          </div>
         );
       })}
     </div>

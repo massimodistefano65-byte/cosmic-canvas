@@ -8,7 +8,7 @@ import { useSectionAudio } from "@/hooks/useSectionAudio";
 import { timeline, TimelineEntry } from "@/lib/archiveData";
 
 const PercorsoEspositivo = () => {
-  useSectionAudio("archive");
+  useSectionAudio("home");
   const [active, setActive] = useState<TimelineEntry | null>(null);
 
   return (

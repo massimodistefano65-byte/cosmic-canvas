@@ -12,7 +12,7 @@ import CertificateDialog from "@/components/CertificateDialog";
 import ShareMenu from "@/components/ShareMenu";
 import MeditationMode from "@/components/MeditationMode";
 import SEOHead from "@/components/SEOHead";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import CrossFadeImage from "@/components/CrossFadeImage";
 import { ArrowLeft, Heart, Stamp, ExternalLink, Info, Bookmark, Download } from "lucide-react";
 import { getArtwork } from "@/lib/artworkData";
@@ -32,8 +32,8 @@ import {
 /** Modalità Meditazione — icona "espandi": quattro angoli aperti verso l'esterno */
 const ExpandIcon = () => (
   <svg
-    width="12"
-    height="12"
+    width="16"
+    height="16"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -49,21 +49,6 @@ const ExpandIcon = () => (
     <path d="M20 15v5h-5" />
   </svg>
 );
-
-const preloadImage = async (src: string) => {
-  if (!src) return;
-  const image = new Image();
-  image.src = src;
-  try {
-    await image.decode();
-  } catch {
-    await new Promise<void>((resolve) => {
-      image.onload = () => resolve();
-      image.onerror = () => resolve();
-    });
-  }
-};
-
 
 const disciplineLabels: Record<string, string> = {
   painting: "Painting",
@@ -168,14 +153,12 @@ const ArtworkDetail = () => {
     }
   }, [discipline, artworkId, emblaApi]);
 
-
-
   const isTshirt = discipline === "t-shirt";
   const purchaseLabel = discipline === "painting"
     ? t("artwork.purchaseOptions")
     : t("artwork.purchaseOptionsExt");
 
-  useSectionAudio(discipline || "home");
+  useSectionAudio(discipline === "photography" ? "painting" : discipline || "home");
 
   const artwork = getArtwork(discipline || "", artworkId || "");
 
@@ -238,7 +221,6 @@ const ArtworkDetail = () => {
     };
   }, [dedicationUrl]);
 
-
   const purchaseUrl = discipline
     ? lang === "en"
       ? `/artworks/${discipline}/purchase-en.md|/artworks/${discipline}/purchase.md`
@@ -294,7 +276,15 @@ const ArtworkDetail = () => {
     : artwork.dimensions;
   const rawPrice = isEn && artwork.priceEn?.trim() ? artwork.priceEn.trim() : (artwork.price ?? "");
   const fromPrice = artwork.isConfigurable && (discipline === "photography" || discipline === "digital-art") ? minPriceForArtwork(artwork.shape) : 0;
-  const displayPrice = isSold ? t("cert.privateCollection") : fromPrice ? `${isEn ? "From" : "A partire da"} € ${String(fromPrice).replace(".", ",")}` : rawPrice;
+  const trimmedRaw = rawPrice.trim();
+  const formattedRawPrice = /^\d+(?:[.,]\d+)?$/.test(trimmedRaw)
+    ? `€ ${trimmedRaw.replace(".", ",")}`
+    : rawPrice;
+  const displayPrice = isSold
+    ? t("cert.privateCollection")
+    : fromPrice
+    ? `${isEn ? "From" : "A partire da"} € ${String(fromPrice).replace(".", ",")}`
+    : formattedRawPrice;
   const showPurchase = (hasPurchase || !!artwork.isConfigurable) && !isSold;
   const effectiveDedication = dedicationMd.trim() || artwork.dedication || "";
   const isArchived = isSold;
@@ -307,14 +297,6 @@ const ArtworkDetail = () => {
       style={{ filter: "drop-shadow(0 0 5px rgba(212,175,122,0.65))" }}
     />
   );
-
-  const gradientMap: Record<string, [string, string]> = {
-    painting: ["rgba(168,85,247,0.3)", "rgba(59,130,246,0.3)"],
-    photography: ["rgba(59,130,246,0.3)", "rgba(20,184,166,0.3)"],
-    "digital-art": ["rgba(236,72,153,0.3)", "rgba(168,85,247,0.3)"],
-    "t-shirt": ["rgba(249,115,22,0.3)", "rgba(239,68,68,0.3)"],
-  };
-  const [gFrom, gTo] = gradientMap[discipline || "painting"] || gradientMap.painting;
 
   const allImages = [
     { url: artwork.main, label: "Opera" },
@@ -337,7 +319,6 @@ const ArtworkDetail = () => {
     else setSelectedImage(index);
   };
 
-
   const zenUrlFor = (idx: number) =>
     idx === 0 && artwork.full ? artwork.full : allImages[idx]?.url || "";
 
@@ -347,7 +328,7 @@ const ArtworkDetail = () => {
         <button
           onClick={() => { setZenImageUrl(zenUrlFor(idx)); setZenOpen(true); }}
           aria-label={t("artwork.tt.zen")}
-          className="w-6 h-6 rounded-full aspect-square shrink-0 border border-border/40 bg-background text-white brightness-125 hover:border-foreground/30 transition-all duration-300 flex items-center justify-center"
+          className="w-9 h-9 rounded-full aspect-square shrink-0 border border-border/40 bg-background text-white brightness-125 hover:border-foreground/30 transition-all duration-300 flex items-center justify-center"
         >
           <ExpandIcon />
         </button>
@@ -490,7 +471,7 @@ const ArtworkDetail = () => {
           {/* RIGHT — Info column */}
           <div
             className="flex-shrink-0 flex flex-col gap-8 pt-[12vh] pb-6 pl-4 pr-10 max-h-[calc(100vh-4rem)] overflow-y-auto overflow-x-visible"
-            style={{ width: "clamp(220px, 24vw, 310px)" }}
+            style={{ width: "clamp(235px, 25vw, 320px)" }}
           >
             <div>
               <h1
@@ -499,7 +480,7 @@ const ArtworkDetail = () => {
               >
                 {artwork.title}
               </h1>
-              <p className="text-[11px] tracking-[0.3em] uppercase mt-3 text-foreground font-light"
+              <p className="text-[14px] tracking-[0.25em] uppercase mt-3 text-white font-normal"
                  style={{ fontFamily: "'Raleway', sans-serif" }}
               >
                 {artwork.year}
@@ -509,23 +490,23 @@ const ArtworkDetail = () => {
             <div className="space-y-4">
               {!isTshirt && (
                 <div className="border-t border-border/30 pt-3">
-                  <p className="text-[9px] tracking-[0.25em] uppercase text-foreground/70 mb-1.5"
+                  <p className="text-[11px] tracking-[0.22em] uppercase text-white/90 mb-1.5 font-medium"
                      style={{ fontFamily: "'Raleway', sans-serif" }}
                   >
                     {t("artwork.dimensions")}
                   </p>
-                  <p className="text-[13px] text-foreground font-light"
+                  <p className="text-[15px] text-white font-normal leading-snug"
                      style={{ fontFamily: "'Raleway', sans-serif" }}
                   >{displayDimensions}</p>
                 </div>
               )}
               <div className="border-t border-border/30 pt-3">
-                <p className="text-[9px] tracking-[0.25em] uppercase text-foreground/70 mb-1.5"
+                <p className="text-[11px] tracking-[0.22em] uppercase text-white/90 mb-1.5 font-medium"
                    style={{ fontFamily: "'Raleway', sans-serif" }}
                 >
                   {t("artwork.technique")}
                 </p>
-                <p className="text-[13px] text-foreground font-light"
+                <p className="text-[15px] text-white font-normal leading-snug"
                    style={{ fontFamily: "'Raleway', sans-serif" }}
                 >{displayTechnique}</p>
               </div>
@@ -544,7 +525,7 @@ const ArtworkDetail = () => {
                 </div>
               ) : (
                 <div className="border-t border-border/30 pt-3">
-                  <p className="text-[9px] tracking-[0.25em] uppercase text-foreground/70 mb-1.5"
+                  <p className="text-[11px] tracking-[0.22em] uppercase text-white/90 mb-1.5 font-medium"
                      style={{ fontFamily: "'Raleway', sans-serif" }}
                   >
                     {t("artwork.price")}
@@ -555,14 +536,14 @@ const ArtworkDetail = () => {
                       onClick={() => setCertificateOpen(true)}
                       aria-label="Apri Certificato di Autenticità Digitale"
                       title={t("artwork.tt.seal")}
-                      className="group w-full text-left text-[13px] font-light flex items-center justify-between cursor-pointer transition-colors text-[#d4af7a] hover:text-[#e6c592]"
+                      className="group w-full text-left text-[15px] font-normal flex items-center justify-between cursor-pointer transition-colors text-[#d4af7a] hover:text-[#e6c592]"
                       style={{ fontFamily: "'Raleway', sans-serif" }}
                     >
                       <span>{displayPrice}</span>
                       {sealIcon(22)}
                     </button>
                   ) : (
-                    <p className="text-[13px] text-foreground font-light"
+                    <p className="text-[15px] text-white font-normal leading-snug"
                        style={{ fontFamily: "'Raleway', sans-serif" }}
                     >
                       <span>{displayPrice || "€ —"}</span>
@@ -575,8 +556,8 @@ const ArtworkDetail = () => {
                   <button
                     type="button"
                     onClick={() => setMeaningOpen(true)}
-                    className="text-[9px] tracking-[0.25em] uppercase text-white cursor-pointer hover:opacity-70 transition-opacity"
-                    style={{ fontFamily: "'Raleway', sans-serif", filter: "brightness(1.25)" }}
+                    className="text-[12px] tracking-[0.22em] uppercase text-white text-left leading-relaxed cursor-pointer hover:opacity-75 transition-opacity"
+                    style={{ fontFamily: "'Raleway', sans-serif" }}
                   >
                     {t("artwork.meaning")}
                   </button>
@@ -587,7 +568,7 @@ const ArtworkDetail = () => {
                   <button
                     type="button"
                     onClick={() => setPurchaseOpen(true)}
-                    className="text-[9px] tracking-[0.25em] uppercase text-white brightness-125 cursor-pointer hover:opacity-70 transition-opacity seal-pulse"
+                    className="text-[12px] tracking-[0.22em] uppercase text-white text-left leading-relaxed cursor-pointer hover:opacity-75 transition-opacity seal-pulse"
                     style={{ fontFamily: "'Raleway', sans-serif" }}
                   >
                     <motion.span
@@ -644,9 +625,9 @@ const ArtworkDetail = () => {
                   <TooltipTrigger asChild>
                     <button
                       onClick={() => setInfoOpen(true)}
-                      className="w-9 h-9 rounded-full border border-border/40 text-white brightness-125 hover:border-foreground/30 transition-all duration-300 flex items-center justify-center"
+                      className="w-9 h-9 rounded-full border border-border/40 text-muted-foreground/80 hover:border-foreground/30 hover:text-foreground transition-all duration-300 flex items-center justify-center"
                     >
-                      <Info size={16} aria-hidden="true" className="seal-pulse" />
+                      <Info size={16} aria-hidden="true" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="top" className="text-xs">{t("artwork.tt.info")}</TooltipContent>
@@ -739,7 +720,7 @@ const ArtworkDetail = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="px-4 pb-8"
+          className="px-4 pb-16"
         >
           {/* 1. FOTO GRANDE */}
           <div ref={mobilePhotoRef} className="relative w-full mb-4 group scroll-mt-20">
@@ -770,7 +751,6 @@ const ArtworkDetail = () => {
             </div>
           </div>
 
-
           {/* 2. TITOLO E ANNO */}
           <div className="mb-6">
             <h1
@@ -779,37 +759,34 @@ const ArtworkDetail = () => {
             >
               {artwork.title}
             </h1>
-            <p className="text-[11px] tracking-[0.25em] uppercase mt-2 text-foreground">
+            <p className="text-[14px] tracking-[0.25em] uppercase mt-2 text-white font-normal">
               {artwork.year}
             </p>
           </div>
-
 
           {/* 3. MINIATURE */}
           {allImages.length > 1 && (
             <div className="flex gap-4 overflow-x-auto pb-4 mb-8 -mx-4 px-4" role="group" aria-label="Immagini dell'opera">
               {allImages.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => selectMobileImage(idx)}
-
-                    className={`flex-shrink-0 w-24 h-24 rounded overflow-hidden border transition-all duration-500 ${
-                      selectedImage === idx
-                        ? "border-accent"
-                        : "border-border/20 hover:border-accent/40"
-                    }`}
-                    style={{ boxShadow: "0 0 8px 2px rgba(255,255,255,0.35)" }}
-                  >
-                    <img
-                      src={img.url}
-                      alt={img.label}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </button>
-                )
-              )}
+                <button
+                  key={idx}
+                  onClick={() => selectMobileImage(idx)}
+                  className={`flex-shrink-0 w-24 h-24 rounded overflow-hidden border transition-all duration-500 ${
+                    selectedImage === idx
+                      ? "border-accent"
+                      : "border-border/20 hover:border-accent/40"
+                  }`}
+                  style={{ boxShadow: "0 0 8px 2px rgba(255,255,255,0.35)" }}
+                >
+                  <img
+                    src={img.url}
+                    alt={img.label}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              ))}
             </div>
           )}
 
@@ -818,17 +795,17 @@ const ArtworkDetail = () => {
             <div className="space-y-3">
               {!isTshirt && (
                 <div className="border-t border-border/30 pt-3">
-                  <p className="text-[10px] tracking-[0.2em] uppercase text-foreground/70 mb-1">
+                  <p className="text-[11px] tracking-[0.2em] uppercase text-white/90 mb-1 font-medium">
                     {t("artwork.dimensions")}
                   </p>
-                  <p className="text-xs text-foreground font-light">{displayDimensions}</p>
+                  <p className="text-sm text-white font-normal">{displayDimensions}</p>
                 </div>
               )}
               <div className="border-t border-border/30 pt-3">
-                <p className="text-[10px] tracking-[0.2em] uppercase text-foreground/70 mb-1">
+                <p className="text-[11px] tracking-[0.2em] uppercase text-white/90 mb-1 font-medium">
                   {t("artwork.technique")}
                 </p>
-                <p className="text-xs text-foreground font-light">{displayTechnique}</p>
+                <p className="text-sm text-white font-normal">{displayTechnique}</p>
               </div>
               {isTshirt && artwork.shopPlatform && artwork.shopUrl ? (
                 <div className="border-t border-border/30 pt-4">
@@ -844,7 +821,7 @@ const ArtworkDetail = () => {
                 </div>
               ) : (
                 <div className="border-t border-border/30 pt-3">
-                  <p className="text-[10px] tracking-[0.2em] uppercase text-foreground/70 mb-1">
+                  <p className="text-[11px] tracking-[0.2em] uppercase text-white/90 mb-1 font-medium">
                     {t("artwork.price")}
                   </p>
                   {isArchived ? (
@@ -852,13 +829,13 @@ const ArtworkDetail = () => {
                       type="button"
                       onClick={() => setCertificateOpen(true)}
                       title={t("artwork.tt.seal")}
-                      className="w-full text-left text-xs font-light flex items-center justify-between cursor-pointer transition-colors text-[#d4af7a] hover:text-[#e6c592]"
+                      className="w-full text-left text-sm font-normal flex items-center justify-between cursor-pointer transition-colors text-[#d4af7a] hover:text-[#e6c592]"
                     >
                       <span>{displayPrice}</span>
                       {sealIcon(20)}
                     </button>
                   ) : (
-                    <p className="text-xs text-foreground font-light">
+                    <p className="text-sm text-white font-normal">
                       <span>{displayPrice || "€ —"}</span>
                     </p>
                   )}
@@ -869,8 +846,7 @@ const ArtworkDetail = () => {
                   <button
                     type="button"
                     onClick={() => setMeaningOpen(true)}
-                    className="text-[10px] tracking-[0.2em] uppercase text-white cursor-pointer hover:opacity-70 transition-opacity"
-                    style={{ filter: "brightness(1.25)" }}
+                    className="text-[12px] tracking-[0.2em] uppercase text-white text-left leading-relaxed cursor-pointer hover:opacity-75 transition-opacity"
                   >
                     {t("artwork.meaning")}
                   </button>
@@ -881,7 +857,7 @@ const ArtworkDetail = () => {
                   <button
                     type="button"
                     onClick={() => setPurchaseOpen(true)}
-                    className="text-[10px] tracking-[0.2em] uppercase text-white brightness-125 cursor-pointer hover:opacity-70 transition-opacity seal-pulse"
+                    className="text-[12px] tracking-[0.2em] uppercase text-white text-left leading-relaxed cursor-pointer hover:opacity-75 transition-opacity seal-pulse"
                   >
                     <motion.span
                       className="inline-block"
@@ -922,9 +898,9 @@ const ArtworkDetail = () => {
               </button>
               <button
                 onClick={() => setInfoOpen(true)}
-                className="w-9 h-9 rounded-full border border-border/40 text-white brightness-125 hover:border-foreground/30 transition-all duration-300 flex items-center justify-center"
+                className="w-9 h-9 rounded-full border border-border/40 text-muted-foreground/80 hover:border-foreground/30 hover:text-foreground transition-all duration-300 flex items-center justify-center"
               >
-                <Info size={16} aria-hidden="true" className="seal-pulse" />
+                <Info size={16} aria-hidden="true" />
               </button>
               <button
                 onClick={async () => {

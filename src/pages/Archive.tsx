@@ -11,7 +11,7 @@ import { exhibitions, videos, downloads, criticisms, otherProjects } from "@/lib
  * Ogni card apre la sotto-sezione dedicata.
  */
 const Archive = () => {
-  useSectionAudio("archive");
+  useSectionAudio("home");
   const { t } = useI18n();
 
   const hasMostre = exhibitions.length > 0; // "Percorso Espositivo" è sempre presente come timeline
