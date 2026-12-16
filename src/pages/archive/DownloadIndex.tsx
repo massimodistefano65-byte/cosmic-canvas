@@ -8,7 +8,7 @@ import { useSectionAudio } from "@/hooks/useSectionAudio";
 import { downloads } from "@/lib/archiveData";
 
 const DownloadIndex = () => {
-  useSectionAudio("archive");
+  useSectionAudio("home");
 
   return (
     <div className="min-h-screen bg-background text-foreground">

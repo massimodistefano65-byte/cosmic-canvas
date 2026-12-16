@@ -2,6 +2,7 @@ import React from 'react';
 import Navbar from "@/components/Navbar";
 import SEOHead from "@/components/SEOHead";
 import { useI18n } from "@/lib/i18n";
+import { useSectionAudio } from "@/hooks/useSectionAudio";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -81,6 +82,7 @@ const geoImages: Record<number, string> = {
 
 export default function PaginaBio() {
   const { t } = useI18n();
+  useSectionAudio("home");
 
   return (
     <main className="min-h-screen bg-background text-foreground antialiased font-sans">

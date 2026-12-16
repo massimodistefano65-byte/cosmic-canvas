@@ -13,7 +13,7 @@ import { criticisms, getCriticismBySlug } from "@/lib/archiveData";
  * (rendering del popup editoriale sopra alla griglia).
  */
 const CritichePagina = () => {
-  useSectionAudio("archive");
+  useSectionAudio("home");
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
   const current = slug ? getCriticismBySlug(slug) : null;

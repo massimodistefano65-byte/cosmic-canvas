@@ -27,7 +27,7 @@ const socialLinks = [
 
 const Contact = () => {
   const { t } = useI18n();
-  useSectionAudio("contact");
+  useSectionAudio("digital-art");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
