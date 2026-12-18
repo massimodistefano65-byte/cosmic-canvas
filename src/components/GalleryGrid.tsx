@@ -78,7 +78,7 @@ const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
                 src={item.thumbnailUrl}
                 alt={`${item.title} di Massimo Di Stefano`}
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                loading={idx < 12 ? "eager" : "lazy"}
+                loading={idx < 6 ? "eager" : "lazy"}
                 decoding="async"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";

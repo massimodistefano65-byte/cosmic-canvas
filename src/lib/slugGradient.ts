@@ -18,7 +18,7 @@ export function getSlugGradient(slug: string): string {
   const hue1 = h % 360;
   const hue2 = (hue1 + 40 + (h % 60)) % 360;
   // Toni cosmici: saturazione media, luminosità contenuta, alpha morbida
-  const c1 = `hsla(${hue1}, 55%, 35%, 0.55)`;
-  const c2 = `hsla(${hue2}, 60%, 25%, 0.55)`;
+  const c1 = `hsla(${hue1}, 55%, 62%, 0.9)`;
+  const c2 = `hsla(${hue2}, 60%, 48%, 0.9)`;
   return `linear-gradient(135deg, ${c1}, ${c2})`;
 }
