@@ -1,9 +1,9 @@
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useRef, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { I18nProvider } from "@/lib/i18n";
 import Index from "./pages/Index";
 const Bio = lazy(() => import("./pages/Bio"));
@@ -35,6 +35,41 @@ import PageFade from "./components/PageFade";
 
 const queryClient = new QueryClient();
 
+const AnalyticsTracker = () => {
+  const location = useLocation();
+  const lastTrackedRef = useRef<string>("");
+
+  const sendPageView = () => {
+    if (localStorage.getItem("cookie_consent") !== "accepted") return;
+    const gtag = (window as any).gtag;
+    if (!gtag) return;
+    const pagePath = location.pathname + location.search;
+    if (lastTrackedRef.current === pagePath) return;
+    lastTrackedRef.current = pagePath;
+    gtag("event", "page_view", {
+      page_path: pagePath,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(sendPageView, 80);
+    return () => clearTimeout(timer);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const onConsent = () => {
+      lastTrackedRef.current = "";
+      setTimeout(sendPageView, 80);
+    };
+    window.addEventListener("ga-consent-granted", onConsent);
+    return () => window.removeEventListener("ga-consent-granted", onConsent);
+  }, [location.pathname, location.search]);
+
+  return null;
+};
+
 const App = () => {
   // Block right-click on images globally
   useEffect(() => {
@@ -54,8 +89,9 @@ const App = () => {
         <Toaster />
         <Sonner />
         <AudioProvider>
-        <BrowserRouter>
+       <BrowserRouter>
           <CookieBanner />
+          <AnalyticsTracker />
           <PageFade>
           <Suspense fallback={null}>
           <Routes>

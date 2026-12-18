@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const COOKIE_CONSENT_KEY = "cookie_consent";
-const GA_ID = "G-VYHCCLVYMVM";
+const GA_ID = "G-VYHCCLVMYM";
 
 type ConsentValue = "accepted" | "rejected" | null;
 
@@ -25,11 +25,6 @@ const CookieBanner = () => {
   useEffect(() => {
     const stored = localStorage.getItem(COOKIE_CONSENT_KEY) as ConsentValue;
 
-    const gtag = (window as any).gtag;
-
-    // Set default consent to denied
-   // gtag?.("consent", "default", { analytics_storage: "denied" });
-
     if (stored) {
       updateGAConsent(stored);
     } else {
@@ -41,6 +36,9 @@ const CookieBanner = () => {
   const handleConsent = (value: "accepted" | "rejected") => {
     localStorage.setItem(COOKIE_CONSENT_KEY, value);
     updateGAConsent(value);
+    if (value === "accepted") {
+      window.dispatchEvent(new Event("ga-consent-granted"));
+    }
     setVisible(false);
   };
 
