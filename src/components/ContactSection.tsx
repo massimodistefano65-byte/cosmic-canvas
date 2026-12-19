@@ -213,7 +213,9 @@ const ContactSection = () => {
   Music (Digital Art): "Ambient Celestial Divine Texture with Grains on Top" by bassimat -- https://freesound.org/s/852823/ -- License: CC0
 </p>
 <p className="text-xs font-light tracking-wide mt-1">
-  Music (Painting): "Cosmic Drift" (Autore sconosciuto, traccia royalty-free). Se sei il legittimo proprietario di questo brano, contattami per l'attribuzione o la rimozione
+  {lang === "en"
+    ? 'Music (Painting): "Cosmic Drift" (Unknown author, royalty-free track). If you are the rightful owner of this track, please contact me for attribution or removal'
+    : 'Music (Painting): "Cosmic Drift" (Autore sconosciuto, traccia royalty-free). Se sei il legittimo proprietario di questo brano, contattami per l\'attribuzione o la rimozione'}
 </p>
 <p className="text-xs font-light tracking-wide mt-1">
   Music (T-shirt): "3 guitars, uplifting buildup" by RhysTemple54 -- https://freesound.org/s/846011/ -- License: CC0

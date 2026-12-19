@@ -26,7 +26,7 @@ const socialLinks = [
 ];
 
 const Contact = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   useSectionAudio("digital-art");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -98,12 +98,12 @@ const Contact = () => {
         <div className="max-w-5xl mx-auto px-6 md:px-12">
           {/* Tasto Back */}
           <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-12"
-          >
-            <ArrowLeft size={20} />
-            <span>{t("discipline.back")}</span>
-          </Link>
+          to="/"
+          className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors mb-12"
+        >
+          <ArrowLeft size={20} />
+          <span>{t("discipline.back")}</span>
+        </Link>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -111,11 +111,11 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
           >
             <h1
-              className="text-4xl md:text-6xl mb-2"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300 }}
-            >
-              Contact
-            </h1>
+            className="text-4xl md:text-6xl mb-2"
+            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300 }}
+          >
+            {t("contact.title")}
+          </h1>
             <p className="text-muted-foreground mb-12">
               <a href="mailto:arte@massimodistefano.com" className="hover:text-accent transition-colors">
                 arte@massimodistefano.com
@@ -210,8 +210,10 @@ const Contact = () => {
               Music (Digital Art): "Ambient Celestial Divine Texture with Grains on Top" by bassimat -- https://freesound.org/s/852823/ -- License: Creative Commons 0
             </p>
             <p className="text-xs font-light tracking-wide mt-1">
-  Music (Painting): "Cosmic Drift" (Autore sconosciuto, traccia royalty-free). Se sei il legittimo proprietario di questo brano, contattami per l'attribuzione o la rimozione
-</p>
+              {lang === "en"
+                ? 'Music (Painting): "Cosmic Drift" (Unknown author, royalty-free track). If you are the rightful owner of this track, please contact me for attribution or removal'
+                : 'Music (Painting): "Cosmic Drift" (Autore sconosciuto, traccia royalty-free). Se sei il legittimo proprietario di questo brano, contattami per l\'attribuzione o la rimozione'}
+            </p>
 <p className="text-xs font-light tracking-wide mt-1">
   Music (T-shirt): "3 guitars, uplifting buildup" by RhysTemple54 -- https://freesound.org/s/846011/ -- License: CC0
 </p>

@@ -48,7 +48,7 @@ const translations: Record<string, Record<Lang, string>> = {
   "newsletter.error": { it: "Errore. Riprova.", en: "Error. Please retry." },
 
   // DisciplinePage
-  "discipline.back": { it: "Back", en: "Back" },
+  "discipline.back": { it: "Indietro", en: "Back" },
 
   // Painting
   "painting.intro": {
@@ -73,6 +73,7 @@ const translations: Record<string, Record<Lang, string>> = {
   "section.photography.subtitle": { it: "Cattura della realtà attraverso l'obiettivo", en: "Capturing reality through the lens" },
   "section.digital-art.subtitle": { it: "Arte digitale e composizioni visionarie", en: "Digital art and visionary compositions" },
   "section.t-shirt.subtitle": { it: "Arte indossabile e design esclusivo", en: "Wearable art and exclusive design" },
+  "section.enter": { it: "Entra", en: "Enter" },
 
   // Bio Page - Testi Definitivi Agosto 2026
   "bio.header.tagline": { it: "L'artista della tensione tra Materia e Spirito", en: "The artist of the tension between Matter and Spirit" },
@@ -110,7 +111,7 @@ const translations: Record<string, Record<Lang, string>> = {
   "artwork.dimensions": { it: "Dimensioni", en: "Dimensions" },
   "artwork.technique": { it: "Tecnica", en: "Technique" },
   "artwork.price": { it: "Prezzo", en: "Price" },
-  "artwork.back": { it: "Back", en: "Back" },
+  "artwork.back": { it: "Indietro", en: "Back" },
   "artwork.meaning": { it: "Significato dell'opera", en: "Meaning of the work" },
   "artwork.purchaseOptions": { it: "Opzioni d'acquisto", en: "Purchase options" },
   "artwork.purchaseOptionsExt": { it: "Opzioni d'acquisto e supporti", en: "Purchase options & supports" },

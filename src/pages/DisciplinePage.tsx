@@ -195,21 +195,23 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
         genreOptions={genreOptions}
       />
       <div className="pt-20 pb-12">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <Link
-            to="/"
-            onClick={() => {
-              const element = document.getElementById(config.key);
-              if (element) setTimeout(() => element.scrollIntoView({ behavior: "smooth" }), 100);
-            }}
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-12"
-            aria-label={`Torna alla homepage, sezione ${config.h1}`}
-          >
-            <ArrowLeft size={20} aria-hidden="true" />
-            <span>{t("discipline.back")}</span>
-          </Link>
+      <div className="px-3 md:px-6 mb-10">
+        <Link
+          to="/"
+          onClick={() => {
+            const element = document.getElementById(config.key);
+            if (element) setTimeout(() => element.scrollIntoView({ behavior: "smooth" }), 100);
+          }}
+          className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors drop-shadow-[0_0_6px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+          aria-label={`Torna alla homepage, sezione ${config.h1}`}
+        >
+          <ArrowLeft size={20} aria-hidden="true" />
+          <span>{t("discipline.back")}</span>
+        </Link>
+      </div>
 
-          <motion.div initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
+        <motion.div initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
             <div className="flex items-start justify-between gap-4 mb-4">
               <h1
                 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "4rem", color: "white", lineHeight: 1 }}

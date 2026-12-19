@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 interface StackedSectionProps {
   id: string;
@@ -23,6 +24,7 @@ const StackedSection = ({
   coverImage,
 }: StackedSectionProps) => {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -91,13 +93,13 @@ const StackedSection = ({
             {title}
           </h2>
           <div className="hidden md:block mt-6">
-            <p
-              className="text-sm text-white/70 hover:text-white transition-all duration-300 relative inline-block
-                after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-white after:transition-all after:duration-300 hover:after:w-full"
-            >
-              Enter
-            </p>
-          </div>
+          <p
+            className="text-lg font-normal tracking-wide text-white/95 hover:text-white transition-all duration-300 relative inline-block drop-shadow-[0_0_8px_rgba(255,255,255,0.45)] hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.75)]
+              after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-white after:transition-all after:duration-300 hover:after:w-full"
+          >
+            {t("section.enter")}
+          </p>
+        </div>
         </motion.button>
 
         <motion.p
@@ -112,12 +114,12 @@ const StackedSection = ({
         </motion.p>
 
         <motion.button
-          onClick={() => navigate(route)}
-          className="md:hidden mt-8 px-3 py-1.5 border border-white/70 rounded-lg text-white/70 text-sm font-medium"
-          whileTap={{ scale: 0.95 }}
-        >
-          Enter
-        </motion.button>
+        onClick={() => navigate(route)}
+        className="md:hidden mt-8 px-4 py-1.5 border border-white/85 rounded-lg text-white text-base font-medium shadow-[0_0_10px_rgba(255,255,255,0.25)]"
+        whileTap={{ scale: 0.95 }}
+      >
+        {t("section.enter")}
+      </motion.button>
       </motion.div>
 
       {/* Scroll Indicator (same as Hero). Anchored from the top using the smaller
