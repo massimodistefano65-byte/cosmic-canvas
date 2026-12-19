@@ -1,4 +1,6 @@
 import { useState } from "react";
+import PaymentIcons from "@/components/PaymentIcons";
+import { useSpamGuard } from "@/hooks/useSpamGuard";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Facebook, Instagram, ArrowLeft } from "lucide-react";
@@ -29,6 +31,8 @@ const Contact = () => {
   const { t, lang } = useI18n();
   useSectionAudio("digital-art");
   const [name, setName] = useState("");
+  const guard = useSpamGuard();
+  const nlGuard = useSpamGuard();
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -41,6 +45,7 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (guard.isBot()) { setSent(true); return; }
     setSending(true);
     setError("");
     try {
@@ -63,6 +68,7 @@ const Contact = () => {
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (nlGuard.isBot()) { setNlSent(true); return; }
     setNlSending(true);
     setNlError("");
     try {
@@ -136,6 +142,7 @@ const Contact = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <input {...guard.trapProps} />
                   <Input placeholder={t("contact.name")} value={name} onChange={(e) => setName(e.target.value)} required className="bg-[#FDFCF0] text-[#1A1A1A] border-[#1A1A1A]/30 placeholder:text-[#1A1A1A]/50 focus-visible:ring-[#d4af7a] focus-visible:ring-offset-0 h-10" />
                   <Input type="email" placeholder={t("contact.email")} value={email} onChange={(e) => setEmail(e.target.value)} required className="bg-[#FDFCF0] text-[#1A1A1A] border-[#1A1A1A]/30 placeholder:text-[#1A1A1A]/50 focus-visible:ring-[#d4af7a] focus-visible:ring-offset-0 h-10" />
                   <Textarea placeholder={t("contact.message")} value={message} onChange={(e) => setMessage(e.target.value)} required className="bg-[#FDFCF0] text-[#1A1A1A] border-[#1A1A1A]/30 placeholder:text-[#1A1A1A]/50 focus-visible:ring-[#d4af7a] focus-visible:ring-offset-0 resize-none" rows={3} />
@@ -179,6 +186,7 @@ const Contact = () => {
                   <p className="text-accent text-xs text-center py-2">{t("nl.thanks")}</p>
                 ) : (
                   <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2">
+                    <input {...nlGuard.trapProps} />
                     <Input
                       type="email"
                       placeholder={t("nl.emailPh")}
@@ -204,23 +212,25 @@ const Contact = () => {
               © 2026 Massimo Di Stefano. {t("contact.rights")}
             </p>
             <p className="text-xs font-light tracking-wide mt-2">
-              Music (Home): "Glimmer of hope" (AI music) by xkeril -- https://freesound.org/s/671962/ -- License: Creative Commons 0 -- Edited & Loop version by Massimo Di Stefano
+              Music (Home): "Glimmer of hope" by xkeril -- https://freesound.org/s/671962/ -- License: CC0 -- Edited & Loop version by Massimo Di Stefano
             </p>
             <p className="text-xs font-light tracking-wide mt-1">
-              Music (Digital Art): "Ambient Celestial Divine Texture with Grains on Top" by bassimat -- https://freesound.org/s/852823/ -- License: Creative Commons 0
+              Music (Digital Art): "Ambient Celestial Divine Texture with Grains on Top" by bassimat -- https://freesound.org/s/852823/ -- License: CC0
             </p>
             <p className="text-xs font-light tracking-wide mt-1">
               {lang === "en"
                 ? 'Music (Painting): "Cosmic Drift" (Unknown author, royalty-free track). If you are the rightful owner of this track, please contact me for attribution or removal'
                 : 'Music (Painting): "Cosmic Drift" (Autore sconosciuto, traccia royalty-free). Se sei il legittimo proprietario di questo brano, contattami per l\'attribuzione o la rimozione'}
             </p>
-<p className="text-xs font-light tracking-wide mt-1">
-  Music (T-shirt): "3 guitars, uplifting buildup" by RhysTemple54 -- https://freesound.org/s/846011/ -- License: CC0
-</p>
+            <p className="text-xs font-light tracking-wide mt-1">
+              Music (T-shirt): "3 guitars, uplifting buildup" by RhysTemple54 -- https://freesound.org/s/846011/ -- License: CC0
+            </p>
             <div className="mt-4 flex items-center justify-center gap-6 text-[10px] opacity-70">
               <Link to="/privacy-policy" className="hover:text-accent transition-colors uppercase tracking-widest">Privacy Policy</Link>
               <Link to="/cookie-policy" className="hover:text-accent transition-colors uppercase tracking-widest">Cookie Policy</Link>
+              <Link to="/condizioni-vendita" className="hover:text-accent transition-colors uppercase tracking-widest">{lang === "en" ? "Terms of Sale & Returns" : "Condizioni di vendita e recesso"}</Link>
             </div>
+            <PaymentIcons className="mt-4 justify-center opacity-90" />
           </footer>
         </div>
       </div>

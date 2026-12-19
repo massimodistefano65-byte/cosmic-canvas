@@ -88,7 +88,7 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contacts" className="relative w-full bg-black/60 py-10 md:py-12" aria-label="Sezione contatti">
+    <section id="contacts" className="relative w-full bg-black/60 pt-16 pb-10 md:py-12" aria-label="Sezione contatti">
       <div className="max-w-5xl mx-auto px-6 md:px-12">
         <motion.div
           className="mb-6 md:mb-10"
