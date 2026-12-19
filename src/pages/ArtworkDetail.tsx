@@ -427,12 +427,12 @@ const ArtworkDetail = () => {
       {/* ===== DESKTOP LAYOUT (md+) ===== */}
       <div className="hidden md:flex flex-1 pt-16 min-h-0 relative">
         <Link
-          to={`/${discipline}`}
-          className="absolute top-1/2 -translate-y-1/2 left-6 z-10 w-9 h-9 rounded-full border border-border/40 flex items-center justify-center text-muted-foreground/80 hover:text-foreground hover:border-foreground/30 transition-all duration-300"
-          aria-label={`Back to ${discLabel}`}
-        >
-          <ArrowLeft size={15} aria-hidden="true" />
-        </Link>
+        to={`/${discipline}`}
+        className="absolute top-1/2 -translate-y-1/2 left-6 z-10 w-9 h-9 rounded-full border border-white/60 bg-white/5 flex items-center justify-center text-white shadow-[0_0_10px_rgba(255,255,255,0.25)] hover:border-white hover:bg-white/15 hover:shadow-[0_0_18px_rgba(255,255,255,0.6)] transition-all duration-300"
+        aria-label={`Back to ${discLabel}`}
+      >
+        <ArrowLeft size={18} aria-hidden="true" />
+      </Link>
 
         <div className="flex w-full h-full items-center min-h-0">
           <div className="flex-shrink-0 w-16" />
@@ -710,9 +710,10 @@ const ArtworkDetail = () => {
         <div className="flex items-center px-4 py-3">
           <Link
             to={`/${discipline}`}
-            className="w-8 h-8 rounded-full border border-border/40 flex items-center justify-center text-muted-foreground/80 hover:text-foreground hover:border-foreground/30 transition-all duration-300"
+            className="w-9 h-9 rounded-full border border-white/60 bg-white/5 flex items-center justify-center text-white shadow-[0_0_10px_rgba(255,255,255,0.25)] hover:border-white hover:bg-white/15 hover:shadow-[0_0_18px_rgba(255,255,255,0.6)] transition-all duration-300"
+            aria-label={`Back to ${discLabel}`}
           >
-            <ArrowLeft size={14} aria-hidden="true" />
+            <ArrowLeft size={18} aria-hidden="true" />
           </Link>
         </div>
 
