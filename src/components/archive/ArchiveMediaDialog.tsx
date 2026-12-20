@@ -2,6 +2,7 @@ import ReactMarkdown from "react-markdown";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { X } from "lucide-react";
 import { MediaItem } from "@/lib/archiveData";
+import { useI18n } from "@/lib/i18n";
 
 interface Props {
   isOpen: boolean;
@@ -19,11 +20,13 @@ interface Props {
  * Usato per critiche, voci timeline con materiali extra, progetti.
  */
 const ArchiveMediaDialog = ({ isOpen, onClose, title, subtitle, body, materials }: Props) => {
+  const { lang } = useI18n();
+  const en = lang === "en";
   const hasMaterials = !!materials && materials.length > 0;
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl w-[95vw] max-h-[90vh] overflow-y-auto bg-[#FDFCF0] border border-[#D4BE96]/40 p-0 gap-0 shadow-2xl rounded-xl">
+      <DialogContent className="max-w-4xl w-[95vw] max-h-[90vh] overflow-y-auto bg-[#FDFCF0] border border-[#D4BE96]/40 p-0 gap-0 shadow-2xl rounded-xl [&>button:last-child]:hidden">
         <div className="sticky top-0 z-10 flex items-start justify-between bg-[#FDFCF0] px-6 pt-8 pb-3 md:px-12 md:pt-10">
           <div className="pr-4">
             <DialogTitle
@@ -43,7 +46,7 @@ const ArchiveMediaDialog = ({ isOpen, onClose, title, subtitle, body, materials 
           </div>
           <button
             onClick={onClose}
-            aria-label="Chiudi"
+            aria-label={en ? "Close" : "Chiudi"}
             className="rounded-full p-2 text-[#1A1A1A]/40 transition-colors hover:bg-black/5 hover:text-[#1A1A1A]"
           >
             <X size={26} />
@@ -76,6 +79,7 @@ const ArchiveMediaDialog = ({ isOpen, onClose, title, subtitle, body, materials 
 };
 
 const MaterialBlock = ({ item }: { item: MediaItem }) => {
+  const { lang } = useI18n();
   switch (item.type) {
     case "image":
       return (
@@ -130,7 +134,9 @@ const MaterialBlock = ({ item }: { item: MediaItem }) => {
             📄 {item.title || item.src}
             {item.fileSize && <span className="ml-2 text-sm text-[#1A1A1A]/50">({item.fileSize})</span>}
           </span>
-          <span className="text-sm text-[#1A1A1A]/60">Scarica</span>
+          <span className="text-sm text-[#1A1A1A]/60">
+            {lang === "en" ? "Download" : "Scarica"}
+          </span>
         </a>
       );
     case "link":

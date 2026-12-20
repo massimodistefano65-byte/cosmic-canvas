@@ -6,7 +6,7 @@ interface Props {
   title: string;
   /** Cover image path; if missing renders a cosmic gradient placeholder. */
   cover?: string;
-  /** Optional empty-state overlay (e.g. "Contenuto in arrivo"). */
+  /** Optional empty-state label (e.g. "Contenuto in arrivo"). */
   emptyLabel?: string;
   /** Optional icon shown centered when no cover. */
   icon?: ReactNode;
@@ -18,11 +18,7 @@ interface Props {
  */
 const ArchiveCard = ({ to, title, cover, emptyLabel, icon }: Props) => {
   return (
-    <Link
-      to={to}
-      className="group block"
-      aria-label={title}
-    >
+    <Link to={to} className="group block" aria-label={title}>
       <div className="relative aspect-square w-full overflow-hidden rounded-sm border border-border/40 bg-card/50 backdrop-blur-sm transition-all duration-500 group-hover:border-[#d4af7a]/60 group-hover:shadow-[0_10px_40px_-10px_rgba(212,175,122,0.35)] group-hover:-translate-y-1">
         {cover ? (
           <img
@@ -41,12 +37,12 @@ const ArchiveCard = ({ to, title, cover, emptyLabel, icon }: Props) => {
           </div>
         )}
 
-        {/* Hover overlay con "Contenuto in arrivo" (solo se richiesto) */}
+        {/* Etichetta discreta sempre visibile su telefono e PC */}
         {emptyLabel && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-500 group-hover:bg-black/55 group-hover:opacity-100">
+          <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
             <span
-              className="text-sm uppercase tracking-[0.2em] text-white/90"
-              style={{ fontFamily: "'Raleway', sans-serif", letterSpacing: "0.2em" }}
+              className="rounded-full border border-white/25 bg-black/70 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm"
+              style={{ fontFamily: "'Raleway', sans-serif" }}
             >
               {emptyLabel}
             </span>
@@ -55,8 +51,8 @@ const ArchiveCard = ({ to, title, cover, emptyLabel, icon }: Props) => {
       </div>
 
       <h3
-        className="mt-5 text-center text-xl font-light tracking-wide text-foreground/90 transition-colors duration-300 group-hover:text-[#d4af7a] md:text-2xl"
-        style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        className="mt-5 text-center text-lg font-light tracking-wide text-foreground/90 transition-colors duration-300 group-hover:text-[#d4af7a] md:text-xl"
+        style={{ fontFamily: "'Raleway', sans-serif" }}
       >
         {title}
       </h3>

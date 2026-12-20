@@ -265,6 +265,17 @@ const translations: Record<string, Record<Lang, string>> = {
   "archive.card.selezione": { it: "La mia selezione", en: "My selection" },
   "archive.mostre.title": { it: "Mostre", en: "Exhibitions" },
   "archive.percorso": { it: "Percorso Espositivo", en: "Exhibition Path" },
+  "archive.backToArchive": { it: "Archivio", en: "Archive" },
+  "archive.downloadBtn": { it: "Scarica", en: "Download" },
+  "archive.noProjects": { it: "Contenuti in arrivo.", en: "Content coming soon." },
+  "archive.selection.empty": {
+    it: "Non hai ancora aggiunto opere ai preferiti.",
+    en: "You haven't added any artworks to your favourites yet.",
+  },
+  "archive.selection.explore": {
+    it: "Esplora l'archivio",
+    en: "Explore the archive",
+  },
 
   // Social tooltips
   "social.linktree": { it: "Tutti i link", en: "All links" },

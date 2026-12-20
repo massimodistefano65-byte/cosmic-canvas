@@ -4,30 +4,44 @@ import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import SEOHead from "@/components/SEOHead";
 import ArchiveMediaDialog from "@/components/archive/ArchiveMediaDialog";
+import ArchiveFooter from "@/components/archive/ArchiveFooter";
 import { useSectionAudio } from "@/hooks/useSectionAudio";
+import { useI18n } from "@/lib/i18n";
 import { timeline, TimelineEntry } from "@/lib/archiveData";
 
 const PercorsoEspositivo = () => {
   useSectionAudio("home");
+  const { lang } = useI18n();
+  const en = lang === "en";
   const [active, setActive] = useState<TimelineEntry | null>(null);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="Percorso espositivo — Massimo Di Stefano artista visivo"
-        description="Timeline ufficiale delle mostre ed esposizioni di Massimo Di Stefano, artista visivo italiano."
+        title={
+          en
+            ? "Exhibition Path — Massimo Di Stefano visual artist"
+            : "Percorso espositivo — Massimo Di Stefano artista visivo"
+        }
+        description={
+          en
+            ? "Official exhibition timeline of Massimo Di Stefano, Italian visual artist."
+            : "Timeline ufficiale delle mostre ed esposizioni di Massimo Di Stefano, artista visivo italiano."
+        }
         canonicalPath="/archive/mostre/percorso-espositivo"
       />
       <Navbar />
 
-      <div className="pt-24 pb-24">
+      <div className="pt-24 pb-12">
         <div className="mx-auto max-w-[920px] px-6 md:px-12">
           <Link
             to="/archive/mostre"
-            className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.18em] text-foreground/70 transition-colors hover:text-[#d4af7a]"
+            onClick={() => window.scrollTo(0, 0)}
+            className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors drop-shadow-[0_0_6px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
             style={{ fontFamily: "'Raleway', sans-serif" }}
           >
-            <ArrowLeft size={16} /> Mostre
+            <ArrowLeft size={20} aria-hidden="true" />
+            <span>{en ? "Back to Exhibitions" : "Torna alle Mostre"}</span>
           </Link>
 
           <header className="my-14 text-center">
@@ -38,10 +52,10 @@ const PercorsoEspositivo = () => {
               Massimo Di Stefano
             </h1>
             <p
-              className="mt-3 text-lg italic text-foreground/60 md:text-xl"
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="mt-3 text-base font-light tracking-[0.2em] uppercase text-foreground/65 md:text-lg"
+              style={{ fontFamily: "'Raleway', sans-serif" }}
             >
-              Percorso Espositivo
+              {en ? "Exhibition Path" : "Percorso Espositivo"}
             </p>
             <div className="mx-auto mt-6 h-px w-24 bg-[#d4af7a]/40" />
           </header>
@@ -53,14 +67,16 @@ const PercorsoEspositivo = () => {
             {timeline.map((year) => (
               <section key={year.year}>
                 <h2
-                  className="mb-6 text-3xl font-light tracking-wide text-[#d4af7a] md:text-4xl"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className="mb-6 text-2xl font-light tracking-wider text-[#d4af7a] md:text-3xl"
+                  style={{ fontFamily: "'Raleway', sans-serif" }}
                 >
                   {year.year}
                 </h2>
                 <ul className="space-y-5">
                   {year.entries.map((e) => {
                     const hasMaterials = !!e.materials && e.materials.length > 0;
+                    const entryText = en ? e.textEn || e.text : e.text;
+                    const entryNote = en ? e.noteEn || e.note : e.note;
                     return (
                       <li
                         key={e.id}
@@ -69,11 +85,15 @@ const PercorsoEspositivo = () => {
                         <span className="mt-[10px] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40" />
                         <div className="flex-1">
                           <div className="flex items-start gap-3">
-                            <span>{e.text}</span>
+                            <span>{entryText}</span>
                             {hasMaterials && (
                               <button
                                 onClick={() => setActive(e)}
-                                aria-label="Apri materiali correlati"
+                                aria-label={
+                                  en
+                                    ? "Open related materials"
+                                    : "Apri materiali correlati"
+                                }
                                 className="relative mt-[10px] inline-flex h-3 w-3 shrink-0 items-center justify-center"
                               >
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d4af7a]/60 opacity-80" />
@@ -81,9 +101,9 @@ const PercorsoEspositivo = () => {
                               </button>
                             )}
                           </div>
-                          {e.note && (
+                          {entryNote && (
                             <p className="mt-1 pl-0 text-[15px] italic text-foreground/55">
-                              {e.note}
+                              {entryNote}
                             </p>
                           )}
                         </div>
@@ -94,14 +114,18 @@ const PercorsoEspositivo = () => {
               </section>
             ))}
           </article>
+
+          <ArchiveFooter />
         </div>
       </div>
 
       <ArchiveMediaDialog
         isOpen={!!active}
         onClose={() => setActive(null)}
-        title={active?.text || ""}
-        subtitle={active?.note}
+        title={active ? (en ? active.textEn || active.text : active.text) : ""}
+        subtitle={
+          active ? (en ? active.noteEn || active.note : active.note) : undefined
+        }
         materials={active?.materials}
       />
     </div>

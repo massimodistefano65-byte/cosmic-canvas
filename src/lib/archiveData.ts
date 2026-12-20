@@ -47,8 +47,11 @@ export interface Exhibition {
 export interface ArchiveVideo {
   id: string;
   title: string;
+  titleEn?: string;
   category: string;
+  categoryEn?: string;
   description: string;
+  descriptionEn?: string;
   youtubeId: string;
   published?: boolean;
 }
@@ -56,10 +59,14 @@ export interface ArchiveVideo {
 export interface DownloadMaterial {
   id: string;
   title: string;
+  titleEn?: string;
   description: string;
+  descriptionEn?: string;
   /** Percorso file in public/, es. "/downloads/catalogo.pdf" */
   file: string;
+  fileEn?: string;
   size: string;
+  sizeEn?: string;
   type: string;
 }
 
@@ -74,9 +81,12 @@ export interface Criticism {
   id: string;
   slug: string;
   title: string;
+  titleEn?: string;
   author: string;
+  authorEn?: string;
   year?: string;
   excerpt: string;
+  excerptEn?: string;
   body: string;
   coverImage?: string;
   materials?: MediaItem[];
@@ -89,8 +99,10 @@ export interface TimelineEntry {
   id: string;
   /** Testo della voce (singola riga, può contenere virgola, virgolette). */
   text: string;
+  textEn?: string;
   /** Nota in seconda riga (es. curatori, dettagli). */
   note?: string;
+  noteEn?: string;
   /** Materiali extra: se presenti, mostra il puntino pulsante. */
   materials?: MediaItem[];
 }
@@ -104,8 +116,11 @@ export interface OtherProject {
   id: string;
   slug: string;
   title: string;
+  titleEn?: string;
   category: string;
+  categoryEn?: string;
   description: string;
+  descriptionEn?: string;
   media: MediaItem[];
   longDescription?: string;
   tags: string[];
@@ -129,16 +144,22 @@ export const videos: ArchiveVideo[] = [
   {
     id: "1",
     title: "Massimo Di Stefano, Viaggio nell'inconscio 1",
+    titleEn: 'Massimo Di Stefano, "Journey into the Unconscious 1"',
     category: "Arte",
+    categoryEn: "Art",
     description: "Esplorazione artistica del subconscio attraverso la pittura",
+    descriptionEn: "Artistic exploration of the subconscious through painting",
     youtubeId: "x9ZMeR7e4MU",
     published: true,
   },
   {
     id: "2",
     title: "Massimo Di Stefano, Viaggio nell'inconscio 2",
+    titleEn: 'Massimo Di Stefano, "Journey into the Unconscious 2"',
     category: "Arte",
+    categoryEn: "Art",
     description: "Seconda parte del viaggio nell'arte interiore",
+    descriptionEn: "Second part of the journey into inner art",
     youtubeId: "_T-mymcG4sw",
     published: true,
   },
@@ -152,17 +173,25 @@ export const downloads: DownloadMaterial[] = [
   {
     id: "1",
     title: "Catalogo Opere HD",
+    titleEn: "Artworks Catalogue HD",
     description: "Catalogo completo in alta risoluzione",
+    descriptionEn: "Complete high-resolution catalogue",
     file: "/downloads/catalogo-massimo-di-stefano-hd.pdf",
-    size: "11 MB",
+    fileEn: "/downloads/catalogo-massimo-di-stefano-hd-en.pdf",
+    size: "15,8 MB",
+    sizeEn: "15.8 MB",
     type: "PDF",
   },
   {
     id: "2",
     title: "Catalogo Opere Light",
+    titleEn: "Artworks Catalogue Light",
     description: "Versione leggera per navigazione veloce",
+    descriptionEn: "Lightweight version for fast browsing",
     file: "/downloads/catalogo-massimo-di-stefano-light.pdf",
-    size: "2 MB",
+    fileEn: "/downloads/catalogo-massimo-di-stefano-light-en.pdf",
+    size: "3,64 MB",
+    sizeEn: "3.63 MB",
     type: "PDF",
   },
 ];
@@ -177,9 +206,13 @@ export const criticisms: Criticism[] = [
     id: "1",
     slug: "critica-andrea-domenico-taricco",
     title: "Critica dott. Andrea Domenico Taricco",
+    titleEn: "Critical text by Dr Andrea Domenico Taricco",
     author: "dott. Andrea Domenico Taricco",
+    authorEn: "Dr Andrea Domenico Taricco",
     excerpt:
       "Psicocreativismo siderale: Di Stefano attraversa il creato e lo congela matericamente, traducendo la materia in spirito.",
+    excerptEn:
+      "Sidereal psycho-creativism: Di Stefano crosses creation and freezes it materially, translating matter into spirit.",
     published: true,
     body: `## Psicocreativismo siderale
 
@@ -225,9 +258,12 @@ Queste le premesse per un'arte cosciente, matura ed indirizzata a tutti coloro c
     id: "2",
     slug: "critica-oxan-clounout",
     title: "Critica Oxan Clounout",
+    titleEn: "Critical text by Oxan Clounout",
     author: "dott. Carmine Ciccarini — artista e critico d'arte su ArteIn, con lo pseudonimo di Oxan Clounout",
     excerpt:
       "Il sentimento umano può essere rappresentato senza necessariamente ricorrere ad immagini o composizioni strutturate…",
+    excerptEn:
+      "Human feeling can be represented without necessarily resorting to images or structured compositions…",
     published: true,
     body: `## Testo critico
 
@@ -259,9 +295,13 @@ Il cinetismo, il concetto spaziale, il monocromatismo di certe opere e il policr
     id: "3",
     slug: "critica-luciano-lepri",
     title: "Critica dott. Luciano Lepri",
+    titleEn: "Critical text by Dr Luciano Lepri",
     author: "dott. Luciano Lepri — critico d'arte e giornalista",
+    authorEn: "Dr Luciano Lepri — art critic and journalist",
     excerpt:
       "Una pittura di sperimentazione nei materiali, nelle tecniche, nei supporti: immersioni in mondi scomparsi o futuristiche visioni di mondi lontani.",
+    excerptEn:
+      "A painting of experimentation in materials, techniques and supports: immersions in vanished worlds or futuristic visions of distant worlds.",
     published: true,
     body: `## Massimo Di Stefano
 
@@ -275,9 +315,13 @@ La sua è una pittura di sperimentazione sia nei materiali, che nelle tecniche, 
     id: "4",
     slug: "dicono-di-me",
     title: "Dicono di me",
+    titleEn: "What they say about me",
     author: "Voci, lettere, testimonianze",
+    authorEn: "Voices, letters and testimonials",
     excerpt:
       "Raccolta di pensieri, lettere e testimonianze di critici, artisti, collezionisti, follower e amici.",
+    excerptEn:
+      "A collection of thoughts, letters and testimonials from critics, artists, collectors, followers and friends.",
     published: true,
     body: `## Dicono di me
 
@@ -369,38 +413,106 @@ export const timeline: TimelineYear[] = [
   {
     year: "2010",
     entries: [
-      { id: "2010-01", text: "Mostra Personale, Caffè Letterario, Foligno (PG)" },
-      { id: "2010-02", text: "Mostra Collettiva 'Immagini, parole, suoni di Primavera', IPSO Art Gallery, Perugia" },
-      { id: "2010-03", text: "Mostra Collettiva 'Music is Art', Villa Perusia, Perugia" },
-      { id: "2010-04", text: "Mostra Personale 'Terra Cosmo Anima', Galleria Porto Franco, Perugia" },
-      { id: "2010-05", text: "Mostra Collettiva 'Viaggi per immagini', Galleria Vista, Roma" },
-      { id: "2010-06", text: "Mostra Collettiva Internazionale 'L'equilibrio degli zingari', Galleria degli Zingari, Roma" },
-      { id: "2010-07", text: "Mostra Collettiva 'Forma di espressione' (Evento 'Corto circuito'), Galleria IROKO, Milano" },
-      { id: "2010-08", text: "Mostra Collettiva 'Red Art', Villa Perusia, Perugia" },
+      {
+        id: "2010-01",
+        text: "Mostra Personale, Caffè Letterario, Foligno (PG)",
+        textEn: "Solo Exhibition, Caffè Letterario, Foligno (PG)",
+      },
+      {
+        id: "2010-02",
+        text: "Mostra Collettiva 'Immagini, parole, suoni di Primavera', IPSO Art Gallery, Perugia",
+        textEn: "Group Exhibition 'Immagini, parole, suoni di Primavera', IPSO Art Gallery, Perugia",
+      },
+      {
+        id: "2010-03",
+        text: "Mostra Collettiva 'Music is Art', Villa Perusia, Perugia",
+        textEn: "Group Exhibition 'Music is Art', Villa Perusia, Perugia",
+      },
+      {
+        id: "2010-04",
+        text: "Mostra Personale 'Terra Cosmo Anima', Galleria Porto Franco, Perugia",
+        textEn: "Solo Exhibition 'Terra Cosmo Anima', Galleria Porto Franco, Perugia",
+      },
+      {
+        id: "2010-05",
+        text: "Mostra Collettiva 'Viaggi per immagini', Galleria Vista, Roma",
+        textEn: "Group Exhibition 'Viaggi per immagini', Galleria Vista, Rome",
+      },
+      {
+        id: "2010-06",
+        text: "Mostra Collettiva Internazionale 'L'equilibrio degli zingari', Galleria degli Zingari, Roma",
+        textEn: "International Group Exhibition 'L'equilibrio degli zingari', Galleria degli Zingari, Rome",
+      },
+      {
+        id: "2010-07",
+        text: "Mostra Collettiva 'Forma di espressione' (Evento 'Corto circuito'), Galleria IROKO, Milano",
+        textEn: "Group Exhibition 'Forma di espressione' ('Corto circuito' event), Galleria IROKO, Milan",
+      },
+      {
+        id: "2010-08",
+        text: "Mostra Collettiva 'Red Art', Villa Perusia, Perugia",
+        textEn: "Group Exhibition 'Red Art', Villa Perusia, Perugia",
+      },
     ],
   },
   {
     year: "2011",
     entries: [
-      { id: "2011-01", text: "Mostra Collettiva Internazionale 'Sight: Il Senso della Vista', Galleria degli Zingari, Roma" },
-      { id: "2011-02", text: "Mostra Collettiva 'La Voce dell'Arte', Galleria IROKO, Milano" },
-      { id: "2011-03", text: "Mostra Collettiva 'Psiche & Amore', Galleria Serenarte, Bologna" },
-      { id: "2011-04", text: "Mostra Collettiva Internazionale 'Taste: Il Senso del Gusto', Galleria degli Zingari, Roma" },
-      { id: "2011-05", text: "Mostra Collettiva '80.000 cm² in volto, in cielo, in terra', Studio Gabelli, Milano" },
-      { id: "2011-06", text: "Mostra Collettiva 'Immagini, Suoni, Parole', IPSO Art Gallery, Perugia" },
+      {
+        id: "2011-01",
+        text: "Mostra Collettiva Internazionale 'Sight: Il Senso della Vista', Galleria degli Zingari, Roma",
+        textEn: "International Group Exhibition 'Sight: Il Senso della Vista', Galleria degli Zingari, Rome",
+      },
+      {
+        id: "2011-02",
+        text: "Mostra Collettiva 'La Voce dell'Arte', Galleria IROKO, Milano",
+        textEn: "Group Exhibition 'La Voce dell'Arte', Galleria IROKO, Milan",
+      },
+      {
+        id: "2011-03",
+        text: "Mostra Collettiva 'Psiche & Amore', Galleria Serenarte, Bologna",
+        textEn: "Group Exhibition 'Psiche & Amore', Galleria Serenarte, Bologna",
+      },
+      {
+        id: "2011-04",
+        text: "Mostra Collettiva Internazionale 'Taste: Il Senso del Gusto', Galleria degli Zingari, Roma",
+        textEn: "International Group Exhibition 'Taste: Il Senso del Gusto', Galleria degli Zingari, Rome",
+      },
+      {
+        id: "2011-05",
+        text: "Mostra Collettiva '80.000 cm² in volto, in cielo, in terra', Studio Gabelli, Milano",
+        textEn: "Group Exhibition '80.000 cm² in volto, in cielo, in terra', Studio Gabelli, Milan",
+      },
+      {
+        id: "2011-06",
+        text: "Mostra Collettiva 'Immagini, Suoni, Parole', IPSO Art Gallery, Perugia",
+        textEn: "Group Exhibition 'Immagini, Suoni, Parole', IPSO Art Gallery, Perugia",
+      },
     ],
   },
   {
     year: "2012",
     entries: [
-      { id: "2012-01", text: "Mostra Collettiva 'Masquerade', Galleria Saman, Roma" },
-      { id: "2012-02", text: "Mostra Collettiva 'Immagini, Suoni, Parole d'Estate', IPSO Art Gallery, Perugia" },
+      {
+        id: "2012-01",
+        text: "Mostra Collettiva 'Masquerade', Galleria Saman, Roma",
+        textEn: "Group Exhibition 'Masquerade', Galleria Saman, Rome",
+      },
+      {
+        id: "2012-02",
+        text: "Mostra Collettiva 'Immagini, Suoni, Parole d'Estate', IPSO Art Gallery, Perugia",
+        textEn: "Group Exhibition 'Immagini, Suoni, Parole d'Estate', IPSO Art Gallery, Perugia",
+      },
     ],
   },
   {
     year: "2013",
     entries: [
-      { id: "2013-01", text: "Partecipazione alla Biennale d'Arte di Brescia, Brescia" },
+      {
+        id: "2013-01",
+        text: "Partecipazione alla Biennale d'Arte di Brescia, Brescia",
+        textEn: "Participation in the Brescia Art Biennale, Brescia",
+      },
     ],
   },
   {
@@ -409,20 +521,41 @@ export const timeline: TimelineYear[] = [
       {
         id: "2014-01",
         text: "1° Simposio Internazionale di Arte Digitale, Museo Barbella, Chieti",
+        textEn: "1st International Symposium of Digital Art, Museo Barbella, Chieti",
         note: "a cura del Prof. Massimo Pasqualone",
+        noteEn: "curated by Prof. Massimo Pasqualone",
       },
-      { id: "2014-02", text: "Premio Primavera, Galleria Lagostiniana, Roma" },
-      { id: "2014-03", text: "Mostra Personale, Caffè Nanni, Piombino (LI)" },
-      { id: "2014-04", text: "Mostra Collettiva Digital Art 'Unpainted', Art Meet Gallery, Milano" },
+      {
+        id: "2014-02",
+        text: "Premio Primavera, Galleria Lagostiniana, Roma",
+        textEn: "Premio Primavera, Galleria Lagostiniana, Rome",
+      },
+      {
+        id: "2014-03",
+        text: "Mostra Personale, Caffè Nanni, Piombino (LI)",
+        textEn: "Solo Exhibition, Caffè Nanni, Piombino (LI)",
+      },
+      {
+        id: "2014-04",
+        text: "Mostra Collettiva Digital Art 'Unpainted', Art Meet Gallery, Milano",
+        textEn: "Digital Art Group Exhibition 'Unpainted', Art Meet Gallery, Milan",
+      },
       {
         id: "2014-05",
         text: "Mostra Collettiva di Arte Digitale 'Stabiae: Arte senza ostacoli', Reggia di Quisisana, Castellammare di Stabia (NA)",
+        textEn: "Digital Art Group Exhibition 'Stabiae: Arte senza ostacoli', Reggia di Quisisana, Castellammare di Stabia (NA)",
       },
-      { id: "2014-06", text: "Premio Arte d'Autunno, Sala Protomoteca del Campidoglio, Roma" },
+      {
+        id: "2014-06",
+        text: "Premio Arte d'Autunno, Sala Protomoteca del Campidoglio, Roma",
+        textEn: "Premio Arte d'Autunno, Sala Protomoteca del Campidoglio, Rome",
+      },
       {
         id: "2014-07",
         text: "Mostra Personale, Galleria 'Rinascenza Contemporanea', Pescara",
+        textEn: "Solo Exhibition, Galleria 'Rinascenza Contemporanea', Pescara",
         note: "a cura del Dott. Andrea Domenico Taricco",
+        noteEn: "curated by Dr. Andrea Domenico Taricco",
       },
     ],
   },
@@ -432,38 +565,62 @@ export const timeline: TimelineYear[] = [
       {
         id: "2015-01",
         text: "Mostra Collettiva, Spazio espositivo Aurum, Pescara",
+        textEn: "Group Exhibition, Spazio espositivo Aurum, Pescara",
         note: "a cura del Prof. Massimo Pasqualone",
+        noteEn: "curated by Prof. Massimo Pasqualone",
       },
-      { id: "2015-02", text: "Mostra Personale, Galleria 'Città del futuro', Mandarini, Perugia" },
-      { id: "2015-03", text: "Selezionato come Artista Permanente, Associazione 'Ventitrezerouno' (Catalogo dedicato)" },
-      { id: "2015-04", text: "Mostra Collettiva, Spazio espositivo Altresì, Nepi (VT)" },
+      {
+        id: "2015-02",
+        text: "Mostra Personale, Galleria 'Città del futuro', Mandarini, Perugia",
+        textEn: "Solo Exhibition, Galleria 'Città del futuro', Mandarini, Perugia",
+      },
+      {
+        id: "2015-03",
+        text: "Selezionato come Artista Permanente, Associazione 'Ventitrezerouno' (Catalogo dedicato)",
+        textEn: "Selected as Permanent Artist, Associazione 'Ventitrezerouno' (Dedicated catalogue)",
+      },
+      {
+        id: "2015-04",
+        text: "Mostra Collettiva, Spazio espositivo Altresì, Nepi (VT)",
+        textEn: "Group Exhibition, Spazio espositivo Altresì, Nepi (VT)",
+      },
       {
         id: "2015-05",
         text: "Fifth Annual Exposure Award (See Me): Selezionato per esporre un'opera di microfotografia al Museo del Louvre, Parigi",
+        textEn: "Fifth Annual Exposure Award (See Me): Selected to exhibit a microphotography artwork at the Louvre Museum, Paris",
       },
       {
         id: "2015-06",
         text: "Mostra Collettiva Itinerante 'Arte nei borghi', Associazione Lejo",
+        textEn: "Travelling Group Exhibition 'Arte nei borghi', Associazione Lejo",
         note: "a cura del Prof. Massimo Pasqualone",
+        noteEn: "curated by Prof. Massimo Pasqualone",
       },
       {
         id: "2015-07",
         text: "Mostra Collettiva 'Quando l'arte incontra il Jazz', Hotel Giò, Perugia",
+        textEn: "Group Exhibition 'Quando l'arte incontra il Jazz', Hotel Giò, Perugia",
         note: "a cura di Ass. Oxygene, con il Prof. Giorgio Gregorio Grasso",
+        noteEn: "curated by Ass. Oxygene, with Prof. Giorgio Gregorio Grasso",
       },
       {
         id: "2015-08",
         text: "Simposio Internazionale 'Il silenzio dell'anima', Galleria Serafini, Montesilvano (PE)",
+        textEn: "International Symposium 'Il silenzio dell'anima', Galleria Serafini, Montesilvano (PE)",
         note: "a cura del Prof. Massimo Pasqualone",
+        noteEn: "curated by Prof. Massimo Pasqualone",
       },
       {
         id: "2015-09",
         text: "Mostra Collettiva 'Anima in cornice 2', Museo di Arte Moderna 'Vittoria Colonna', Pescara",
+        textEn: "Group Exhibition 'Anima in cornice 2', Museo di Arte Moderna 'Vittoria Colonna', Pescara",
         note: "a cura del Prof. Duccio Trombadori",
+        noteEn: "curated by Prof. Duccio Trombadori",
       },
       {
         id: "2015-10",
         text: "XXIII Concorso Internazionale di Pittura e Scultura 'Premio G. D'Annunzio', Aurum, Pescara",
+        textEn: "23rd International Painting and Sculpture Competition 'Premio G. D'Annunzio', Aurum, Pescara",
       },
     ],
   },
@@ -473,17 +630,26 @@ export const timeline: TimelineYear[] = [
       {
         id: "2016-01",
         text: "Mostra Collettiva 'Variatio delectat', Galleria Federico Barocci, Collegio Raffaello, Urbino",
+        textEn: "Group Exhibition 'Variatio delectat', Galleria Federico Barocci, Collegio Raffaello, Urbino",
         note: "a cura del Prof. Zazzeroni",
+        noteEn: "curated by Prof. Zazzeroni",
       },
       {
         id: "2016-02",
         text: "Quotazione Artistica: Partecipazione all'asta curata da 'Picenum Arte' e inserimento come artista quotato su Ars Value, Art Price e Saleroom",
+        textEn: "Artistic Valuation: Participation in the auction curated by 'Picenum Arte' and listing as a quoted artist on Ars Value, Art Price and Saleroom",
       },
-      { id: "2016-03", text: "Mostra Collettiva 'Radici (Terra)', Castello Orsini, Avezzano (AQ)" },
+      {
+        id: "2016-03",
+        text: "Mostra Collettiva 'Radici (Terra)', Castello Orsini, Avezzano (AQ)",
+        textEn: "Group Exhibition 'Radici (Terra)', Castello Orsini, Avezzano (AQ)",
+      },
       {
         id: "2016-04",
         text: "Mostra Collettiva, Fortezza di Civitella del Tronto (TE)",
+        textEn: "Group Exhibition, Fortezza di Civitella del Tronto (TE)",
         note: "Organizzata dal Prof. Massimo Pasqualone con la presenza di Vittorio Sgarbi",
+        noteEn: "Organised by Prof. Massimo Pasqualone with the participation of Vittorio Sgarbi",
       },
     ],
   },
@@ -497,8 +663,11 @@ export const otherProjects: OtherProject[] = [
     id: "micro-ecosistemi",
     slug: "micro-ecosistemi",
     title: "Micro-Ecosistemi in Bottiglia",
+    titleEn: "Micro-Ecosystems in a Bottle",
     category: "Installazioni",
+    categoryEn: "Installations",
     description: "Creazione di ecosistemi autosufficienti in contenitori di vetro",
+    descriptionEn: "Creation of self-sufficient ecosystems in glass containers",
     tags: ["natura", "sostenibilità", "arte ambientale"],
     layout: "grid",
     published: false,
