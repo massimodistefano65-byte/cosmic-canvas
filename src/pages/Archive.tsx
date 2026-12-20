@@ -2,20 +2,21 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import SEOHead from "@/components/SEOHead";
 import ArchiveCard from "@/components/archive/ArchiveCard";
+import ArchiveFooter from "@/components/archive/ArchiveFooter";
 import { useSectionAudio } from "@/hooks/useSectionAudio";
 import { ArrowLeft, Image, Video, Download, FileText, Palette, Heart } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { exhibitions, videos, downloads, criticisms, otherProjects } from "@/lib/archiveData";
 
 /**
- * Archive home — griglia modulare a 5 card.
+ * Archive home — griglia modulare.
  * Ogni card apre la sotto-sezione dedicata.
  */
 const Archive = () => {
   useSectionAudio("home");
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const en = lang === "en";
 
-  const hasMostre = exhibitions.length > 0; // "Percorso Espositivo" è sempre presente come timeline
   const hasVideo = videos.length > 0;
   const hasDownload = downloads.length > 0;
   const hasCritiche = criticisms.length > 0;
@@ -28,7 +29,7 @@ const Archive = () => {
     icon: React.ReactNode;
     empty: boolean;
   }> = [
-    { to: "/archive/mostre", title: t("archive.card.mostre"), icon: <Image size={64} strokeWidth={1} />, empty: false }, // contiene sempre Percorso Espositivo
+    { to: "/archive/mostre", title: t("archive.card.mostre"), icon: <Image size={64} strokeWidth={1} />, empty: false },
     { to: "/archive/video", title: t("archive.card.video"), icon: <Video size={64} strokeWidth={1} />, empty: !hasVideo },
     { to: "/archive/download", title: t("archive.card.download"), icon: <Download size={64} strokeWidth={1} />, empty: !hasDownload },
     { to: "/archive/critiche", title: t("archive.card.critiche"), icon: <FileText size={64} strokeWidth={1} />, empty: !hasCritiche },
@@ -36,16 +37,27 @@ const Archive = () => {
     { to: "/archive/mia-selezione", title: t("archive.card.selezione"), icon: <Heart size={64} strokeWidth={1} />, empty: false },
   ];
 
+  // Conserviamo import `exhibitions` solo se in futuro si mostra conteggio
+  void exhibitions;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="Archivio — Mostre, critiche e percorso espositivo | Massimo Di Stefano"
-        description="Archivio ufficiale di Massimo Di Stefano, artista visivo: mostre, percorso espositivo, video, critiche d'arte e altri progetti."
+        title={
+          en
+            ? "Archive — Exhibitions, reviews and journey | Massimo Di Stefano"
+            : "Archivio — Mostre, critiche e percorso espositivo | Massimo Di Stefano"
+        }
+        description={
+          en
+            ? "Official archive of Massimo Di Stefano, visual artist: exhibitions, exhibition path, videos, critical texts and projects."
+            : "Archivio ufficiale di Massimo Di Stefano, artista visivo: mostre, percorso espositivo, video, critiche d'arte e altri progetti."
+        }
         canonicalPath="/archive"
       />
       <Navbar />
 
-      <div className="pt-24 pb-20">
+      <div className="pt-24 pb-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
@@ -58,10 +70,10 @@ const Archive = () => {
 
           <div className="mb-16 text-center">
             <h1
-              className="mb-4 text-5xl font-light tracking-wider text-foreground md:text-7xl"
+              className="mb-4 text-4xl font-light tracking-wider text-foreground md:text-6xl"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              ARCHIVE
+              {en ? "Archive" : "Archivio"}
             </h1>
             <p
               className="mx-auto max-w-2xl text-base text-muted-foreground md:text-lg"
@@ -82,6 +94,8 @@ const Archive = () => {
               />
             ))}
           </div>
+
+          <ArchiveFooter />
         </div>
       </div>
     </div>
