@@ -153,8 +153,9 @@ const translations: Record<string, Record<Lang, string>> = {
   "cert.privateCollection": { it: "Collezione privata", en: "Private collection" },
 
   // Audio
-  "audio.play": { it: "Play Music", en: "Play Music" },
-  "audio.mute": { it: "Mute", en: "Mute" },
+  "audio.label": { it: "Musica", en: "Music" },
+  "audio.play": { it: "Attiva la musica di sottofondo", en: "Turn on background music" },
+  "audio.mute": { it: "Disattiva la musica di sottofondo", en: "Turn off background music" },
 
   // Artwork action bar tooltips
   "artwork.tt.like": { it: "Mi piace", en: "Like" },

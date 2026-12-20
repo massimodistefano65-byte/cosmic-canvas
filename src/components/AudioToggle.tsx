@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { Volume2, VolumeX } from "lucide-react";
+import { Music } from "lucide-react";
 import { useAudio } from "./AudioProvider";
 import { useI18n } from "@/lib/i18n";
 import {
@@ -19,35 +18,40 @@ const AudioToggle = ({ className = "" }: Props) => {
 
   const button = (
     <button
+      type="button"
       onClick={toggle}
       aria-label={label}
       aria-pressed={enabled}
-      className={`relative px-3 py-2 text-white brightness-125 transition-all duration-300 hover:text-white/50 ${className}`}
+      className={`inline-flex items-center gap-2 whitespace-nowrap px-2 py-1 text-[0.95rem] lg:text-[1.05rem] text-white brightness-125 transition-all duration-300 hover:text-white/60 ${
+        enabled ? "drop-shadow-[0_0_8px_rgba(255,255,255,0.45)]" : ""
+      } ${className}`}
+      style={{
+        fontFamily: "'Raleway', sans-serif",
+        fontWeight: 400,
+        letterSpacing: "0.14em",
+        textTransform: "uppercase",
+      }}
     >
-      <motion.span
-        className="inline-flex items-center justify-center"
-        whileHover={{ y: [-2, 2, -2, 0] }}
-        transition={{ duration: 0.4, type: "spring" }}
-      >
-        {enabled ? (
-          <motion.span
-            className="inline-flex"
-            animate={{ opacity: [1, 0.55, 1], scale: [1, 1.08, 1] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Volume2 size={20} strokeWidth={1.5} aria-hidden="true" />
-          </motion.span>
-        ) : (
-          <VolumeX size={20} strokeWidth={1.5} aria-hidden="true" />
-        )}
-      </motion.span>
+      <Music
+        className="w-4 h-4 lg:w-[18px] lg:h-[18px] shrink-0"
+        strokeWidth={2.2}
+        aria-hidden="true"
+      />
+      {enabled && (
+        <span className="inline-flex items-end gap-[2.5px] h-3.5" aria-hidden="true">
+          <span className="w-[2px] h-2.5 bg-white rounded-full eq-bar eq-bar-1" />
+          <span className="w-[2px] h-3.5 bg-white rounded-full eq-bar eq-bar-2" />
+          <span className="w-[2px] h-3 bg-white rounded-full eq-bar eq-bar-3" />
+        </span>
+      )}
+      <span>{t("audio.label")}</span>
     </button>
   );
 
   return (
     <Tooltip>
       <TooltipTrigger asChild>{button}</TooltipTrigger>
-      <TooltipContent side="bottom" className="hidden md:block">
+      <TooltipContent side="bottom" className="hidden md:block text-xs">
         {label}
       </TooltipContent>
     </Tooltip>
