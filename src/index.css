@@ -261,4 +261,18 @@ a img,
   animation: zen-breath 10s ease-in-out infinite;
 }
 
+/* ===== Tasto Musica: barre equalizzatore lente ===== */
+@keyframes eq-bar-slow {
+  0%, 100% { transform: scaleY(0.35); }
+  50%      { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar-slow 1.6s ease-in-out infinite;
+}
+.eq-bar-1 { animation-duration: 1.4s; animation-delay: 0s; }
+.eq-bar-2 { animation-duration: 1.8s; animation-delay: 0.35s; }
+.eq-bar-3 { animation-duration: 1.5s; animation-delay: 0.7s; }
+
 
