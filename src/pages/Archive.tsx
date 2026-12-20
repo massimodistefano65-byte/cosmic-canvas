@@ -1,8 +1,9 @@
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import SEOHead from "@/components/SEOHead";
 import ArchiveCard from "@/components/archive/ArchiveCard";
 import { useSectionAudio } from "@/hooks/useSectionAudio";
-import { Image, Video, Download, FileText, Palette, Heart } from "lucide-react";
+import { ArrowLeft, Image, Video, Download, FileText, Palette, Heart } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { exhibitions, videos, downloads, criticisms, otherProjects } from "@/lib/archiveData";
 
@@ -44,8 +45,17 @@ const Archive = () => {
       />
       <Navbar />
 
-      <div className="pt-28 pb-20">
+      <div className="pt-24 pb-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo(0, 0)}
+            className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors mb-8 drop-shadow-[0_0_6px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+          >
+            <ArrowLeft size={20} aria-hidden="true" />
+            <span>{t("discipline.back")}</span>
+          </Link>
+
           <div className="mb-16 text-center">
             <h1
               className="mb-4 text-5xl font-light tracking-wider text-foreground md:text-7xl"
