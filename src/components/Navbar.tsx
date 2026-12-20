@@ -94,9 +94,14 @@ const Navbar = () => {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
       } else {
+        window.scrollTo(0, 0);
         navigate("/");
       }
       return;
+    }
+
+    if (item.href === "/bio" || item.href === "/archive" || item.href === "/contact") {
+      window.scrollTo(0, 0);
     }
 
     navigate(item.href);
@@ -104,7 +109,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 z-50 w-full border-b border-transparent transition-opacity duration-500 ${
+      className={`fixed top-0 z-50 w-full border-0 transition-opacity duration-500 ${
         isOpen
           ? "bg-background/95 backdrop-blur-md"
           : isHome

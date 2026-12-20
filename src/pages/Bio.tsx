@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import SEOHead from "@/components/SEOHead";
 import { useI18n } from "@/lib/i18n";
@@ -97,6 +99,14 @@ export default function PaginaBio() {
 
       <div className="pt-24 pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo(0, 0)}
+            className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors mb-8 drop-shadow-[0_0_6px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+          >
+            <ArrowLeft size={20} aria-hidden="true" />
+            <span>{t("discipline.back")}</span>
+          </Link>
 
           {/* HEADER */}
           <div className="mb-20 text-center">

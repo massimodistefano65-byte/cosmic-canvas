@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import FullpagePkg from "@fullpage/react-fullpage";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -11,21 +11,13 @@ import SEOHead from "@/components/SEOHead";
 import { useI18n } from "@/lib/i18n";
 import { useSectionAudio } from "@/hooks/useSectionAudio";
 
-const useScrollToAnchor = () => {
-  const location = useLocation();
-  useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const scrollTo = params.get("scrollTo");
-    if (scrollTo) {
-      setTimeout(() => {
-        const el = document.getElementById(scrollTo);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 200);
-      window.history.replaceState({}, "", "/");
-    }
-  }, [location]);
+const SECTION_INDEX: Record<string, number> = {
+  hero: 1,
+  painting: 2,
+  photography: 3,
+  "digital-art": 4,
+  "t-shirt": 5,
+  contacts: 6,
 };
 
 const jsonLd = {
@@ -42,9 +34,27 @@ const jsonLd = {
 };
 
 const Index = () => {
-  useScrollToAnchor();
+  const location = useLocation();
   useSectionAudio("home");
   const { t } = useI18n();
+
+  const targetKey =
+    (location.state as { section?: string } | null)?.section ||
+    new URLSearchParams(location.search).get("scrollTo") ||
+    "hero";
+  const targetSection = SECTION_INDEX[targetKey] || 1;
+  const targetRef = useRef<number>(targetSection);
+  targetRef.current = targetSection;
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    if (location.search.includes("scrollTo=")) {
+      window.history.replaceState({}, "", "/");
+    }
+  }, [location.search]);
 
   const sections = [
     {
@@ -100,6 +110,25 @@ const Index = () => {
         animateAnchor={false}
         css3={true}
         credits={{ enabled: false }}
+        afterRender={() => {
+          requestAnimationFrame(() => {
+            const dest = targetRef.current;
+            const fp = (window as unknown as {
+              fullpage_api?: {
+                silentMoveTo?: (s: number) => void;
+                moveTo?: (s: number) => void;
+                getActiveSection?: () => { index?: number };
+              };
+            }).fullpage_api;
+            if (dest > 1) {
+              if (fp?.silentMoveTo) fp.silentMoveTo(dest);
+              else if (fp?.moveTo) fp.moveTo(dest);
+              window.history.replaceState({}, "", "/");
+            } else if (fp?.getActiveSection?.()?.index && fp.getActiveSection()!.index! !== 0) {
+              if (fp?.silentMoveTo) fp.silentMoveTo(1);
+            }
+          });
+        }}
         onLeave={(_origin, destination) => {
           window.dispatchEvent(new CustomEvent("fullpage-section", { detail: destination.index }));
         }}

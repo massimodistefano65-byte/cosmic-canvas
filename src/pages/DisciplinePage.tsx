@@ -196,13 +196,11 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
       />
       <div className="pt-20 pb-12">
       <div className="px-3 md:px-6 mb-10">
-        <Link
-          to="/"
-          onClick={() => {
-            const element = document.getElementById(config.key);
-            if (element) setTimeout(() => element.scrollIntoView({ behavior: "smooth" }), 100);
-          }}
-          className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors drop-shadow-[0_0_6px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+          <Link
+            to="/"
+            state={{ section: config.key }}
+            onClick={() => window.scrollTo(0, 0)}
+            className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors drop-shadow-[0_0_6px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
           aria-label={`Torna alla homepage, sezione ${config.h1}`}
         >
           <ArrowLeft size={20} aria-hidden="true" />
