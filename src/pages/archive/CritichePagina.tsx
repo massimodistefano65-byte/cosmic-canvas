@@ -92,7 +92,7 @@ const CritichePagina = () => {
         onClose={() => navigate("/archive/critiche")}
         title={current ? (en ? current.titleEn || current.title : current.title) : ""}
         subtitle={current ? (en ? current.authorEn || current.author : current.author) : undefined}
-        body={current?.body}
+        body={current ? (en ? current.bodyEn || current.body : current.body) : undefined}
         materials={current?.materials}
       />
     </div>
