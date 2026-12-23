@@ -108,7 +108,7 @@ export const parseColors = (v?: string): FrameColor[] =>
       hex: HEX.find(([re]) => re.test(name))?.[1] || "#999" };
   });
 
-export const PAYMENT_METHODS = ["Bonifico bancario", "PayPal", "Visa", "Mastercard"];
+export const PAYMENT_METHODS = ["Bonifico bancario", "Revolut", "PayPal", "Visa", "Mastercard"];
 
 export const TEXTS = {
   intro: {
@@ -120,13 +120,13 @@ export const TEXTS = {
       "Stampe e cornici vengono realizzate tramite laboratori e fornitori esterni: disponibilità e tempi vengono verificati alla ricezione della richiesta e comunicati nel preventivo, prima di qualsiasi conferma.",
       "Ogni opera viene spedita con certificato di autenticità firmato dall'artista.",
       "Spedizione esclusa dai prezzi indicati: il costo dipende dalla destinazione e viene indicato nel preventivo.",
-      "Pagamento solo dopo l'accettazione del preventivo: bonifico bancario o PayPal (anche con carta Visa e Mastercard).",
+      "Pagamento solo dopo l'accettazione del preventivo: bonifico bancario, Revolut o PayPal (anche con carta Visa e Mastercard).",
     ],
     en: [
       "Prints and frames are produced through external laboratories and suppliers: availability and timing are checked when the request is received and stated in the quote, before any confirmation.",
       "Each artwork is shipped with a certificate of authenticity signed by the artist.",
       "Shipping is not included in the prices shown: the cost depends on the destination and is stated in the quote.",
-      "Payment only after the quote is accepted: bank transfer or PayPal (Visa and Mastercard cards accepted via PayPal).",
+      "Payment only after the quote is accepted: bank transfer, Revolut or PayPal (Visa and Mastercard cards accepted via PayPal).",
     ],
   },
 

@@ -30,7 +30,7 @@ const CookiePolicy = () => {
         {en ? (
           <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Last updated: 8 March 2026
+              Last updated: 23 December 2026
             </p>
 
             <section>
@@ -79,6 +79,10 @@ const CookiePolicy = () => {
                   <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                     Formspree Privacy Policy
                   </a>.
+                </li>
+                <li>
+                  <strong className="text-foreground">Google Analytics 4</strong> — For visit and page-view statistics. The first-party cookies _ga and _ga_* distinguish users and sessions; analytics cookie storage follows your choice in the cookie banner.{" "}
+                  <a href="https://support.google.com/analytics/answer/11397207" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google Analytics cookie documentation</a>.
                 </li>
                 <li>
                   <strong className="text-foreground">ShinyStat</strong> — For anonymous visit counting.
@@ -141,7 +145,7 @@ const CookiePolicy = () => {
         ) : (
           <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Ultimo aggiornamento: 8 marzo 2026
+              Ultimo aggiornamento: 23 dicembre 2026
             </p>
 
             <section>
@@ -158,7 +162,7 @@ const CookiePolicy = () => {
 
               <h3 className="text-lg text-foreground font-medium mt-6 mb-2">Cookie tecnici (necessari)</h3>
               <p>
-                Questo sito utilizza esclusivamente cookie tecnici necessari al corretto funzionamento:
+                Questo sito utilizza strumenti tecnici necessari al corretto funzionamento:
               </p>
               <ul className="list-disc pl-6 space-y-2 mt-2">
                 <li>
@@ -190,6 +194,10 @@ const CookiePolicy = () => {
                   <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                     Privacy Policy di Formspree
                   </a>.
+                </li>
+                <li>
+                  <strong className="text-foreground">Google Analytics 4</strong> — Per le statistiche su visite e pagine visualizzate. I cookie di prima parte _ga e _ga_* distinguono utenti e sessioni; la memorizzazione dei cookie analitici segue la scelta effettuata nel banner.{" "}
+                  <a href="https://support.google.com/analytics/answer/11397207" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Documentazione dei cookie di Google Analytics</a>.
                 </li>
                 <li>
                   <strong className="text-foreground">ShinyStat</strong> — Per il conteggio anonimo delle visite.

@@ -30,7 +30,7 @@ const PrivacyPolicy = () => {
         {en ? (
           <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Last updated: 8 March 2026
+              Last updated: 23 December 2026
             </p>
 
             <section>
@@ -83,6 +83,12 @@ const PrivacyPolicy = () => {
                 </a>.
               </p>
               <p>
+                The site uses Google Analytics 4 to analyse visits and page views. Analytics cookies depend on the choice made in the cookie banner. For details about the data collected, see the{" "}
+                <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google Analytics documentation</a>{" "}
+                and the{" "}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google Privacy Policy</a>.
+              </p>
+              <p>
                 The site also uses the <strong className="text-foreground">ShinyStat</strong> service (ShinyStat™, Italy)
                 for anonymous visit counting in invisible mode. ShinyStat does not collect personally
                 identifiable data. For further information, please consult the{" "}
@@ -130,7 +136,7 @@ const PrivacyPolicy = () => {
         ) : (
           <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Ultimo aggiornamento: 8 marzo 2026
+              Ultimo aggiornamento: 23 dicembre 2026
             </p>
 
             <section>
@@ -181,6 +187,12 @@ const PrivacyPolicy = () => {
                 <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                   Privacy Policy di Formspree
                 </a>.
+              </p>
+              <p>
+                Il sito utilizza Google Analytics 4 per analizzare visite e pagine visualizzate. I cookie analitici dipendono dalla scelta effettuata nel banner dei cookie. Per i dettagli sui dati raccolti, consultare la{" "}
+                <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">documentazione di Google Analytics</a>{" "}
+                e la{" "}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Privacy Policy di Google</a>.
               </p>
               <p>
                 Il sito utilizza inoltre il servizio <strong className="text-foreground">ShinyStat</strong> (ShinyStat™, Italia)

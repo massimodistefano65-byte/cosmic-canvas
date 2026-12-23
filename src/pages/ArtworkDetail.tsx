@@ -429,7 +429,7 @@ const ArtworkDetail = () => {
         <Link
         to={`/${discipline}`}
         className="absolute top-1/2 -translate-y-1/2 left-6 z-10 w-9 h-9 rounded-full border border-white/60 bg-white/5 flex items-center justify-center text-white shadow-[0_0_10px_rgba(255,255,255,0.25)] hover:border-white hover:bg-white/15 hover:shadow-[0_0_18px_rgba(255,255,255,0.6)] transition-all duration-300"
-        aria-label={`Back to ${discLabel}`}
+        aria-label={isEn ? `Back to ${discLabel}` : `Torna a ${discLabel}`}
       >
         <ArrowLeft size={18} aria-hidden="true" />
       </Link>
@@ -711,7 +711,7 @@ const ArtworkDetail = () => {
           <Link
             to={`/${discipline}`}
             className="w-9 h-9 rounded-full border border-white/60 bg-white/5 flex items-center justify-center text-white shadow-[0_0_10px_rgba(255,255,255,0.25)] hover:border-white hover:bg-white/15 hover:shadow-[0_0_18px_rgba(255,255,255,0.6)] transition-all duration-300"
-            aria-label={`Back to ${discLabel}`}
+            aria-label={isEn ? `Back to ${discLabel}` : `Torna a ${discLabel}`}
           >
             <ArrowLeft size={18} aria-hidden="true" />
           </Link>

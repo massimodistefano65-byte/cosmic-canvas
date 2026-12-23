@@ -35,7 +35,7 @@ const Navbar = () => {
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const isHome = location.pathname === "/";
 
   // Detect touch device — disable auto-hide on mobile
@@ -118,7 +118,7 @@ const Navbar = () => {
       }`}
       style={{ opacity: visible || isOpen ? 1 : 0, pointerEvents: visible || isOpen ? "auto" : "none" }}
       role="navigation"
-      aria-label="Menu principale"
+      aria-label={lang === "en" ? "Main menu" : "Menu principale"}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
@@ -140,7 +140,7 @@ const Navbar = () => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 text-foreground hover:text-accent transition-colors"
-              aria-label={isOpen ? "Chiudi menu" : "Apri menu"}
+              aria-label={lang === "en" ? (isOpen ? "Close menu" : "Open menu") : (isOpen ? "Chiudi menu" : "Apri menu")}
               aria-expanded={isOpen}
             >
               {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}

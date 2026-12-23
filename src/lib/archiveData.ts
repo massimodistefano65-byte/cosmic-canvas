@@ -223,7 +223,7 @@ export const criticisms: Criticism[] = [
 >
 > *Tratto da: Preghiere agli Angeli. Haziel con Anna Alba*
 
-Quando pensiamo ad un artista della contemporaneità immaginiamo sicuramente ad un intellettuale insofferente chiuso nel proprio studio ad affogare le proprie frustrazioni in proiezioni pittoriche dettate dal caso. Macchie di colore sul pavimento, sugli abiti e sul supporto ridotto a contenitore razionale di tutto ciò che è stato dettato dall'impeto involontario di una ferocia latente. I figli del secolo breve hanno ereditato questa rabbia. Hanno assorbito l'incubo della devastazione nucleare in cui le differenze raziali hanno imploso lo spirito del mondo riducendolo a vittima sacrificale sugli altari dell'anima.
+Quando pensiamo ad un artista della contemporaneità immaginiamo sicuramente ad un intellettuale insofferente chiuso nel proprio studio ad affogare le proprie frustrazioni in proiezioni pittoriche dettate dal caso. Macchie di colore sul pavimento, sugli abiti e sul supporto ridotto a contenitore razionale di tutto ciò che è stato dettato dall'impeto involontario di una ferocia latente. I figli del secolo breve hanno ereditato questa rabbia. Hanno assorbito l'incubo della devastazione nucleare in cui le differenze razziali hanno imploso lo spirito del mondo riducendolo a vittima sacrificale sugli altari dell'anima.
 
 Non è il caso di Massimo Di Stefano. Artista eclettico, intenso, profondo. Lui attraversa il creato e lo congela matericamente dilatandolo sul supporto. Figlio della tradizione creativa novecentesca ha ampliato ed approfondito mediante la propria esperienza il suo gusto estetico sino ad approdare in una sorta di terra di nessuno ove la logica e la fantasia convivono in un unicum indefinito in cui solo lo spirito trova rifugio.
 
@@ -314,7 +314,7 @@ Il sentimento umano può essere rappresentato senza necessariamente ricorrere ad
 
 Massimo Di Stefano, che all'approccio sembra un artista astratto, in realtà esprime molto più di quanto l'occhio al primo impatto riesca a cogliere.
 
-Se osserviamo in "toto" la sua produzione artistica, dalla pittura all'arte digitale ed alla fotografia, ci accorgiamo che molte espressioni che Di Stefano veicola anche attraverso l'uso duttile di materiali poveri, di primo acchitto refrattari al lirismo, hanno una poeticità estrema anche se richiede all'osservatore di muoversi al di fuori dei normali schemi critici.
+Se osserviamo in "toto" la sua produzione artistica, dalla pittura all'arte digitale ed alla fotografia, ci accorgiamo che molte espressioni che Di Stefano veicola anche attraverso l'uso duttile di materiali poveri, di primo acchito refrattari al lirismo, hanno una poeticità estrema anche se richiede all'osservatore di muoversi al di fuori dei normali schemi critici.
 
 Così si percepisce il cordone ombelicale che lega l'artista abruzzese alle avanguardie italiane ed europee: evidente il senso di concetto spaziale di Fontana, ma anche una certa affinità con il gruppo Cobra, in particolare con Karel Appel e Jorn, specie nei suoi lavori più materici in cui l'uso della vernice si lega agli smalti e, spesso, a toni forti ipercromatici; la terza dimensione che talora si apprezza in certe sue opere evoca i lavori del gruppo Azimuth, quelli creati con smalti e gesso diversamente dosati a formare un reale concetto spaziale, molto vicini anche alle espressioni tanto care ad un altro grandissimo artista di nome Anselm Kiefer; nelle sue opere digitali, concepite nel binomio espressione visiva ed espressione musicale ossessiva e ripetitiva, si intuiscono i concetti elaborati da un giovane e talentuoso artista americano, Cory Arcangel, seppure rielaborati in modo assolutamente personale.
 
@@ -458,7 +458,7 @@ His is a painting of experimentation in materials, in techniques and in supports
 >
 > — **Bylocalartist.com**
 
-> "Massimo Di Stefano gives voice to the need of nature of human beings, his camera looks for elements of life: fire, water, air, earth and represent them with pictures full of deep realism."
+> "Massimo Di Stefano gives voice to the need of nature of human beings, his camera looks for elements of life: fire, water, air, earth and represents them with pictures full of deep realism."
 >
 > — **Mauro Di Carlo** — cliente e collezionista d'arte
 
@@ -535,7 +535,7 @@ His is a painting of experimentation in materials, in techniques and in supports
 >
 > — **Bylocalartist.com**
 
-> "Massimo Di Stefano gives voice to the need of nature of human beings, his camera looks for elements of life: fire, water, air, earth and represent them with pictures full of deep realism."
+> "Massimo Di Stefano gives voice to the need of nature of human beings, his camera looks for elements of life: fire, water, air, earth and represents them with pictures full of deep realism."
 >
 > — **Mauro Di Carlo** — client and art collector
 

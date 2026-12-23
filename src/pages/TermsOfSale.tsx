@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import SEOHead from "@/components/SEOHead";
 import PaymentIcons from "@/components/PaymentIcons";
@@ -11,7 +12,7 @@ const IT: S[] = [
   { h: "3. Prezzi e preventivo", p: ["I prezzi indicati sul sito sono espressi in euro e non comprendono le spese di spedizione, che dipendono dalla destinazione. Il prezzo finale è quello riportato nel preventivo accettato. [Regime IVA da verificare con il professionista.]"] },
   { h: "4. Pagamenti", p: ["Il pagamento avviene solo dopo l'accettazione del preventivo, tramite bonifico bancario, Revolut o PayPal (anche con carte Visa e Mastercard). Il sito non raccoglie né conserva dati di pagamento."] },
   { h: "5. Produzione e disponibilità", p: ["Stampe e cornici vengono realizzate tramite laboratori e fornitori esterni. Disponibilità dei materiali e tempi di realizzazione vengono verificati alla ricezione della richiesta e comunicati nel preventivo; nessuna data di consegna è garantita prima di tale verifica."] },
-  { h: "6. Spedizione e consegna", p: ["La spedizione avviene tramite corriere con imballaggio adeguato al tipo di opera. Eventuali danni da trasporto vanno segnalati entro 48 ore dalla consegna, con fotografie dell'imballo e dell'opera, a arte@massimodistefano.com. Per spedizioni fuori dall'Unione europea possono essere dovuti dazi e oneri doganali a carico del destinatario."] },
+  { h: "6. Spedizione e consegna", p: ["La spedizione avviene tramite corriere con imballaggio adeguato al tipo di opera. Ogni opera viene spedita con certificato di autenticità firmato dall'artista. Eventuali danni da trasporto vanno segnalati entro 48 ore dalla consegna, con fotografie dell'imballo e dell'opera, a arte@massimodistefano.com. Per spedizioni fuori dall'Unione europea possono essere dovuti dazi e oneri doganali a carico del destinatario."] },
   { h: "7. Diritto di recesso", p: ["Il consumatore può recedere entro 14 giorni dalla consegna senza indicarne il motivo, comunicandolo a arte@massimodistefano.com. L'opera va restituita integra e nell'imballo originale entro 14 giorni dalla comunicazione; le spese di restituzione sono a carico del cliente. Il rimborso avviene entro 14 giorni dal ricevimento dell'opera, con lo stesso mezzo di pagamento."] },
   { h: "8. Eccezioni al recesso", p: ["Ai sensi dell'art. 59 del Codice del consumo, il recesso è escluso per beni confezionati su misura o chiaramente personalizzati (ad esempio stampe preparate per l'ordine in un formato scelto, ritagli dedicati, cornici scelte e montate su richiesta) e per contenuti digitali forniti con il consenso del cliente e la sua accettazione della perdita del diritto di recesso. [Ambito delle eccezioni da verificare con il professionista.]"] },
   { h: "9. Garanzia legale e reclami", p: ["Per i consumatori si applica la garanzia legale di conformità prevista dal Codice del consumo. Difetti o non conformità vanno segnalati a arte@massimodistefano.com. Le lievi differenze di colore tra schermo e stampa dovute alla calibrazione dei monitor non costituiscono difetto."] },
@@ -25,7 +26,7 @@ const EN: S[] = [
   { h: "3. Prices and quote", p: ["Prices on the site are in euro and exclude shipping, which depends on the destination. The final price is the one stated in the accepted quote."] },
   { h: "4. Payment", p: ["Payment is made only after the quote is accepted, by bank transfer, Revolut or PayPal (Visa and Mastercard accepted via PayPal). The site does not collect or store payment data."] },
   { h: "5. Production and availability", p: ["Prints and frames are produced through external laboratories and suppliers. Availability and production times are checked when the request is received and stated in the quote; no delivery date is guaranteed before that check."] },
-  { h: "6. Shipping and delivery", p: ["Shipping is by courier with packaging suited to the work. Transport damage must be reported within 48 hours of delivery, with photos of the package and the work, to arte@massimodistefano.com. Outside the EU, duties and customs charges may be payable by the recipient."] },
+  { h: "6. Shipping and delivery", p: ["Shipping is by courier with packaging suited to the work. Each artwork is shipped with a certificate of authenticity signed by the artist. Transport damage must be reported within 48 hours of delivery, with photos of the package and the work, to arte@massimodistefano.com. Outside the EU, duties and customs charges may be payable by the recipient."] },
   { h: "7. Right of withdrawal", p: ["Consumers may withdraw within 14 days of delivery without giving a reason, by writing to arte@massimodistefano.com. The work must be returned intact in its original packaging within 14 days; return costs are borne by the customer. Refunds are made within 14 days of receipt, using the same payment method."] },
   { h: "8. Exceptions", p: ["Under art. 59 of the Italian Consumer Code, withdrawal does not apply to goods made to measure or clearly personalised (e.g. prints prepared to order in a chosen size, dedicated crops, frames chosen and fitted on request) or to digital content supplied with the customer's consent and acknowledgement of losing the right of withdrawal."] },
   { h: "9. Legal guarantee and complaints", p: ["The legal guarantee of conformity applies to consumers. Defects should be reported to arte@massimodistefano.com. Slight colour differences between screen and print due to monitor calibration are not defects."] },
@@ -56,6 +57,11 @@ export default function TermsOfSale() {
               {s.h.startsWith("4.") && <PaymentIcons className="mt-3" />}
             </section>
           ))}
+        </div>
+        <div className="mt-12 pt-8 border-t border-border/50 text-center">
+          <Link to="/" onClick={() => window.scrollTo(0, 0)} className="text-sm text-muted-foreground hover:text-accent transition-colors">
+            {en ? "← Back to home" : "← Torna alla home"}
+          </Link>
         </div>
       </main>
     </div>

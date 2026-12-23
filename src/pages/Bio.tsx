@@ -83,14 +83,14 @@ const geoImages: Record<number, string> = {
 };
 
 export default function PaginaBio() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   useSectionAudio("home");
 
   return (
     <main className="min-h-screen bg-background text-foreground antialiased font-sans">
       <SEOHead
-        title="Massimo Di Stefano — Artista Visivo e Pittore Cosmico Visionario | Biografia"
-        description="Biografia ufficiale di Massimo Di Stefano, Artista Visivo e Pittore Cosmico Visionario. Percorso artistico, ricerca, pittura, fotografia e arte digitale."
+        title={lang === "en" ? "Massimo Di Stefano — Visual Artist | Biography" : "Massimo Di Stefano — Artista Visivo | Biografia"}
+        description={lang === "en" ? "Official biography of Massimo Di Stefano, visual artist. Artistic journey, research, painting, photography and digital art." : "Biografia ufficiale di Massimo Di Stefano, artista visivo. Percorso artistico, ricerca, pittura, fotografia e arte digitale."}
         canonicalPath="/bio"
         jsonLd={personJsonLd}
       />

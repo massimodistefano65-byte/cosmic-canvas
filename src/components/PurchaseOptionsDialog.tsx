@@ -1131,6 +1131,9 @@ export default function PurchaseOptionsDialog({
                 <p className="text-[13.5px] leading-relaxed text-[#18181B] font-medium">
                   {TEXTS.infoBox[en ? "en" : "it"][0]}
                 </p>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-[#18181B] font-medium">
+                  {TEXTS.infoBox[en ? "en" : "it"][1]}
+                </p>
               </div>
 
               <PaymentIcons />

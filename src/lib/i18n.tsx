@@ -260,7 +260,7 @@ const translations: Record<string, Record<Lang, string>> = {
   "archive.card.mostre": { it: "Mostre", en: "Exhibitions" },
   "archive.card.video": { it: "Video", en: "Videos" },
   "archive.card.download": { it: "Download", en: "Downloads" },
-  "archive.card.critiche": { it: "Critiche", en: "Critical texts" },
+  "archive.card.critiche": { it: "Critiche", en: "Art Criticism" },
   "archive.card.progetti": { it: "Altri Progetti", en: "Other Projects" },
   "archive.card.selezione": { it: "La mia selezione", en: "My selection" },
   "archive.mostre.title": { it: "Mostre", en: "Exhibitions" },
