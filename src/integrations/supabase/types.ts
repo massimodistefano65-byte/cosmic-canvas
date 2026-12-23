@@ -69,11 +69,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_artwork_like_state: {
+        Args: { _artwork_id: string; _device_id: string; _discipline: string }
+        Returns: {
+          liked: boolean
+          total_count: number
+        }[]
+      }
       list_archive_codes: {
         Args: Record<PropertyKey, never>
         Returns: {
           archive_id: string
           created_at: string
+        }[]
+      }
+      list_artwork_like_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          artwork_id: string
+          discipline: string
+          like_count: number
         }[]
       }
       register_archive_code: {

@@ -24,22 +24,14 @@ export function useArtworkLike(discipline: string | undefined, artworkId: string
   const fetchState = useCallback(async () => {
     if (!discipline || !artworkId) return;
     const deviceId = getDeviceId();
-    const [{ count: total }, { data: mine }] = await Promise.all([
-      supabase
-        .from("artwork_likes")
-        .select("id", { count: "exact", head: true })
-        .eq("discipline", discipline)
-        .eq("artwork_id", artworkId),
-      supabase
-        .from("artwork_likes")
-        .select("id")
-        .eq("discipline", discipline)
-        .eq("artwork_id", artworkId)
-        .eq("device_id", deviceId)
-        .maybeSingle(),
-    ]);
-    setCount(total ?? 0);
-    setLiked(!!mine);
+    const { data } = await supabase.rpc("get_artwork_like_state", {
+      _discipline: discipline,
+      _artwork_id: artworkId,
+      _device_id: deviceId,
+    });
+    const state = data?.[0];
+    setCount(Number(state?.total_count ?? 0));
+    setLiked(state?.liked ?? false);
     setLoading(false);
   }, [discipline, artworkId]);
 

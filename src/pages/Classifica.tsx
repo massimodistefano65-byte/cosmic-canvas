@@ -28,9 +28,7 @@ const Classifica = () => {
 
   useEffect(() => {
     (async () => {
-      const { data, error } = await supabase
-        .from("artwork_likes")
-        .select("discipline, artwork_id");
+      const { data, error } = await supabase.rpc("list_artwork_like_counts");
 
       if (error || !data) {
         setLoading(false);
@@ -46,14 +44,15 @@ const Classifica = () => {
       }
       for (const r of data) {
         const key = `${r.discipline}:${r.artwork_id}`;
+        const likeCount = Number(r.like_count);
         const existing = map.get(key);
         if (existing) {
-          existing.count += 1;
+          existing.count += likeCount;
         } else {
           map.set(key, {
             discipline: r.discipline,
             artworkId: r.artwork_id,
-            count: 1,
+            count: likeCount,
             artwork: getArtwork(r.discipline, r.artwork_id),
           });
         }
@@ -61,7 +60,7 @@ const Classifica = () => {
 
       const sorted = Array.from(map.values()).sort((a, b) => b.count - a.count);
       setRows(sorted);
-      setTotalLikes(data.length);
+      setTotalLikes(data.reduce((sum, row) => sum + Number(row.like_count), 0));
       setLoading(false);
     })();
   }, []);
