@@ -22,6 +22,7 @@ export type Database = {
           secret_hash: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archive_id: string
           created_at?: string
@@ -46,6 +47,7 @@ export type Database = {
           discipline: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           artwork_id: string
           created_at?: string
@@ -68,7 +70,7 @@ export type Database = {
     }
     Functions: {
       list_archive_codes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           archive_id: string
           created_at: string
