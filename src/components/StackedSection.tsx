@@ -24,7 +24,7 @@ const StackedSection = ({
   coverImage,
 }: StackedSectionProps) => {
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -42,7 +42,7 @@ const StackedSection = ({
         <div className="absolute inset-0 overflow-hidden">
           <img
             src={coverImage}
-            alt={`${title} — opera di Massimo Di Stefano`}
+            alt={`${title} — ${lang === "en" ? "artwork by" : "opera di"} Massimo Di Stefano`}
             className="absolute left-0 w-full object-cover"
             style={{
               top: "-25%",
@@ -138,7 +138,7 @@ const StackedSection = ({
           className="pointer-events-auto w-12 h-12 flex items-center justify-center hover:text-accent transition-colors text-white/70"
           animate={{ y: [0, 12, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          aria-label="Scroll to next section"
+          aria-label={lang === "en" ? "Scroll to next section" : "Vai alla sezione successiva"}
         >
           <ChevronDown size={32} />
         </motion.button>

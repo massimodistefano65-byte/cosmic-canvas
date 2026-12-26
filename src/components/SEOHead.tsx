@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useI18n } from "@/lib/i18n";
 
 interface SEOHeadProps {
   title: string;
@@ -6,12 +7,14 @@ interface SEOHeadProps {
   canonicalPath?: string;
   jsonLd?: Record<string, unknown>;
   ogImage?: string;
+  noIndex?: boolean;
 }
 
 const SITE_URL = "https://www.massimodistefano.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-image.jpg`;
 
-const SEOHead = ({ title, description, canonicalPath, jsonLd, ogImage }: SEOHeadProps) => {
+const SEOHead = ({ title, description, canonicalPath, jsonLd, ogImage, noIndex = false }: SEOHeadProps) => {
+  const { lang } = useI18n();
   useEffect(() => {
     // Non aggiungere suffix se il titolo contiene già "Massimo Di Stefano"
     const fullTitle = title.toLowerCase().includes("massimo di stefano")
@@ -46,7 +49,9 @@ const SEOHead = ({ title, description, canonicalPath, jsonLd, ogImage }: SEOHead
     setMeta("og:type", "website", "property");
     setMeta("og:image", resolvedOgImage, "property");
     setMeta("og:url", resolvedUrl, "property");
-    setMeta("og:locale", "it_IT", "property");
+    document.documentElement.lang = lang;
+    setMeta("og:locale", lang === "en" ? "en_GB" : "it_IT", "property");
+    setMeta("robots", noIndex ? "noindex, nofollow" : "index, follow");
     setMeta("og:site_name", "Massimo Di Stefano", "property");
 
     // Twitter Card
@@ -78,8 +83,9 @@ const SEOHead = ({ title, description, canonicalPath, jsonLd, ogImage }: SEOHead
     return () => {
       const ld = document.querySelector("script[data-seo-ld]");
       if (ld) ld.remove();
+      if (noIndex) document.querySelector('meta[name="robots"]')?.remove();
     };
-  }, [title, description, canonicalPath, jsonLd, ogImage]);
+  }, [title, description, canonicalPath, jsonLd, ogImage, lang, noIndex]);
 
   return null;
 };

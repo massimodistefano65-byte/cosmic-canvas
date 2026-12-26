@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import Navbar from "@/components/Navbar";
+import SEOHead from "@/components/SEOHead";
 import { getArtworksByDiscipline } from "@/lib/artworkData";
 import {
   Table,
@@ -86,6 +87,7 @@ const AdminArtworksStatus = () => {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <SEOHead title="Stato opere — Massimo Di Stefano" description="Pannello di controllo delle immagini delle opere." canonicalPath="/admin/artworks-status" noIndex />
       <Navbar />
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-24 pb-12">
         <h1

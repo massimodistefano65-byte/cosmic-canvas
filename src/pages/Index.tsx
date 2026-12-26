@@ -30,6 +30,7 @@ const jsonLd = {
     "@type": "Person",
     name: "Massimo Di Stefano",
     jobTitle: "Artista Visivo e Pittore Cosmico Visionario",
+    sameAs: ["https://www.instagram.com/massimodistefano65/", "https://www.facebook.com/massimodistefanoarte", "https://x.com/disty65", "https://linktr.ee/radmax"],
   },
 };
 

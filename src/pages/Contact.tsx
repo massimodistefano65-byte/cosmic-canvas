@@ -1,3 +1,4 @@
+import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import { useState } from "react";
 import PaymentIcons from "@/components/PaymentIcons";
 import MusicCredits from "@/components/MusicCreditsDialog";
@@ -114,29 +115,33 @@ const Contact = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
                   <input {...guard.trapProps} />
-                  <Input
+                  <div><label htmlFor="contact-name" className="block text-xs text-foreground mb-1">{t("contact.name")}</label>
+<Input id="contact-name"
                     placeholder={t("contact.name")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
                     className="bg-[#FDFCF0] text-[#1A1A1A] border-[#1A1A1A]/30 placeholder:text-[#1A1A1A]/50 focus-visible:ring-[#d4af7a] focus-visible:ring-offset-0 h-10"
-                  />
-                  <Input
+                  /></div>
+                  <div><label htmlFor="contact-email" className="block text-xs text-foreground mb-1">{t("contact.email")}</label>
+<Input id="contact-email"
                     type="email"
                     placeholder={t("contact.email")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     className="bg-[#FDFCF0] text-[#1A1A1A] border-[#1A1A1A]/30 placeholder:text-[#1A1A1A]/50 focus-visible:ring-[#d4af7a] focus-visible:ring-offset-0 h-10"
-                  />
-                  <Textarea
+                  /></div>
+                  <div><label htmlFor="contact-message" className="block text-xs text-foreground mb-1">{t("contact.message")}</label>
+<Textarea id="contact-message"
                     placeholder={t("contact.message")}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     required
                     className="bg-[#FDFCF0] text-[#1A1A1A] border-[#1A1A1A]/30 placeholder:text-[#1A1A1A]/50 focus-visible:ring-[#d4af7a] focus-visible:ring-offset-0 resize-none md:min-h-[84px]"
                     rows={2}
-                  />
+                  /></div>
+                  <p className="text-[10px] leading-snug text-muted-foreground">{lang === "en" ? "Your details are used to respond to your request. " : "I tuoi dati sono usati per rispondere alla richiesta. "}<Link to="/privacy-policy" className="text-accent underline">Privacy Policy</Link>.</p>
                   <Button type="submit" disabled={sending} className="w-full h-10 bg-[#FDFCF0] text-[#1A1A1A] border border-[#1A1A1A]/30 hover:bg-[#f3efdc] hover:scale-[1.02] transition-all">
                     {sending ? t("contact.sending") : t("contact.send")}
                   </Button>
@@ -177,6 +182,7 @@ const Contact = () => {
             </p>
             <MusicCredits />
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] opacity-70">
+              <CookiePreferencesButton />
               <Link to="/privacy-policy" className="hover:text-accent transition-colors uppercase tracking-widest">Privacy Policy</Link>
               <Link to="/cookie-policy" className="hover:text-accent transition-colors uppercase tracking-widest">Cookie Policy</Link>
               <Link to="/condizioni-vendita" className="hover:text-accent transition-colors uppercase tracking-widest">{lang === "en" ? "Terms of Sale & Returns" : "Condizioni di vendita e recesso"}</Link>

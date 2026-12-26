@@ -8,6 +8,7 @@ import { jsPDF } from "jspdf";
 import { useI18n } from "@/lib/i18n";
 import { useSpamGuard } from "@/hooks/useSpamGuard";
 import PaymentIcons from "@/components/PaymentIcons";
+import { formatPaperUnits } from "@/lib/paperUnits";
 import {
   MASTER_ID,
   TEXTS,
@@ -167,7 +168,7 @@ export default function PurchaseOptionsDialog({
   const color = colors[Math.min(colorIdx, Math.max(colors.length - 1, 0))];
   const basePrice = isMaster ? minFor(supportId) : format ? priceFor(format, supportId) : 0;
   const total = basePrice + (color?.extra || 0);
-  const supName = (s?: Row) => (s ? t(s["NOME IT"], s["NOME EN"] || s["NOME IT"]) : "");
+  const supName = (s?: Row) => (s ? formatPaperUnits(t(s["NOME IT"], s["NOME EN"] || s["NOME IT"])) : "");
   const eur = (n: number) => `€ ${fmtNum(n)}`;
   const shapeLabel = (s: string) =>
     s === "QUADRATO"
@@ -277,7 +278,7 @@ export default function PurchaseOptionsDialog({
     if (!format) return "";
     const itDesc = String(format["DESCRIZIONE CORNICE E STAMPA"] || "").trim();
     const enDesc = String(format["DESCRIZIONE CORNICE E STAMPA EN"] || format["DESCRIZIONE CORNICE E STAMPA INGLESE"] || "").trim();
-    return en && enDesc ? enDesc : itDesc;
+    return formatPaperUnits(en && enDesc ? enDesc : itDesc);
   }, [format, en]);
 
   const openSupport = (id: string) => {
@@ -472,7 +473,7 @@ export default function PurchaseOptionsDialog({
   const sectionLabel = "text-[12px] font-extrabold uppercase tracking-[0.06em] text-[#18181B] mb-2.5 block";
   const input = "bg-white border-[#D4CEBF] text-[#18181B] font-medium rounded-[6px] focus:border-[#18181B] focus:ring-1 focus:ring-[#18181B]";
   const primaryBtn =
-    "w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[8px] bg-[#18181B] text-[#FDFCF0] hover:bg-black text-[12px] font-bold tracking-[0.06em] uppercase disabled:opacity-50 transition-colors shadow-sm cursor-pointer";
+    "w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[8px] border-2 border-[#D4BE96] bg-[#18181B] text-[#FDFCF0] hover:bg-black text-[12px] font-bold tracking-[0.06em] uppercase disabled:opacity-50 transition-colors shadow-md cursor-pointer";
   const secondaryBtn =
     "w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] border-2 border-[#18181B] text-[#18181B] hover:bg-[#18181B]/5 text-[12px] font-bold tracking-[0.06em] uppercase transition-colors cursor-pointer";
 
@@ -526,7 +527,7 @@ export default function PurchaseOptionsDialog({
       {lines.map((l) => (
         <div key={l.label} className="contents">
           <dt className="text-[#27272A] font-medium">{l.label}</dt>
-          <dd className="text-[#18181B] font-bold">{l.value}</dd>
+          <dd className="text-[#18181B] font-bold">{formatPaperUnits(l.value)}</dd>
         </div>
       ))}
     </dl>

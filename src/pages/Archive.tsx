@@ -89,6 +89,7 @@ const Archive = () => {
                 key={c.to}
                 to={c.to}
                 title={c.title}
+                cover={c.cover}
                 icon={c.icon}
                 emptyLabel={c.empty ? t("archive.comingSoon") : undefined}
               />

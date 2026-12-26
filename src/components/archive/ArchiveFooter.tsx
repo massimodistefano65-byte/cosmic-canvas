@@ -1,3 +1,4 @@
+import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import { Link } from "react-router-dom";
 import MusicCredits from "@/components/MusicCreditsDialog";
 import { useI18n } from "@/lib/i18n";
@@ -6,12 +7,13 @@ export default function ArchiveFooter() {
   const { t, lang } = useI18n();
 
   return (
-    <footer className="mt-16 border-t border-white/10 pt-8 pb-10 text-center text-white">
+    <footer className="mt-10 border-t border-white/10 pt-6 pb-6 text-center text-white">
       <p className="text-xs font-light tracking-wide">
         © 2026 Massimo Di Stefano. {t("contact.rights")}
       </p>
       <MusicCredits />
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] opacity-70">
+              <CookiePreferencesButton />
         <Link
           to="/privacy-policy"
           className="hover:text-accent transition-colors uppercase tracking-widest"

@@ -100,9 +100,9 @@ export default function MiaSelezione() {
                       decoding="async"
                     />
                   ) : null}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex items-end">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent md:bg-none md:bg-black/0 [@media(hover:none)]:bg-gradient-to-t group-hover:bg-black/50 transition-all duration-500 flex items-end">
                     <p
-                      className="text-white font-medium text-sm p-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500"
+                      className="text-white font-medium text-sm p-4 opacity-100 md:opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 translate-y-0 md:translate-y-4 [@media(hover:none)]:translate-y-0 group-hover:translate-y-0 transition-all duration-500"
                       style={{ fontFamily: "'Raleway', sans-serif" }}
                     >
                       {item.title}

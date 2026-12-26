@@ -1,4 +1,5 @@
 import React from 'react';
+import ArchiveFooter from '@/components/archive/ArchiveFooter';
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -267,11 +268,12 @@ export default function PaginaBio() {
           </section>
 
           {/* FOOTER */}
-          <footer className="mt-24 pt-16 border-t border-white/10 text-center">
+          <div className="mt-12 pt-6 border-t border-white/10 text-center">
             <p className="text-muted-foreground max-w-3xl mx-auto leading-loose text-lg font-light italic">
               {t("bio.footer")}
             </p>
-          </footer>
+          </div>
+          <ArchiveFooter />
         </div>
       </div>
     </main>

@@ -59,7 +59,7 @@ export default function TermsOfSale() {
           ))}
         </div>
         <div className="mt-12 pt-8 border-t border-border/50 text-center">
-          <Link to="/" onClick={() => window.scrollTo(0, 0)} className="text-sm text-muted-foreground hover:text-accent transition-colors">
+          <Link to="/" onClick={() => window.scrollTo(0, 0)} className="text-sm text-[#D4BE96] hover:text-foreground transition-colors">
             {en ? "← Back to home" : "← Torna alla home"}
           </Link>
         </div>

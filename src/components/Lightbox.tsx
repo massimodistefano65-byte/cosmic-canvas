@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 interface LightboxProps {
   isOpen: boolean;
@@ -9,6 +10,7 @@ interface LightboxProps {
 }
 
 const Lightbox = ({ isOpen, onClose, imageUrl, alt }: LightboxProps) => {
+  const { lang } = useI18n();
   return (
     <AnimatePresence>
       {isOpen && (
@@ -21,6 +23,7 @@ const Lightbox = ({ isOpen, onClose, imageUrl, alt }: LightboxProps) => {
           onClick={onClose}
         >
           <button
+            aria-label={lang === "en" ? "Close image" : "Chiudi immagine"}
             onClick={onClose}
             className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors z-10"
           >

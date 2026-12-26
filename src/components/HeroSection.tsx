@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 const HeroSection = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [imageLoaded, setImageLoaded] = useState(false);
 
   // Check if hero image is already cached, otherwise wait for load
@@ -39,7 +39,7 @@ const HeroSection = () => {
       >
         <img
           src="/images/hero-background.webp"
-          alt="Massimo Di Stefano — opera visiva, sfondo della home"
+          alt={lang === "en" ? "Massimo Di Stefano — visual artwork, home background" : "Massimo Di Stefano — opera visiva, sfondo della home"}
           className="w-full h-full object-cover"
           fetchPriority="high"
         />
@@ -113,7 +113,7 @@ const HeroSection = () => {
           className="pointer-events-auto w-12 h-12 flex items-center justify-center hover:text-accent transition-colors text-muted-foreground"
           animate={{ y: [0, 12, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          aria-label="Scroll to next section"
+          aria-label={lang === "en" ? "Scroll to next section" : "Vai alla sezione successiva"}
         >
           <ChevronDown size={32} />
         </motion.button>

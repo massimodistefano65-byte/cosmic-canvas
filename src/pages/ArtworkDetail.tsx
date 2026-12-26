@@ -299,7 +299,7 @@ const ArtworkDetail = () => {
   );
 
   const allImages = [
-    { url: artwork.main, label: "Opera" },
+    { url: artwork.main, label: isEn ? "Artwork" : "Opera" },
     ...artwork.images,
   ].filter((img) => img.url);
 
@@ -445,12 +445,12 @@ const ArtworkDetail = () => {
                 onClick={() => setLightboxOpen(true)}
                 className="relative block cursor-zoom-in grid place-items-center bg-black rounded overflow-hidden"
                 style={{ maxWidth: "1200px", maxHeight: "82vh" }}
-                aria-label={`Apri ${artwork.title} in lightbox`}
+                aria-label={isEn ? `Enlarge ${artwork.title}` : `Ingrandisci ${artwork.title}`}
               >
                 {currentImageUrl && !mainImgError ? (
                   <CrossFadeImage
                     src={currentImageUrl}
-                    alt={`${artwork.title} di Massimo Di Stefano — ${allImages[selectedImage]?.label || "opera"}`}
+                    alt={`${artwork.title} ${isEn ? "by" : "di"} Massimo Di Stefano — ${allImages[selectedImage]?.label || "opera"}`}
                     className="max-w-full max-h-[82vh] object-contain"
                     duration={1600}
                     eager
@@ -534,7 +534,7 @@ const ArtworkDetail = () => {
                     <button
                       type="button"
                       onClick={() => setCertificateOpen(true)}
-                      aria-label="Apri Certificato di Autenticità Digitale"
+                      aria-label={isEn ? "Open Digital Certificate of Authenticity" : "Apri Certificato di Autenticità Digitale"}
                       title={t("artwork.tt.seal")}
                       className="group w-full text-left text-[15px] font-normal flex items-center justify-between cursor-pointer transition-colors text-[#d4af7a] hover:text-[#e6c592]"
                       style={{ fontFamily: "'Raleway', sans-serif" }}
@@ -669,7 +669,7 @@ const ArtworkDetail = () => {
               </div>
             </TooltipProvider>
 
-            <div className="relative flex flex-col gap-5 pt-2" role="group" aria-label="Immagini dell'opera">
+            <div className="relative flex flex-col gap-5 pt-2" role="group" aria-label={isEn ? "Artwork images" : "Immagini dell'opera"}>
               <TooltipProvider delayDuration={200}>
                 {allImages.length <= 1 ? (
                   <div className="flex justify-end">{renderZenButton(0)}</div>
@@ -738,7 +738,7 @@ const ArtworkDetail = () => {
                       >
                         <img
                           src={img.url}
-                          alt={`${artwork.title} di Massimo Di Stefano — ${img.label || "opera"}`}
+                          alt={`${artwork.title} ${isEn ? "by" : "di"} Massimo Di Stefano — ${img.label || "opera"}`}
                           className="max-w-full max-h-full w-auto h-auto object-contain block"
                           loading={idx === 0 ? "eager" : "lazy"}
                           decoding="async"
@@ -767,7 +767,7 @@ const ArtworkDetail = () => {
 
           {/* 3. MINIATURE */}
           {allImages.length > 1 && (
-            <div className="flex gap-4 overflow-x-auto pb-4 mb-8 -mx-4 px-4" role="group" aria-label="Immagini dell'opera">
+            <div className="flex gap-4 overflow-x-auto pb-4 mb-8 -mx-4 px-4" role="group" aria-label={isEn ? "Artwork images" : "Immagini dell'opera"}>
               {allImages.map((img, idx) => (
                 <button
                   key={idx}

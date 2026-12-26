@@ -38,7 +38,7 @@ const PrivacyPolicy = () => {
               <p>
                 The data controller is <strong className="text-foreground">Massimo Di Stefano</strong>,
                 who can be contacted at{" "}
-                <a href="mailto:arte@massimodistefano.com" className="text-accent hover:underline">
+                <a href="mailto:arte@massimodistefano.com" className="text-[#D4BE96] hover:underline">
                   arte@massimodistefano.com
                 </a>.
               </p>
@@ -78,21 +78,20 @@ const PrivacyPolicy = () => {
                 <strong className="text-foreground">Formspree</strong> service (Formspree Inc., USA) for email forwarding.
                 Formspree acts as a data processor under the GDPR. For further information,
                 please consult the{" "}
-                <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                   Formspree Privacy Policy
                 </a>.
               </p>
               <p>
                 The site uses Google Analytics 4 to analyse visits and page views. Analytics cookies depend on the choice made in the cookie banner. For details about the data collected, see the{" "}
-                <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google Analytics documentation</a>{" "}
+                <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Analytics documentation</a>{" "}
                 and the{" "}
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google Privacy Policy</a>.
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Privacy Policy</a>.
               </p>
               <p>
                 The site also uses the <strong className="text-foreground">ShinyStat</strong> service (ShinyStat™, Italy)
-                for anonymous visit counting in invisible mode. ShinyStat does not collect personally
-                identifiable data. For further information, please consult the{" "}
-                <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                for visit counting, independently of the analytics cookie choice. For further information, please consult the{" "}
+                <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                   ShinyStat Privacy Policy
                 </a>.
               </p>
@@ -119,7 +118,7 @@ const PrivacyPolicy = () => {
               </ul>
               <p className="mt-2">
                 To exercise your rights, please write to{" "}
-                <a href="mailto:arte@massimodistefano.com" className="text-accent hover:underline">
+                <a href="mailto:arte@massimodistefano.com" className="text-[#D4BE96] hover:underline">
                   arte@massimodistefano.com
                 </a>.
               </p>
@@ -129,7 +128,7 @@ const PrivacyPolicy = () => {
               <h2 className="text-xl text-foreground font-semibold mt-8 mb-3">8. Cookies</h2>
               <p>
                 For information on the use of cookies, please consult our{" "}
-                <Link to="/cookie-policy" className="text-accent hover:underline">Cookie Policy</Link>.
+                <Link to="/cookie-policy" className="text-[#D4BE96] hover:underline">Cookie Policy</Link>.
               </p>
             </section>
           </div>
@@ -144,7 +143,7 @@ const PrivacyPolicy = () => {
               <p>
                 Il titolare del trattamento dei dati è <strong className="text-foreground">Massimo Di Stefano</strong>,
                 raggiungibile all'indirizzo email{" "}
-                <a href="mailto:arte@massimodistefano.com" className="text-accent hover:underline">
+                <a href="mailto:arte@massimodistefano.com" className="text-[#D4BE96] hover:underline">
                   arte@massimodistefano.com
                 </a>.
               </p>
@@ -184,21 +183,20 @@ const PrivacyPolicy = () => {
                 <strong className="text-foreground">Formspree</strong> (Formspree Inc., USA) per l'inoltro delle email.
                 Formspree agisce come responsabile del trattamento ai sensi del GDPR. Per ulteriori informazioni,
                 consultare la{" "}
-                <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                   Privacy Policy di Formspree
                 </a>.
               </p>
               <p>
                 Il sito utilizza Google Analytics 4 per analizzare visite e pagine visualizzate. I cookie analitici dipendono dalla scelta effettuata nel banner dei cookie. Per i dettagli sui dati raccolti, consultare la{" "}
-                <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">documentazione di Google Analytics</a>{" "}
+                <a href="https://support.google.com/analytics/answer/11593727" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">documentazione di Google Analytics</a>{" "}
                 e la{" "}
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Privacy Policy di Google</a>.
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Privacy Policy di Google</a>.
               </p>
               <p>
                 Il sito utilizza inoltre il servizio <strong className="text-foreground">ShinyStat</strong> (ShinyStat™, Italia)
-                per il conteggio anonimo delle visite in modalità invisibile. ShinyStat non raccoglie dati personali
-                identificabili. Per ulteriori informazioni, consultare la{" "}
-                <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                per il conteggio delle visite, indipendentemente dalla scelta sui cookie analitici. Per ulteriori informazioni, consultare la{" "}
+                <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                   Privacy Policy di ShinyStat
                 </a>.
               </p>
@@ -225,7 +223,7 @@ const PrivacyPolicy = () => {
               </ul>
               <p className="mt-2">
                 Per esercitare i propri diritti, scrivere a{" "}
-                <a href="mailto:arte@massimodistefano.com" className="text-accent hover:underline">
+                <a href="mailto:arte@massimodistefano.com" className="text-[#D4BE96] hover:underline">
                   arte@massimodistefano.com
                 </a>.
               </p>
@@ -235,14 +233,14 @@ const PrivacyPolicy = () => {
               <h2 className="text-xl text-foreground font-semibold mt-8 mb-3">8. Cookie</h2>
               <p>
                 Per informazioni sull'uso dei cookie, consultare la nostra{" "}
-                <Link to="/cookie-policy" className="text-accent hover:underline">Cookie Policy</Link>.
+                <Link to="/cookie-policy" className="text-[#D4BE96] hover:underline">Cookie Policy</Link>.
               </p>
             </section>
           </div>
         )}
 
         <div className="mt-12 pt-8 border-t border-border/50 text-center">
-          <Link to="/" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+          <Link to="/" className="text-sm text-[#D4BE96] hover:text-foreground transition-colors">
             {en ? "← Back to home" : "← Torna alla home"}
           </Link>
         </div>

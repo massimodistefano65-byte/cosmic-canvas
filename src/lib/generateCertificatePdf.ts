@@ -125,7 +125,7 @@ export async function generateCertificatePdf(data: CertificatePdfData): Promise<
   let y = M;
 
   // ---- Logo -------------------------------------------------------------
-  const logo = await tryLoad("/images/logo-archivio.png");
+  const logo = await tryLoad("/images/logo-archivio-pdf.png");
   if (logo) {
     const h = 16;
     const w = (logo.width / logo.height) * h;
@@ -288,7 +288,7 @@ export async function generateCertificatePdf(data: CertificatePdfData): Promise<
     // QR generation failure must not block the certificate
   }
 
-  const signature = await tryLoad("/images/firma-massimo.png");
+  const signature = await tryLoad("/images/firma-massimo-pdf.png");
   const sigY = PH - 40;
   if (signature) {
     const h = 16;

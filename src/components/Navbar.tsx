@@ -13,14 +13,15 @@ interface NavItem {
   href: string;
 }
 
-const NavLink = ({ item, onClick }: { item: NavItem; onClick: (item: NavItem) => void }) => (
+const NavLink = ({ item, onClick, active }: { item: NavItem; onClick: (item: NavItem) => void; active: boolean }) => (
   <button
     onClick={() => onClick(item)}
+    aria-current={active ? "page" : undefined}
     className="relative px-3 py-2 text-sm tracking-wider uppercase text-white brightness-125 transition-all duration-300 hover:text-white/50 group"
     style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 400, letterSpacing: "0.14em", fontSize: "1.1rem" }}
   >
     <motion.span
-      className="inline-block"
+      className={`inline-block ${active ? "underline underline-offset-8 decoration-[#D4BE96]" : ""}`}
       whileHover={{ y: [-2, 2, -2, 0] }}
       transition={{ duration: 0.4, type: "spring" }}
     >
@@ -111,10 +112,10 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 z-50 w-full border-0 transition-opacity duration-500 ${
         isOpen
-          ? "bg-background/95 backdrop-blur-md"
+          ? "bg-background"
           : isHome
           ? "bg-gradient-to-b from-black/45 to-transparent"
-          : "bg-background/80 backdrop-blur-md"
+          : "bg-background"
       }`}
       style={{ opacity: visible || isOpen ? 1 : 0, pointerEvents: visible || isOpen ? "auto" : "none" }}
       role="navigation"
@@ -125,7 +126,7 @@ const Navbar = () => {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center justify-center w-full gap-1">
             {navItems.map((item) => (
-              <NavLink key={item.label} item={item} onClick={handleNavClick} />
+              <NavLink key={item.label} item={item} onClick={handleNavClick} active={item.href === "/" ? isHome : location.pathname === item.href || location.pathname.startsWith(`${item.href}/`)} />
             ))}
             <div className="ml-2 flex items-center gap-2">
               <LanguageToggle />
@@ -162,6 +163,7 @@ const Navbar = () => {
                 <button
                   onClick={() => handleNavClick(item)}
                   role="menuitem"
+                  aria-current={(item.href === "/" ? isHome : location.pathname === item.href || location.pathname.startsWith(`${item.href}/`)) ? "page" : undefined}
                   className="w-full text-left px-4 py-2 text-white hover:text-white/70 hover:bg-secondary/50 rounded transition-colors"
                   style={{ fontFamily: "'Raleway', sans-serif", fontWeight: 300, letterSpacing: "0.12em", fontSize: "0.75rem", textTransform: "uppercase" }}
                 >

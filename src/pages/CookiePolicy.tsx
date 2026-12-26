@@ -1,3 +1,4 @@
+import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import SEOHead from "@/components/SEOHead";
@@ -30,7 +31,7 @@ const CookiePolicy = () => {
         {en ? (
           <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Last updated: 23 December 2026
+              Last updated: 26 December 2026
             </p>
 
             <section>
@@ -52,7 +53,7 @@ const CookiePolicy = () => {
               <ul className="list-disc pl-6 space-y-2 mt-2">
                 <li>
                   <strong className="text-foreground">cookie_consent</strong> — Stores the user&apos;s choice
-                  regarding the acceptance of cookies. Duration: 12 months. Type: localStorage.
+                  regarding the acceptance of cookies. Stored in localStorage until cleared or changed.
                 </li>
               </ul>
 
@@ -70,24 +71,25 @@ const CookiePolicy = () => {
                 <li>
                   <strong className="text-foreground">Google Fonts</strong> — For loading fonts.
                   Google may collect anonymous usage data.{" "}
-                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Google Privacy Policy
                   </a>.
                 </li>
                 <li>
                   <strong className="text-foreground">Formspree</strong> — For submitting contact forms.{" "}
-                  <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Formspree Privacy Policy
                   </a>.
                 </li>
                 <li>
                   <strong className="text-foreground">Google Analytics 4</strong> — For visit and page-view statistics. The first-party cookies _ga and _ga_* distinguish users and sessions; analytics cookie storage follows your choice in the cookie banner.{" "}
-                  <a href="https://support.google.com/analytics/answer/11397207" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google Analytics cookie documentation</a>.
+                  <a href="https://support.google.com/analytics/answer/11397207" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Analytics cookie documentation</a>.
                 </li>
+                <li>YouTube/Google — The two videos in Archive load only after you press “Load video”. The player uses youtube-nocookie.com (privacy-enhanced mode), which limits personalization but does not guarantee absence of cookies or other data exchanges. Changing cookie preferences unloads the players; loading a video again is a separate request. <a href="https://support.google.com/youtube/answer/171780" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">YouTube</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Privacy Policy</a>.</li>
                 <li>
                   <strong className="text-foreground">ShinyStat</strong> — For anonymous visit counting.
-                  The counter is configured in invisible mode and does not collect personally identifiable data.{" "}
-                  <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  ShinyStat loads independently of the analytics cookie choice; that choice does not disable this service.{" "}
+                  <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     ShinyStat Privacy Policy
                   </a>.
                 </li>
@@ -96,28 +98,29 @@ const CookiePolicy = () => {
 
             <section>
               <h2 className="text-xl text-foreground font-semibold mt-8 mb-3">3. How to manage cookies</h2>
+              <CookiePreferencesButton />
               <p>
                 Users can manage cookie preferences through their browser settings.
                 Below are links to the guides for the main browsers:
               </p>
               <ul className="list-disc pl-6 space-y-1 mt-2">
                 <li>
-                  <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Google Chrome
                   </a>
                 </li>
                 <li>
-                  <a href="https://support.mozilla.org/it/kb/protezione-antitracciamento-avanzata-firefox-desktop" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://support.mozilla.org/it/kb/protezione-antitracciamento-avanzata-firefox-desktop" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Mozilla Firefox
                   </a>
                 </li>
                 <li>
-                  <a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Safari
                   </a>
                 </li>
                 <li>
-                  <a href="https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Microsoft Edge
                   </a>
                 </li>
@@ -136,7 +139,7 @@ const CookiePolicy = () => {
               <h2 className="text-xl text-foreground font-semibold mt-8 mb-3">5. Contacts</h2>
               <p>
                 For any questions regarding this Cookie Policy, please contact:{" "}
-                <a href="mailto:arte@massimodistefano.com" className="text-accent hover:underline">
+                <a href="mailto:arte@massimodistefano.com" className="text-[#D4BE96] hover:underline">
                   arte@massimodistefano.com
                 </a>
               </p>
@@ -145,7 +148,7 @@ const CookiePolicy = () => {
         ) : (
           <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Ultimo aggiornamento: 23 dicembre 2026
+              Ultimo aggiornamento: 26 dicembre 2026
             </p>
 
             <section>
@@ -167,7 +170,7 @@ const CookiePolicy = () => {
               <ul className="list-disc pl-6 space-y-2 mt-2">
                 <li>
                   <strong className="text-foreground">cookie_consent</strong> — Memorizza la scelta
-                  dell'utente riguardo l'accettazione dei cookie. Durata: 12 mesi. Tipo: localStorage.
+                  dell'utente riguardo l'accettazione dei cookie. Conservata in localStorage finché non viene cancellata o modificata.
                 </li>
               </ul>
 
@@ -185,24 +188,25 @@ const CookiePolicy = () => {
                 <li>
                   <strong className="text-foreground">Google Fonts</strong> — Per il caricamento dei font.
                   Google potrebbe raccogliere dati anonimi sull'utilizzo.{" "}
-                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Privacy Policy di Google
                   </a>.
                 </li>
                 <li>
                   <strong className="text-foreground">Formspree</strong> — Per l'invio dei moduli di contatto.{" "}
-                  <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Privacy Policy di Formspree
                   </a>.
                 </li>
                 <li>
                   <strong className="text-foreground">Google Analytics 4</strong> — Per le statistiche su visite e pagine visualizzate. I cookie di prima parte _ga e _ga_* distinguono utenti e sessioni; la memorizzazione dei cookie analitici segue la scelta effettuata nel banner.{" "}
-                  <a href="https://support.google.com/analytics/answer/11397207" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Documentazione dei cookie di Google Analytics</a>.
+                  <a href="https://support.google.com/analytics/answer/11397207" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Documentazione dei cookie di Google Analytics</a>.
                 </li>
+                <li>YouTube/Google — I due video in Archive si caricano solo premendo “Carica video”. Il player usa youtube-nocookie.com (modalità privacy migliorata), che limita la personalizzazione ma non garantisce assenza di cookie o altri scambi di dati. Cambiare le preferenze cookie scarica i player; caricare nuovamente un video è una richiesta separata. <a href="https://support.google.com/youtube/answer/171780" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">YouTube</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Privacy Policy</a>.</li>
                 <li>
                   <strong className="text-foreground">ShinyStat</strong> — Per il conteggio anonimo delle visite.
-                  Il contatore è configurato in modalità invisibile e non raccoglie dati personali identificabili.{" "}
-                  <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  ShinyStat viene caricato indipendentemente dalla scelta sui cookie analitici; tale scelta non disattiva questo servizio.{" "}
+                  <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Privacy Policy di ShinyStat
                   </a>.
                 </li>
@@ -211,28 +215,29 @@ const CookiePolicy = () => {
 
             <section>
               <h2 className="text-xl text-foreground font-semibold mt-8 mb-3">3. Come gestire i cookie</h2>
+              <CookiePreferencesButton />
               <p>
                 L'utente può gestire le preferenze sui cookie tramite le impostazioni del proprio browser.
                 Di seguito i link alle guide dei principali browser:
               </p>
               <ul className="list-disc pl-6 space-y-1 mt-2">
                 <li>
-                  <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Google Chrome
                   </a>
                 </li>
                 <li>
-                  <a href="https://support.mozilla.org/it/kb/protezione-antitracciamento-avanzata-firefox-desktop" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://support.mozilla.org/it/kb/protezione-antitracciamento-avanzata-firefox-desktop" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Mozilla Firefox
                   </a>
                 </li>
                 <li>
-                  <a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Safari
                   </a>
                 </li>
                 <li>
-                  <a href="https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                  <a href="https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Microsoft Edge
                   </a>
                 </li>
@@ -251,7 +256,7 @@ const CookiePolicy = () => {
               <h2 className="text-xl text-foreground font-semibold mt-8 mb-3">5. Contatti</h2>
               <p>
                 Per qualsiasi domanda relativa a questa Cookie Policy, contattare:{" "}
-                <a href="mailto:arte@massimodistefano.com" className="text-accent hover:underline">
+                <a href="mailto:arte@massimodistefano.com" className="text-[#D4BE96] hover:underline">
                   arte@massimodistefano.com
                 </a>
               </p>
@@ -260,7 +265,7 @@ const CookiePolicy = () => {
         )}
 
         <div className="mt-12 pt-8 border-t border-border/50 text-center">
-          <Link to="/" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+          <Link to="/" className="text-sm text-[#D4BE96] hover:text-foreground transition-colors">
             {en ? "← Back to home" : "← Torna alla home"}
           </Link>
         </div>

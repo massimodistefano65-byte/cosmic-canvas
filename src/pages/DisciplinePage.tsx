@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
+import ArchiveFooter from "@/components/archive/ArchiveFooter";
 import GalleryGrid, { ArtworkItem } from "@/components/GalleryGrid";
 import FilterPanel, { FiltersState, emptyFilters, countActive, priceInRange, matchesQuery } from "@/components/FilterPanel";
 import SEOHead from "@/components/SEOHead";
@@ -64,7 +65,7 @@ interface Props {
 }
 
 const DisciplinePage = ({ disciplineKey }: Props) => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const config = disciplines[disciplineKey];
  useSectionAudio(disciplineKey === "photography" ? "painting" : disciplineKey);
 
@@ -159,7 +160,7 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
     "@type": "ItemList",
     name: `${config.seoTitle}`,
     description: config.seoDescription,
-    url: `https://massimodistefano.com/${config.key}`,
+    url: `https://www.massimodistefano.com/${config.key}`,
     numberOfItems: artworks.length,
     itemListElement: artworks.map((a, i) => ({
       "@type": "ListItem",
@@ -167,8 +168,8 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
       item: {
         "@type": "VisualArtwork",
         name: a.title,
-        url: `https://massimodistefano.com/${config.key}/${a.id}`,
-        image: a.preview ? `https://massimodistefano.com${a.preview}` : undefined,
+        url: `https://www.massimodistefano.com/${config.key}/${a.id}`,
+        image: a.preview ? `https://www.massimodistefano.com${a.preview}` : undefined,
         artist: { "@type": "Person", name: "Massimo Di Stefano" },
         dateCreated: a.year,
         artMedium: a.technique,
@@ -201,7 +202,7 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
             state={{ section: config.key }}
             onClick={() => window.scrollTo(0, 0)}
             className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors drop-shadow-[0_0_6px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
-          aria-label={`Torna alla homepage, sezione ${config.h1}`}
+          aria-label={lang === "en" ? `Back to home, ${config.h1} section` : `Torna alla homepage, sezione ${config.h1}`}
         >
           <ArrowLeft size={20} aria-hidden="true" />
           <span>{t("discipline.back")}</span>
@@ -273,6 +274,7 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
             />
           )}
         </div>
+        <ArchiveFooter />
       </div>
     </main>
   );

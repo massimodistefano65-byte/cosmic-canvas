@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useI18n } from "@/lib/i18n";
 import { getSlugGradient } from "@/lib/slugGradient";
 
 export interface ArtworkItem {
@@ -47,6 +48,7 @@ const getSizeForIndex = (idx: number) => {
 
 const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
   const navigate = useNavigate();
+  const { lang } = useI18n();
 
   const handleSelect = (id: string) => {
     sessionStorage.setItem(`scroll:${discipline}`, String(window.scrollY));
@@ -57,7 +59,7 @@ const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
     <div
       className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 auto-rows-[180px] md:auto-rows-[220px] lg:auto-rows-[260px] gap-5 md:gap-16"
       role="list"
-      aria-label={`Galleria ${discipline}`}
+      aria-label={lang === "en" ? `${discipline} gallery` : `Galleria ${discipline}`}
     >
       {items.map((item, idx) => {
         const size = getSizeForIndex(idx);
@@ -76,7 +78,7 @@ const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
             {item.thumbnailUrl ? (
               <img
                 src={item.thumbnailUrl}
-                alt={`${item.title} di Massimo Di Stefano`}
+                alt={`${item.title} ${lang === "en" ? "by" : "di"} Massimo Di Stefano`}
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 loading={idx < 6 ? "eager" : "lazy"}
                 decoding="async"
@@ -85,8 +87,8 @@ const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
                 }}
               />
             ) : null}
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-500 flex items-end">
-              <p className="text-white font-medium text-sm p-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 ease-out">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent md:bg-none md:bg-black/0 [@media(hover:none)]:bg-gradient-to-t group-hover:bg-black/50 transition-all duration-500 flex items-end">
+              <p className="text-white font-medium text-sm p-4 opacity-100 md:opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 translate-y-0 md:translate-y-4 [@media(hover:none)]:translate-y-0 group-hover:translate-y-0 transition-all duration-500 ease-out">
                 {item.title}
               </p>
             </div>

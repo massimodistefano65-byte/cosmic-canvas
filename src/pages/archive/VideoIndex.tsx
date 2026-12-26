@@ -7,11 +7,19 @@ import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/c
 import { useSectionAudio } from "@/hooks/useSectionAudio";
 import { useI18n } from "@/lib/i18n";
 import { videos } from "@/lib/archiveData";
+import { useEffect, useState } from "react";
+import { COOKIE_CONSENT_CHANGED } from "@/lib/cookiePreferences";
 
 const VideoIndex = () => {
   useSectionAudio("home");
   const { t, lang } = useI18n();
   const en = lang === "en";
+  const [loadedVideos, setLoadedVideos] = useState<string[]>([]);
+  useEffect(() => {
+    const resetVideos = () => setLoadedVideos([]);
+    window.addEventListener(COOKIE_CONSENT_CHANGED, resetVideos);
+    return () => window.removeEventListener(COOKIE_CONSENT_CHANGED, resetVideos);
+  }, []);
 
   const visibleVideos = videos.filter((v) => v.published !== false);
 
@@ -66,14 +74,21 @@ const VideoIndex = () => {
                 >
                   <CardContent className="p-6">
                     <div className="mb-4 aspect-video w-full overflow-hidden rounded">
-                      <iframe
-                        src={`https://www.youtube.com/embed/${v.youtubeId}?rel=0&modestbranding=1`}
+                      {loadedVideos.includes(v.youtubeId) ? <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?rel=0`}
                         title={title}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                         loading="lazy"
                         className="h-full w-full"
-                      />
+                      /> : (
+                        <div className="h-full flex flex-col items-center justify-center gap-3 bg-background/80 px-4 text-center">
+                          <p className="text-xs text-muted-foreground">{en ? "Loading this video connects to YouTube/Google. Privacy-enhanced mode does not mean no data is exchanged." : "Caricare questo video stabilisce una connessione con YouTube/Google. La privacy migliorata non esclude lo scambio di dati."}</p>
+                          <button type="button" className="rounded border border-accent px-4 py-2 text-sm text-accent hover:bg-accent/10" aria-label={en ? `Load video: ${title}` : `Carica video: ${title}`} onClick={() => setLoadedVideos((ids) => [...ids, v.youtubeId])}>
+                            {en ? "Load video" : "Carica video"}
+                          </button>
+                        </div>
+                      )}
                     </div>
                     <CardTitle
                       className="mb-2 text-xl font-normal tracking-wide"

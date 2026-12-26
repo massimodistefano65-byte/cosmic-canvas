@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
 
 export type Lang = "it" | "en";
 
@@ -303,6 +303,8 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
     const saved = localStorage.getItem("lang");
     return (saved === "en" || saved === "it") ? saved : "it";
   });
+
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
