@@ -30,7 +30,7 @@ const PrivacyPolicy = () => {
         {en ? (
           <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Last updated: 23 December 2026
+              Last updated: 26 December 2026
             </p>
 
             <section>
@@ -88,6 +88,7 @@ const PrivacyPolicy = () => {
                 and the{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Privacy Policy</a>.
               </p>
+              <p>YouTube/Google videos load only on request using privacy-enhanced mode. This mode limits personalization, but loading the player still connects to YouTube/Google. <a href="https://support.google.com/youtube/answer/171780" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">YouTube</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Privacy Policy</a>.</p>
               <p>
                 The site also uses the <strong className="text-foreground">ShinyStat</strong> service (ShinyStat™, Italy)
                 for visit counting, independently of the analytics cookie choice. For further information, please consult the{" "}
@@ -135,7 +136,7 @@ const PrivacyPolicy = () => {
         ) : (
           <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-foreground font-medium">
-              Ultimo aggiornamento: 23 dicembre 2026
+              Ultimo aggiornamento: 26 dicembre 2026
             </p>
 
             <section>
@@ -193,6 +194,7 @@ const PrivacyPolicy = () => {
                 e la{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Privacy Policy di Google</a>.
               </p>
+              <p>I video YouTube/Google vengono caricati solo su richiesta in modalità privacy migliorata. Questa modalità limita la personalizzazione, ma caricare il player stabilisce comunque una connessione con YouTube/Google. <a href="https://support.google.com/youtube/answer/171780" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">YouTube</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Privacy Policy</a>.</p>
               <p>
                 Il sito utilizza inoltre il servizio <strong className="text-foreground">ShinyStat</strong> (ShinyStat™, Italia)
                 per il conteggio delle visite, indipendentemente dalla scelta sui cookie analitici. Per ulteriori informazioni, consultare la{" "}

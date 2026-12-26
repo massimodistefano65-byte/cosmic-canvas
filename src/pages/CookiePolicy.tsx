@@ -87,7 +87,7 @@ const CookiePolicy = () => {
                 </li>
                 <li>YouTube/Google — The two videos in Archive load only after you press “Load video”. The player uses youtube-nocookie.com (privacy-enhanced mode), which limits personalization but does not guarantee absence of cookies or other data exchanges. Changing cookie preferences unloads the players; loading a video again is a separate request. <a href="https://support.google.com/youtube/answer/171780" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">YouTube</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Privacy Policy</a>.</li>
                 <li>
-                  <strong className="text-foreground">ShinyStat</strong> — For anonymous visit counting.
+                  <strong className="text-foreground">ShinyStat</strong> — For visit counting.
                   ShinyStat loads independently of the analytics cookie choice; that choice does not disable this service.{" "}
                   <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     ShinyStat Privacy Policy
@@ -204,7 +204,7 @@ const CookiePolicy = () => {
                 </li>
                 <li>YouTube/Google — I due video in Archive si caricano solo premendo “Carica video”. Il player usa youtube-nocookie.com (modalità privacy migliorata), che limita la personalizzazione ma non garantisce assenza di cookie o altri scambi di dati. Cambiare le preferenze cookie scarica i player; caricare nuovamente un video è una richiesta separata. <a href="https://support.google.com/youtube/answer/171780" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">YouTube</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">Google Privacy Policy</a>.</li>
                 <li>
-                  <strong className="text-foreground">ShinyStat</strong> — Per il conteggio anonimo delle visite.
+                  <strong className="text-foreground">ShinyStat</strong> — Per il conteggio delle visite.
                   ShinyStat viene caricato indipendentemente dalla scelta sui cookie analitici; tale scelta non disattiva questo servizio.{" "}
                   <a href="https://www.shinystat.com/it/informativa-privacy.html" target="_blank" rel="noopener noreferrer" className="text-[#D4BE96] hover:underline">
                     Privacy Policy di ShinyStat

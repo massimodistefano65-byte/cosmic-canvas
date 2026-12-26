@@ -91,7 +91,7 @@ const ContactSection = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-2.5 md:space-y-3">
                 <input {...guard.trapProps} />
-                <div><label htmlFor="home-contact-name" className="block text-xs text-foreground mb-1">{t("contact.name")}</label>
+                <div><label htmlFor="home-contact-name" className="block text-xs text-foreground mb-1">{lang === "en" ? "Name" : "Nome"}</label>
 <Input id="home-contact-name"
                   placeholder={t("contact.name")}
                   value={name}
@@ -99,7 +99,7 @@ const ContactSection = () => {
                   required
                   className="bg-[#FDFCF0] text-[#1A1A1A] border-[#1A1A1A]/30 placeholder:text-[#1A1A1A]/50 focus-visible:ring-[#d4af7a] focus-visible:ring-offset-0 h-10"
                 /></div>
-                <div><label htmlFor="home-contact-email" className="block text-xs text-foreground mb-1">{t("contact.email")}</label>
+                <div><label htmlFor="home-contact-email" className="block text-xs text-foreground mb-1">{lang === "en" ? "Email" : "Email"}</label>
 <Input id="home-contact-email"
                   type="email"
                   placeholder={t("contact.email")}
@@ -108,7 +108,7 @@ const ContactSection = () => {
                   required
                   className="bg-[#FDFCF0] text-[#1A1A1A] border-[#1A1A1A]/30 placeholder:text-[#1A1A1A]/50 focus-visible:ring-[#d4af7a] focus-visible:ring-offset-0 h-10"
                 /></div>
-                <div><label htmlFor="home-contact-message" className="block text-xs text-foreground mb-1">{t("contact.message")}</label>
+                <div><label htmlFor="home-contact-message" className="block text-xs text-foreground mb-1">{lang === "en" ? "Message" : "Messaggio"}</label>
 <Textarea id="home-contact-message"
                   placeholder={t("contact.message")}
                   value={message}

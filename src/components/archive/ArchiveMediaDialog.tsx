@@ -3,6 +3,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { X } from "lucide-react";
 import { MediaItem } from "@/lib/archiveData";
 import { useI18n } from "@/lib/i18n";
+import PrivacyVideo from "@/components/PrivacyVideo";
 
 interface Props {
   isOpen: boolean;
@@ -102,14 +103,7 @@ const MaterialBlock = ({ item }: { item: MediaItem }) => {
         <div>
           {item.title && <h4 className="mb-2 text-lg text-[#1A1A1A]">{item.title}</h4>}
           <div className="aspect-video w-full overflow-hidden rounded-md">
-            <iframe
-              src={`https://www.youtube.com/embed/${item.youtubeId}?rel=0&modestbranding=1`}
-              title={item.title || "video"}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              loading="lazy"
-              className="h-full w-full"
-            />
+            <PrivacyVideo youtubeId={item.youtubeId || ""} title={item.title || "Video"} className="bg-white/60 text-[#1A1A1A]" />
           </div>
           {item.description && (
             <p className="mt-2 text-sm text-[#1A1A1A]/70">{item.description}</p>
