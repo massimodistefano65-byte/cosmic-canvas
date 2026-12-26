@@ -66,7 +66,7 @@ const VideoIndex = () => {
                   className="group border-border/50 bg-card/55 backdrop-blur-sm transition-all duration-300 hover:border-[#d4af7a]/60"
                 >
                   <CardContent className="p-6">
-                    <div className="mb-4 aspect-video w-full overflow-hidden rounded">
+                    <div className="mb-4">
                       <PrivacyVideo youtubeId={v.youtubeId} title={title} />
                     </div>
                     <CardTitle

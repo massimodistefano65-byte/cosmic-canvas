@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { COOKIE_CONSENT_CHANGED } from "@/lib/cookiePreferences";
+import { Play } from "lucide-react";
 
-export default function PrivacyVideo({ youtubeId, title, className = "bg-background/80 text-foreground" }: { youtubeId: string; title: string; className?: string }) {
+export default function PrivacyVideo({ youtubeId, title, posterSrc, className = "text-foreground" }: { youtubeId: string; title: string; posterSrc?: string; className?: string }) {
   const { lang } = useI18n();
   const en = lang === "en";
   const [loaded, setLoaded] = useState(false);
@@ -13,14 +14,25 @@ export default function PrivacyVideo({ youtubeId, title, className = "bg-backgro
     return () => window.removeEventListener(COOKIE_CONSENT_CHANGED, reset);
   }, [youtubeId]);
 
-  return loaded ? (
-    <iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`} title={title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" className="h-full w-full" />
-  ) : (
-    <div className={`h-full flex flex-col items-center justify-center gap-3 px-4 text-center ${className}`}>
-      <p className="text-xs opacity-80">{en ? "Loading this video connects to YouTube/Google. Privacy-enhanced mode does not mean no data is exchanged." : "Caricare questo video stabilisce una connessione con YouTube/Google. La privacy migliorata non esclude lo scambio di dati."}</p>
-      <button type="button" className="rounded border border-current px-4 py-2 text-sm hover:opacity-80" aria-label={en ? `Load video: ${title}` : `Carica video: ${title}`} onClick={() => setLoaded(true)}>
-        {en ? "Load video" : "Carica video"}
-      </button>
-    </div>
+  return (
+    <figure className={`w-full ${className}`}>
+      <div className="relative aspect-video w-full overflow-hidden rounded">
+        {loaded ? (
+          <iframe src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0&autoplay=1`} title={title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="h-full w-full" />
+        ) : (
+          <button type="button" className="group/video relative block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" aria-label={en ? `Play video: ${title}` : `Riproduci video: ${title}`} onClick={() => setLoaded(true)}>
+            <img src={posterSrc || `/images/archive/video/${encodeURIComponent(youtubeId)}.webp`} alt="" className="h-full w-full object-cover" decoding="async" />
+            <span className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover/video:bg-black/20">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/70 bg-black/60 text-white shadow-lg transition-transform group-hover/video:scale-105">
+                <Play className="ml-1 h-7 w-7" fill="currentColor" aria-hidden="true" />
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-2 text-[11px] leading-relaxed opacity-65">
+        {en ? "Pressing Play connects to YouTube/Google in privacy-enhanced mode." : "Premendo Play ti colleghi a YouTube/Google in modalità privacy migliorata."}
+      </figcaption>
+    </figure>
   );
 }

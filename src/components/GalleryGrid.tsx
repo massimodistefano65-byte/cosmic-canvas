@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { getSlugGradient } from "@/lib/slugGradient";
 
@@ -49,6 +50,7 @@ const getSizeForIndex = (idx: number) => {
 const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
   const navigate = useNavigate();
   const { lang } = useI18n();
+  const [touchedId, setTouchedId] = useState<string | null>(null);
 
   const handleSelect = (id: string) => {
     sessionStorage.setItem(`scroll:${discipline}`, String(window.scrollY));
@@ -74,6 +76,10 @@ const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
               background: getSlugGradient(item.id),
             }}
             onClick={() => handleSelect(item.id)}
+            onTouchStart={() => setTouchedId(item.id)}
+            onTouchEnd={() => setTouchedId(null)}
+            onTouchCancel={() => setTouchedId(null)}
+            onTouchMove={() => setTouchedId(null)}
           >
             {item.thumbnailUrl ? (
               <img
@@ -87,8 +93,8 @@ const GalleryGrid = ({ items, discipline }: GalleryGridProps) => {
                 }}
               />
             ) : null}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent md:bg-none md:bg-black/0 [@media(hover:none)]:bg-gradient-to-t group-hover:bg-black/50 transition-all duration-500 flex items-end">
-              <p className="text-white font-medium text-sm p-4 opacity-100 md:opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 translate-y-0 md:translate-y-4 [@media(hover:none)]:translate-y-0 group-hover:translate-y-0 transition-all duration-500 ease-out">
+            <div className={`absolute inset-0 ${touchedId === item.id ? "bg-black/50" : "bg-black/0"} group-hover:bg-black/50 transition-all duration-500 flex items-end`}>
+              <p className={`text-white font-medium text-sm p-4 ${touchedId === item.id ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"} group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out`}>
                 {item.title}
               </p>
             </div>

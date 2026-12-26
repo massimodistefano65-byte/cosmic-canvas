@@ -16,6 +16,7 @@ export default function MiaSelezione() {
   const en = lang === "en";
   useSectionAudio("home");
   const [items, setItems] = useState(getWishlist());
+  const [touchedId, setTouchedId] = useState<string | null>(null);
 
   useEffect(() => {
     setItems(getWishlist());
@@ -90,6 +91,10 @@ export default function MiaSelezione() {
                   className="cursor-pointer group relative rounded-lg overflow-hidden shadow-[0_0_16px_2px_rgba(255,255,255,0.25)] hover:shadow-[0_0_24px_4px_rgba(255,255,255,0.45)] transition-shadow duration-700 border border-white/5 aspect-[4/5]"
                   style={{ background: getSlugGradient(item.id) }}
                   onClick={() => navigate(`/${item.discipline}/${item.id}`)}
+                  onTouchStart={() => setTouchedId(item.id)}
+                  onTouchEnd={() => setTouchedId(null)}
+                  onTouchCancel={() => setTouchedId(null)}
+                  onTouchMove={() => setTouchedId(null)}
                 >
                   {item.thumbnailUrl ? (
                     <img
@@ -100,9 +105,9 @@ export default function MiaSelezione() {
                       decoding="async"
                     />
                   ) : null}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent md:bg-none md:bg-black/0 [@media(hover:none)]:bg-gradient-to-t group-hover:bg-black/50 transition-all duration-500 flex items-end">
+                  <div className={`absolute inset-0 ${touchedId === item.id ? "bg-black/50" : "bg-black/0"} group-hover:bg-black/50 transition-all duration-500 flex items-end`}>
                     <p
-                      className="text-white font-medium text-sm p-4 opacity-100 md:opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 translate-y-0 md:translate-y-4 [@media(hover:none)]:translate-y-0 group-hover:translate-y-0 transition-all duration-500"
+                      className={`text-white font-medium text-sm p-4 ${touchedId === item.id ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"} group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500`}
                       style={{ fontFamily: "'Raleway', sans-serif" }}
                     >
                       {item.title}

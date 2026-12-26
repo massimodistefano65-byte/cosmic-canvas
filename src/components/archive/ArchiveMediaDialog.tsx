@@ -102,8 +102,8 @@ const MaterialBlock = ({ item }: { item: MediaItem }) => {
       return (
         <div>
           {item.title && <h4 className="mb-2 text-lg text-[#1A1A1A]">{item.title}</h4>}
-          <div className="aspect-video w-full overflow-hidden rounded-md">
-            <PrivacyVideo youtubeId={item.youtubeId || ""} title={item.title || "Video"} className="bg-white/60 text-[#1A1A1A]" />
+          <div>
+            <PrivacyVideo youtubeId={item.youtubeId || ""} title={item.title || "Video"} posterSrc={item.thumbnail} className="text-[#1A1A1A]" />
           </div>
           {item.description && (
             <p className="mt-2 text-sm text-[#1A1A1A]/70">{item.description}</p>

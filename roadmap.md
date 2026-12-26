@@ -1,5 +1,11 @@
 # Revisione del 26 dicembre
 
+## Correzioni prima del deploy di Massimo
+- [x] Anteprime video reali locali con Play e avviso discreto sotto; player solo al clic.
+- [x] Titoli delle miniature non fissi, visibili al passaggio/tocco nelle gallerie e nella selezione.
+- [x] Verifica ShinyStat Free: articolo 9 richiede visibilità e codice invariato; nessuna autorizzazione al 35%, badge lasciato invariato.
+- [x] Verifica video e titoli desktop/mobile IT/EN e test del player su richiesta.
+
 ## Primo passaggio approvato
 - [x] Banner cookie IT/EN e Gestisci cookie nei footer e nella Cookie Policy.
 - [x] YouTube privacy migliorata e informativa coerente.
