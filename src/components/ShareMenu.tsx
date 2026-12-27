@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Share2, Copy, Check } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { localizePath } from "@/lib/localePath";
 
 interface Props {
   url: string;
@@ -30,7 +31,9 @@ export default function ShareMenu({ url, title }: Props) {
     };
   }, []);
 
-  const fullUrl = typeof window !== "undefined" ? `${window.location.origin}${url}` : url;
+  // In inglese si condivide l'indirizzo inglese della stessa pagina (/en/...)
+  const localizedUrl = url.startsWith("/") ? localizePath(url, lang) : url;
+  const fullUrl = typeof window !== "undefined" ? `${window.location.origin}${localizedUrl}` : localizedUrl;
 
   const shareOptions = [
     {

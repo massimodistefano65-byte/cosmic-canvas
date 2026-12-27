@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useI18n } from "@/lib/i18n";
+import { localizePath } from "@/lib/localePath";
 
 interface SEOHeadProps {
   title: string;
@@ -38,7 +39,11 @@ const SEOHead = ({ title, description, canonicalPath, jsonLd, ogImage, noIndex =
         ? ogImage
         : `${SITE_URL}${ogImage}`
       : DEFAULT_OG_IMAGE;
-    const resolvedUrl = canonicalPath ? `${SITE_URL}${canonicalPath}` : SITE_URL;
+    // Indirizzi delle due versioni della pagina: italiano senza prefisso, inglese sotto /en
+    const basePath = canonicalPath || "/";
+    const itUrl = canonicalPath ? `${SITE_URL}${canonicalPath}` : SITE_URL; // identico a prima
+    const enUrl = `${SITE_URL}${localizePath(basePath, "en")}`;
+    const resolvedUrl = lang === "en" ? enUrl : itUrl;
 
     // Basic meta
     setMeta("description", description);
@@ -68,6 +73,18 @@ const SEOHead = ({ title, description, canonicalPath, jsonLd, ogImage, noIndex =
       document.head.appendChild(canonical);
     }
     canonical.href = resolvedUrl;
+
+    // hreflang: collega tra loro la versione italiana e quella inglese (non sulle pagine escluse dai motori)
+    document.querySelectorAll("link[rel='alternate'][hreflang]").forEach((el) => el.remove());
+    if (!noIndex) {
+      ([["it", itUrl], ["en", enUrl], ["x-default", itUrl]] as const).forEach(([code, href]) => {
+        const link = document.createElement("link");
+        link.rel = "alternate";
+        link.hreflang = code;
+        link.href = href;
+        document.head.appendChild(link);
+      });
+    }
 
     // JSON-LD
     const existingLd = document.querySelector("script[data-seo-ld]");

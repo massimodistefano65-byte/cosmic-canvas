@@ -359,8 +359,13 @@ const ArtworkDetail = () => {
     description: `${artwork.title} (${artwork.year}) — ${artwork.technique}, ${artwork.dimensions}. Opera di Massimo Di Stefano, artista visivo.`,
   };
 
-  const seoTitle = `${artwork.title} (${artwork.year}) — ${seoDiscLabel} di Massimo Di Stefano`;
-  const seoDescription = `${artwork.title} (${artwork.year}) — ${artwork.technique}, ${artwork.dimensions}. Opera di Massimo Di Stefano, artista visivo italiano.`;
+  const seoDiscLabelEn = ({ painting: "contemporary painting", photography: "fine art photography", "digital-art": "digital art", "t-shirt": "artist T-shirt" } as Record<string, string>)[discipline || ""] || discLabel;
+  const seoTitle = isEn
+    ? `${artwork.title} (${artwork.year}) — ${seoDiscLabelEn} by Massimo Di Stefano`
+    : `${artwork.title} (${artwork.year}) — ${seoDiscLabel} di Massimo Di Stefano`;
+  const seoDescription = isEn
+    ? `${artwork.title} (${artwork.year}) — ${displayTechnique}, ${displayDimensions}. Artwork by Massimo Di Stefano, Italian visual artist.`
+    : `${artwork.title} (${artwork.year}) — ${artwork.technique}, ${artwork.dimensions}. Opera di Massimo Di Stefano, artista visivo italiano.`;
 
   return (
     <main className="min-h-screen md:h-screen md:overflow-hidden bg-background text-foreground flex flex-col">

@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
+import { langFromPath, localizePath } from "@/lib/localePath";
 
 export type Lang = "it" | "en";
 
@@ -299,15 +300,30 @@ const I18nContext = createContext<I18nContextType>({
 });
 
 export const I18nProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLangState] = useState<Lang>(() => {
-    const saved = localStorage.getItem("lang");
-    return (saved === "en" || saved === "it") ? saved : "it";
-  });
+  // La lingua è decisa dall'indirizzo: /en/... inglese, tutto il resto italiano.
+  const [lang, setLangState] = useState<Lang>(() => langFromPath(window.location.pathname));
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
+  // Avanti/indietro del browser tra una pagina italiana e una inglese: la lingua segue l'indirizzo.
+  useEffect(() => {
+    const sync = () => setLangState(langFromPath(window.location.pathname));
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
   const setLang = useCallback((l: Lang) => {
-    setLangState(l);
+    const { pathname, search, hash } = window.location;
+    const target = localizePath(pathname, l);
+    if (target !== pathname) {
+      // Stessa pagina, altra lingua: si sostituisce l'indirizzo senza ricaricare
+      // e si avvisa il router (che ascolta "popstate") nello stesso aggiornamento.
+      window.history.replaceState(window.history.state, "", `${target}${search}${hash}`);
+      setLangState(l);
+      window.dispatchEvent(new PopStateEvent("popstate", { state: window.history.state }));
+    } else {
+      setLangState(l);
+    }
     localStorage.setItem("lang", l);
     document.documentElement.lang = l;
   }, []);

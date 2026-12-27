@@ -21,6 +21,26 @@ interface DisciplineConfig {
   gradientTo: string;
 }
 
+// Titoli e descrizioni per le pagine inglesi (/en/...). I testi italiani restano in `disciplines`.
+const seoEn: Record<string, { title: string; description: string }> = {
+  painting: {
+    title: "Contemporary painting — Massimo Di Stefano, visual artist",
+    description: "Contemporary paintings by Massimo Di Stefano, Italian visual artist. Gallery of original paintings, mixed media and pictorial research.",
+  },
+  photography: {
+    title: "Fine art photography — Massimo Di Stefano",
+    description: "Fine art photography by Massimo Di Stefano: views, landscapes and portraits by the Italian visual artist.",
+  },
+  "digital-art": {
+    title: "Digital art — Massimo Di Stefano, contemporary artist",
+    description: "Digital artworks by Massimo Di Stefano, Italian contemporary artist. Compositions, elaborations and visual experiments.",
+  },
+  "t-shirt": {
+    title: "Artist T-shirts — Wearable Art | Massimo Di Stefano",
+    description: "Artist T-shirts by Massimo Di Stefano: wearable art printed with his original works.",
+  },
+};
+
 const disciplines: Record<string, DisciplineConfig> = {
   painting: {
     key: "painting",
@@ -180,8 +200,8 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title={config.seoTitle}
-        description={config.seoDescription}
+        title={lang === "en" ? seoEn[config.key]?.title ?? config.seoTitle : config.seoTitle}
+        description={lang === "en" ? seoEn[config.key]?.description ?? config.seoDescription : config.seoDescription}
         canonicalPath={`/${config.key}`}
         jsonLd={jsonLd}
       />
