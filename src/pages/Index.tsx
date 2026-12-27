@@ -37,7 +37,7 @@ const jsonLd = {
 const Index = () => {
   const location = useLocation();
   useSectionAudio("home");
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const targetKey =
     (location.state as { section?: string } | null)?.section ||
@@ -53,7 +53,7 @@ const Index = () => {
 
   useEffect(() => {
     if (location.search.includes("scrollTo=")) {
-      window.history.replaceState({}, "", "/");
+      window.history.replaceState({}, "", window.location.pathname);
     }
   }, [location.search]);
 
@@ -95,8 +95,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="Massimo Di Stefano — Artista Visivo e Pittore Cosmico Visionario"
-        description="Sito ufficiale di Massimo Di Stefano, Artista Visivo e Pittore Cosmico Visionario. Pittura contemporanea, fotografia artistica, arte digitale e progetti d'autore."
+        title={lang === "en" ? "Massimo Di Stefano — Visual Artist | Painting, Photography, Digital Art" : "Massimo Di Stefano — Artista Visivo e Pittore Cosmico Visionario"}
+        description={lang === "en" ? "Official website of Massimo Di Stefano, Italian visual artist. Contemporary painting, fine art photography, digital art and art projects." : "Sito ufficiale di Massimo Di Stefano, Artista Visivo e Pittore Cosmico Visionario. Pittura contemporanea, fotografia artistica, arte digitale e progetti d'autore."}
         canonicalPath="/"
         jsonLd={jsonLd}
       />
@@ -124,7 +124,7 @@ const Index = () => {
             if (dest > 1) {
               if (fp?.silentMoveTo) fp.silentMoveTo(dest);
               else if (fp?.moveTo) fp.moveTo(dest);
-              window.history.replaceState({}, "", "/");
+              window.history.replaceState({}, "", window.location.pathname);
             } else if (fp?.getActiveSection?.()?.index && fp.getActiveSection()!.index! !== 0) {
               if (fp?.silentMoveTo) fp.silentMoveTo(1);
             }

@@ -16,9 +16,15 @@
 ## Secondo passaggio approvato
 - [x] Alleggerire logo, firma e favicon preservando gli originali: copie PNG per il PDF, per mantenere trasparenza e compatibilità.
 
+## Indirizzi inglesi /en (ramo feature/en-routes-27-dicembre)
+- [x] Pagine inglesi sotto /en con le stesse rotte; indirizzi italiani invariati; web.config non toccato.
+- [x] Lingua decisa dall'indirizzo; il tasto IT/EN porta alla stessa pagina nell'altra lingua.
+- [x] canonical e hreflang (it, en, x-default) su ogni pagina indicizzabile; titoli inglesi per Home, gallerie, schede opera e Contatti.
+- [x] Sitemap: righe italiane invariate, indirizzi /en aggiunti in coda; script di generazione allineato.
+- [ ] Controllo di Massimo in locale sul ramo, poi unione a main e deploy manuale da Actions (a cura di Massimo).
+
 ## In attesa / esclusi
 - Copertine Archive: Massimo deve scegliere le fotografie; indicare dove collegarle.
-- Indirizzi /en/ e hreflang: intervento separato da autorizzare.
 - Cache web.config: valutazione separata, nessuna modifica al file o al deploy.
 - Appunti legali: revisione del commercialista/legale; lasciarli visibili.
 - ShinyStat: mantenere caricamento e badge; conformità/opacità da verificare nelle condizioni ufficiali.

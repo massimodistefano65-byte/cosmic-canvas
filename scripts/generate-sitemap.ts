@@ -30,6 +30,7 @@ const staticPages = [
   { path: "/contact", priority: "0.6", changefreq: "monthly" },
   { path: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
   { path: "/cookie-policy", priority: "0.3", changefreq: "yearly" },
+  { path: "/condizioni-vendita", priority: "0.4", changefreq: "monthly" },
 ];
 
 const disciplines = ["painting", "photography", "digital-art", "t-shirt"];
@@ -53,7 +54,12 @@ const archiveUrls = [
   })),
 ];
 
-const allUrls = [...staticPages, ...artworkUrls, ...archiveUrls];
+const italianUrls = [...staticPages, ...artworkUrls, ...archiveUrls];
+
+// Versione inglese: stessi indirizzi con prefisso /en, in coda a quelli italiani (che restano invariati)
+const englishUrls = italianUrls.map((u) => ({ ...u, path: u.path === "/" ? "/en" : `/en${u.path}` }));
+
+const allUrls = [...italianUrls, ...englishUrls];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -69,6 +75,7 @@ ${allUrls
 const outPath = resolve(HERE, "../public/sitemap.xml");
 writeFileSync(outPath, xml, "utf-8");
 console.log(`✅ Sitemap generata con ${allUrls.length} URL → public/sitemap.xml`);
+console.log(`   • ${italianUrls.length} indirizzi italiani + ${englishUrls.length} inglesi (/en)`);
 console.log(`   • ${staticPages.length} pagine statiche`);
 console.log(`   • ${artworkUrls.length} opere pubblicate`);
 console.log(`   • ${archiveUrls.length} elementi archive pubblicati`);

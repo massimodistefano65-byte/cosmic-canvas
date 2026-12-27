@@ -66,8 +66,8 @@ const Contact = () => {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="Contatti — Massimo Di Stefano artista visivo"
-        description="Contatta Massimo Di Stefano per acquisto opere, mostre, collaborazioni e progetti artistici."
+        title={lang === "en" ? "Contact — Massimo Di Stefano, visual artist" : "Contatti — Massimo Di Stefano artista visivo"}
+        description={lang === "en" ? "Contact Massimo Di Stefano about purchasing artworks, exhibitions, collaborations and art projects." : "Contatta Massimo Di Stefano per acquisto opere, mostre, collaborazioni e progetti artistici."}
         canonicalPath="/contact"
       />
       <Navbar />

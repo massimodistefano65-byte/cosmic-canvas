@@ -1,10 +1,11 @@
-import { useEffect, useRef, lazy, Suspense } from "react";
+import { useEffect, useRef, lazy, Suspense, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { I18nProvider } from "@/lib/i18n";
+import { I18nProvider, useI18n } from "@/lib/i18n";
+import { EN_PREFIX } from "@/lib/localePath";
 import Index from "./pages/Index";
 const Bio = lazy(() => import("./pages/Bio"));
 const Archive = lazy(() => import("./pages/Archive"));
@@ -43,7 +44,8 @@ const AnalyticsTracker = () => {
     if (localStorage.getItem("cookie_consent") !== "accepted") return;
     const gtag = (window as any).gtag;
     if (!gtag) return;
-    const pagePath = location.pathname + location.search;
+    // Indirizzo reale (con /en per le pagine inglesi)
+    const pagePath = window.location.pathname + location.search;
     if (lastTrackedRef.current === pagePath) return;
     lastTrackedRef.current = pagePath;
     gtag("event", "page_view", {
@@ -70,6 +72,15 @@ const AnalyticsTracker = () => {
   return null;
 };
 
+/**
+ * Un solo router per entrambe le lingue: le pagine inglesi vivono sotto /en
+ * (es. /en/bio) e riusano le stesse rotte italiane, che restano invariate.
+ */
+const LocalizedRouter = ({ children }: { children: ReactNode }) => {
+  const { lang } = useI18n();
+  return <BrowserRouter basename={lang === "en" ? EN_PREFIX : undefined}>{children}</BrowserRouter>;
+};
+
 const App = () => {
   // Block right-click on images globally
   useEffect(() => {
@@ -89,7 +100,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <AudioProvider>
-       <BrowserRouter>
+       <LocalizedRouter>
           <CookieBanner />
           <AnalyticsTracker />
           <PageFade>
@@ -125,7 +136,7 @@ const App = () => {
           </Suspense>
           </PageFade>
           <BackToTop />
-        </BrowserRouter>
+        </LocalizedRouter>
         </AudioProvider>
       </TooltipProvider>
     </I18nProvider>
