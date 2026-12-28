@@ -138,7 +138,7 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
 
   if (!config) return null;
 
-  const artworks = getArtworksByDiscipline(config.key);
+  const artworks = getArtworksByDiscipline(config.key).filter((a) => a.published);
 
   const [filters, setFilters] = useState<FiltersState>(emptyFilters);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -292,6 +292,14 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
               gradientFrom={config.gradientFrom}
               gradientTo={config.gradientTo}
             />
+          )}
+          {items.length > 0 && (
+            <p
+              className="mt-12 mb-2 px-4 text-center text-lg sm:text-xl font-light tracking-wide text-foreground leading-relaxed"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            >
+              {t("discipline.cataloguingNotice")}
+            </p>
           )}
         </div>
         <ArchiveFooter />
