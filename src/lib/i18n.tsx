@@ -50,6 +50,10 @@ const translations: Record<string, Record<Lang, string>> = {
 
   // DisciplinePage
   "discipline.back": { it: "Indietro", en: "Back" },
+  "discipline.cataloguingNotice": {
+    it: "Altre opere in fase di catalogazione e digitalizzazione",
+    en: "Further artworks currently being catalogued and digitised",
+  },
 
   // Painting
   "painting.intro": {
