@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ReactMarkdown from "react-markdown";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { X, ShieldCheck, Loader2, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -122,6 +123,13 @@ const CertificateDialog = ({
     }
   };
 
+  const formattedDedication = dedication
+    ? dedication
+        .replace(/\r\n?/g, "\n")
+        .replace(/\\([*_`~])/g, "$1")
+        .replace(/([^\n])\n([^\n])/g, "$1  \n$2")
+    : "";
+
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-3xl w-[95vw] max-h-[88vh] overflow-y-auto bg-[#FDFCF0] border border-[#D4BE96]/40 p-0 gap-0 shadow-2xl rounded-xl">
@@ -225,16 +233,23 @@ const CertificateDialog = ({
                   >
                     {t("cert.dedicationLabel")}
                   </p>
-                  <p
-                    className="text-[#1A1A1A] text-lg md:text-xl leading-relaxed italic"
+                  <div
+                    className="text-[#1A1A1A] text-lg md:text-xl leading-relaxed italic space-y-4"
                     style={{
                       fontFamily: "'Cormorant Garamond', serif",
                       fontWeight: 400,
-                      whiteSpace: "pre-wrap",
                     }}
                   >
-                    “{dedication}”
-                  </p>
+                    <ReactMarkdown
+                      components={{
+                        strong: ({ children }) => (
+                          <strong className="font-semibold">{children}</strong>
+                        ),
+                      }}
+                    >
+                      {formattedDedication}
+                    </ReactMarkdown>
+                  </div>
                 </div>
               )}
             </div>
