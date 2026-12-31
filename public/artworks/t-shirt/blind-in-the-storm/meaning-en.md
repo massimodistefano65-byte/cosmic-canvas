@@ -6,7 +6,7 @@ Each design is inspired by an original work by the Italian visual artist Massimo
 
 
 
-\*\*The Work\*\*
+The Work
 
 
 
@@ -18,11 +18,11 @@ The red appears as a vital and urgent force, whilst the diagonal and radial line
 
 
 
-\*When everything seems chaotic, even the loss of direction can become the beginning of change.\*
+When everything seems chaotic, even the loss of direction can become the beginning of change.
 
 
 
-\*\*Print details\*\*
+Print details
 
 
 
@@ -30,7 +30,7 @@ Graphic reproduced in \*\*Ultra HD All-Over Print\*\*, designed to envelop the T
 
 
 
-\*Product details\*
+Product details
 
 
 
@@ -40,13 +40,9 @@ Graphic reproduced in \*\*Ultra HD All-Over Print\*\*, designed to envelop the T
 
 • Material: 100% polyester
 
-• Lightweight technical fabric (140 g/m²)
-
 • Breathable and quick-drying
 
 • Classic unisex fit
-
-• Printed care label
 
 • Assembled with components sourced globally
 

@@ -1,12 +1,12 @@
 
 ---
 
-*Esplosione di luce,
-silenzio che s’incendia.*
+Esplosione di luce,
+silenzio che s’incendia.
 
-*Miracolo quotidiano di bellezza senza spiegazioni,
-solo accoglienza.*
+Miracolo quotidiano di bellezza senza spiegazioni,
+solo accoglienza.
 
-*Battito del sacro manifestato nel colore:
+Battito del sacro manifestato nel colore:
 estasi visiva che toglie il respiro
-e ricongiunge l’anima all’origine di tutto.*
+e ricongiunge l’anima all’origine di tutto.

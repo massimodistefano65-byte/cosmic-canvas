@@ -7,7 +7,8 @@
 
 
 
-“Indomitable Spirit” features a whirlwind of ever-changing colours and shapes on the T-shirt. Reds, oranges, golds, blues, greens and purples swirl around an intense centre, creating a dynamic and visionary design.
+
+“**Anima indomabile**” features a whirlwind of ever-changing colours and shapes on the T-shirt. Reds, oranges, golds, blues, greens and purples swirl around an intense centre, creating a dynamic and visionary design.
 
 
 
@@ -19,7 +20,7 @@ The image represents an inner strength that refuses to be confined. The spirals 
 
 
 
-**\*Product details\***
+**Product details**
 
 
 
@@ -29,13 +30,9 @@ The image represents an inner strength that refuses to be confined. The spirals 
 
 **• Material: 100% polyester**
 
-**• Lightweight technical fabric (140 g/m²)**
-
 **• Breathable and quick-drying**
 
 **• Classic unisex fit**
-
-**• Printed care label**
 
 **• Assembled using components sourced globally**
 

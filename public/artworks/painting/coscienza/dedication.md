@@ -2,4 +2,3 @@ A Stefania, con l’augurio che quest’opera possa essere una finestra aperta s
 
 Con stima,
 Massimo Di Stefano
-

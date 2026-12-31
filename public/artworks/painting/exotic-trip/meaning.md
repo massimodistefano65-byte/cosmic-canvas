@@ -1,4 +1,4 @@
-Tecnica: Tecnica mista su polistirene
+
 
 
 
@@ -27,6 +27,4 @@ L'opera è realizzata su un supporto in polistirene, lavorato direttamente attra
 La superficie così ottenuta è stata successivamente dipinta utilizzando colori acrilici, smalti e vernici spray. La sovrapposizione dei diversi materiali pittorici contribuisce alla ricchezza cromatica e alla varietà visiva dell'opera, mentre le incisioni e le variazioni di livello del supporto partecipano attivamente alla costruzione dell'immagine.
 
 Il risultato è una superficie materica e articolata, nella quale colore, segno e rilievo concorrono a creare un paesaggio visivo dinamico e immaginario.
-
-
 

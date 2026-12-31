@@ -20,7 +20,7 @@ L’immagine rappresenta una forza interiore che non accetta di essere imprigion
 
 
 
-**\*Dettagli del prodotto\***
+**Dettagli del prodotto**
 
 
 
@@ -30,13 +30,9 @@ L’immagine rappresenta una forza interiore che non accetta di essere imprigion
 
 **• Materiale: 100% poliestere**
 
-**• Tessuto tecnico leggero (140 g/m²)**
-
 **• Traspirante e ad asciugatura rapida**
 
 **• Vestibilità classica unisex**
-
-**• Etichetta di lavaggio stampata**
 
 **• Assemblata con componenti di provenienza globale**
 

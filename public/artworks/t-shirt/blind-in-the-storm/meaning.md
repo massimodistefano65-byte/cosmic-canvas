@@ -6,7 +6,7 @@ Ogni grafica nasce da un'opera originale dell'artista visivo italiano Massimo Di
 
 
 
-\*\*L’Opera\*\*
+L’Opera
 
 
 
@@ -18,11 +18,11 @@ Il rosso appare come una forza vitale e urgente, mentre le linee diagonali e rad
 
 
 
-\*Quando tutto sembra confuso, anche la perdita di orientamento può diventare l’inizio di un cambiamento.\*
+Quando tutto sembra confuso, anche la perdita di orientamento può diventare l’inizio di un cambiamento.\*
 
 
 
-\*\*Nota di stampa\*\*
+Nota di stampa
 
 
 
@@ -30,7 +30,7 @@ Grafica riprodotta in \*\*Ultra HD All-Over Print\*\*, pensata per avvolgere la 
 
 
 
-\*Dettagli del prodotto\*
+Dettagli del prodotto
 
 
 
@@ -40,13 +40,9 @@ Grafica riprodotta in \*\*Ultra HD All-Over Print\*\*, pensata per avvolgere la 
 
 • Materiale: 100% poliestere
 
-• Tessuto tecnico leggero (140 g/m²)
-
 • Traspirante e ad asciugatura rapida
 
 • Vestibilità classica unisex
-
-• Etichetta di lavaggio stampata
 
 • Assemblata con componenti di provenienza globale
 
