@@ -238,17 +238,12 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
                 {config.h1}
               </h1>
               <button
-                onClick={() => !isTshirt && setFilterOpen(true)}
-                disabled={isTshirt}
-                aria-label={isTshirt ? t("filter.soon") : t("filter.open")}
-                title={isTshirt ? t("filter.soon") : undefined}
-                className={`shrink-0 mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-md border transition-colors text-[11px] tracking-[0.25em] uppercase ${
-                  isTshirt
-                    ? "border-border/30 text-muted-foreground/50 cursor-not-allowed opacity-60"
-                    : "border-border/40 text-foreground/80 hover:border-[#d4af7a] hover:text-[#d4af7a]"
-                }`}
-                style={{ fontFamily: "'Raleway', sans-serif" }}
-              >
+  onClick={() => setFilterOpen(true)}
+  aria-label={t("filter.open")}
+  className="shrink-0 mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-md border transition-colors text-[11px] tracking-[0.25em] uppercase border-border/40 text-foreground/80 hover:border-[#d4af7a] hover:text-[#d4af7a]"
+  style={{ fontFamily: "'Raleway', sans-serif" }}
+>
+
                 <SlidersHorizontal size={13} aria-hidden="true" />
                 <span>
                   {t("filter.open")}
