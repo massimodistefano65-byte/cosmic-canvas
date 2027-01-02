@@ -303,6 +303,9 @@ const ArtworkDetail = () => {
     ...artwork.images,
   ].filter((img) => img.url);
 
+  const imgAltLabel = (label: string) =>
+    isEn ? label.replace(/^Dettaglio\b/i, "Detail") : label;
+
   const currentImageUrl = allImages[selectedImage]?.url || "";
   const fullResUrl = selectedImage === 0 && artwork.full ? artwork.full : currentImageUrl;
 
@@ -344,19 +347,23 @@ const ArtworkDetail = () => {
     artist: {
       "@type": "Person",
       name: "Massimo Di Stefano",
-      url: "https://www.massimodistefano.com",
-      sameAs: "https://www.massimodistefano.com/bio",
-      jobTitle: "Artista Visivo",
+      url: isEn ? "https://www.massimodistefano.com/en" : "https://www.massimodistefano.com",
+      sameAs: isEn ? "https://www.massimodistefano.com/en/bio" : "https://www.massimodistefano.com/bio",
+      jobTitle: isEn ? "Visual Artist" : "Artista Visivo",
     },
     dateCreated: artwork.year,
-    artMedium: artwork.technique,
+    artMedium: displayTechnique,
     artform: discLabel,
-    width: artwork.dimensions,
+    width: displayDimensions,
     image: artwork.main
       ? `https://www.massimodistefano.com${artwork.main}`
       : undefined,
-    url: `https://www.massimodistefano.com/${discipline}/${artworkId}`,
-    description: `${artwork.title} (${artwork.year}) — ${artwork.technique}, ${artwork.dimensions}. Opera di Massimo Di Stefano, artista visivo.`,
+    url: isEn
+      ? `https://www.massimodistefano.com/en/${discipline}/${artworkId}`
+      : `https://www.massimodistefano.com/${discipline}/${artworkId}`,
+    description: isEn
+      ? `${artwork.title} (${artwork.year}) — ${displayTechnique}, ${displayDimensions}. Artwork by Massimo Di Stefano, visual artist.`
+      : `${artwork.title} (${artwork.year}) — ${artwork.technique}, ${artwork.dimensions}. Opera di Massimo Di Stefano, artista visivo.`,
   };
 
   const seoDiscLabelEn = ({ painting: "contemporary painting", photography: "fine art photography", "digital-art": "digital art", "t-shirt": "artist T-shirt" } as Record<string, string>)[discipline || ""] || discLabel;
@@ -381,7 +388,7 @@ const ArtworkDetail = () => {
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
         imageUrl={fullResUrl}
-        alt={`${artwork.title} - ${allImages[selectedImage]?.label || ""}`}
+        alt={`${artwork.title} - ${imgAltLabel(allImages[selectedImage]?.label || "")}`}
       />
       <InfoRequestDialog
         isOpen={infoOpen}
@@ -455,7 +462,7 @@ const ArtworkDetail = () => {
                 {currentImageUrl && !mainImgError ? (
                   <CrossFadeImage
                     src={currentImageUrl}
-                    alt={`${artwork.title} ${isEn ? "by" : "di"} Massimo Di Stefano — ${allImages[selectedImage]?.label || "opera"}`}
+                    alt={`${artwork.title} ${isEn ? "by" : "di"} Massimo Di Stefano — ${imgAltLabel(allImages[selectedImage]?.label || (isEn ? "artwork" : "opera"))}`}
                     className="max-w-full max-h-[82vh] object-contain"
                     duration={1600}
                     eager
@@ -594,6 +601,7 @@ const ArtworkDetail = () => {
                   <TooltipTrigger asChild>
                     <button
                       onClick={toggleLike}
+                      aria-label={t("artwork.tt.like")}
                       className={`h-9 px-3 rounded-full border flex items-center gap-1.5 transition-all duration-300 ${
                         liked
                           ? "text-red-500 border-red-500/40"
@@ -614,6 +622,7 @@ const ArtworkDetail = () => {
                         if (inWishlist(artwork.id)) removeWishlist(artwork.id);
                         else addWishlist({ id: artwork.id, title: artwork.title, thumbnailUrl: artwork.preview, discipline: discipline || "" });
                       }}
+                      aria-label={t("artwork.tt.wishlist")}
                       className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300 ${
                         inWishlist(artwork.id)
                           ? "text-amber-500 border-amber-500/40"
@@ -630,6 +639,7 @@ const ArtworkDetail = () => {
                   <TooltipTrigger asChild>
                     <button
                       onClick={() => setInfoOpen(true)}
+                      aria-label={t("artwork.tt.info")}
                       className="w-9 h-9 rounded-full border border-border/40 text-muted-foreground/80 hover:border-foreground/30 hover:text-foreground transition-all duration-300 flex items-center justify-center"
                     >
                       <Info size={16} aria-hidden="true" />
@@ -654,6 +664,7 @@ const ArtworkDetail = () => {
                           });
                         } catch { /* ignore */ }
                       }}
+                      aria-label={t("artwork.tt.pdf")}
                       className="w-9 h-9 rounded-full border border-border/40 text-muted-foreground/80 hover:border-foreground/30 hover:text-foreground transition-all duration-300 flex items-center justify-center"
                     >
                       <Download size={16} aria-hidden="true" />
@@ -695,7 +706,7 @@ const ArtworkDetail = () => {
                       >
                         <img
                           src={img.url}
-                          alt={img.label}
+                          alt={imgAltLabel(img.label)}
                           className="w-full h-full object-cover"
                           loading="lazy"
                           decoding="async"
@@ -739,11 +750,12 @@ const ArtworkDetail = () => {
                       <button
                         type="button"
                         onClick={() => setLightboxOpen(true)}
+                        aria-label={isEn ? `Enlarge ${artwork.title}` : `Ingrandisci ${artwork.title}`}
                         className="w-full h-full cursor-zoom-in flex items-center justify-center overflow-hidden"
                       >
                         <img
                           src={img.url}
-                          alt={`${artwork.title} ${isEn ? "by" : "di"} Massimo Di Stefano — ${img.label || "opera"}`}
+                          alt={`${artwork.title} ${isEn ? "by" : "di"} Massimo Di Stefano — ${imgAltLabel(img.label || (isEn ? "artwork" : "opera"))}`}
                           className="max-w-full max-h-full w-auto h-auto object-contain block"
                           loading={idx === 0 ? "eager" : "lazy"}
                           decoding="async"
@@ -786,7 +798,7 @@ const ArtworkDetail = () => {
                 >
                   <img
                     src={img.url}
-                    alt={img.label}
+                    alt={imgAltLabel(img.label)}
                     className="w-full h-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -834,6 +846,7 @@ const ArtworkDetail = () => {
                     <button
                       type="button"
                       onClick={() => setCertificateOpen(true)}
+                      aria-label={isEn ? "Open Digital Certificate of Authenticity" : "Apri Certificato di Autenticità Digitale"}
                       title={t("artwork.tt.seal")}
                       className="w-full text-left text-sm font-normal flex items-center justify-between cursor-pointer transition-colors text-[#d4af7a] hover:text-[#e6c592]"
                     >
@@ -880,6 +893,7 @@ const ArtworkDetail = () => {
             <div className="flex items-center gap-3 pt-2">
               <button
                 onClick={toggleLike}
+                aria-label={t("artwork.tt.like")}
                 className={`h-9 px-3 rounded-full border flex items-center gap-1.5 transition-all duration-300 ${
                   liked
                     ? "text-red-500 border-red-500/40"
@@ -894,6 +908,7 @@ const ArtworkDetail = () => {
                   if (inWishlist(artwork.id)) removeWishlist(artwork.id);
                   else addWishlist({ id: artwork.id, title: artwork.title, thumbnailUrl: artwork.preview, discipline: discipline || "" });
                 }}
+                aria-label={t("artwork.tt.wishlist")}
                 className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300 ${
                   inWishlist(artwork.id)
                     ? "text-amber-500 border-amber-500/40"
@@ -904,6 +919,7 @@ const ArtworkDetail = () => {
               </button>
               <button
                 onClick={() => setInfoOpen(true)}
+                aria-label={t("artwork.tt.info")}
                 className="w-9 h-9 rounded-full border border-border/40 text-muted-foreground/80 hover:border-foreground/30 hover:text-foreground transition-all duration-300 flex items-center justify-center"
               >
                 <Info size={16} aria-hidden="true" />
@@ -922,6 +938,7 @@ const ArtworkDetail = () => {
                     });
                   } catch { /* ignore */ }
                 }}
+                aria-label={t("artwork.tt.pdf")}
                 className="w-9 h-9 rounded-full border border-border/40 text-muted-foreground/80 hover:border-foreground/30 hover:text-foreground transition-all duration-300 flex items-center justify-center"
               >
                 <Download size={16} aria-hidden="true" />

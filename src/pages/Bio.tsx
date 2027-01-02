@@ -7,37 +7,6 @@ import SEOHead from "@/components/SEOHead";
 import { useI18n } from "@/lib/i18n";
 import { useSectionAudio } from "@/hooks/useSectionAudio";
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Massimo Di Stefano",
-  alternateName: "Massimo Di Stefano artista",
-  jobTitle: "Artista Visivo e Pittore Cosmico Visionario",
-  description:
-    "Massimo Di Stefano è un artista visivo italiano. La sua ricerca si sviluppa attraverso pittura materica, fotografia e arte digitale, attorno alla tensione tra materia e spirito e a una visione cosmica e visionaria.",
-  url: "https://www.massimodistefano.com/bio",
-  mainEntityOfPage: "https://www.massimodistefano.com/bio",
-  image: "https://www.massimodistefano.com/images/bio/massimo-di-stefano-portrait-1.jpg",
-  nationality: { "@type": "Country", name: "Italia" },
-  birthPlace: { "@type": "Place", name: "Italia" },
-  workLocation: { "@type": "Place", name: "Sant'Egidio, Perugia, Italia" },
-  knowsAbout: [
-    "Pittura materica",
-    "Arte contemporanea",
-    "Fotografia artistica",
-    "Arte digitale",
-    "Arte cosmica e visionaria",
-    "Garden design",
-  ],
-  award: "Exposure Award — Museo del Louvre, Parigi (2015)",
-  sameAs: [
-    "https://www.facebook.com/massimodistefanoarte",
-    "https://www.instagram.com/massimodistefano65/",
-    "https://x.com/disty65",
-    "https://linktr.ee/radmax",
-  ],
-};
-
 /* Avorio identico ai popup del sito ("Filtra le opere", "Opzioni d'acquisto", "Significato dell'opera") */
 const IVORY_CARD =
   "bg-[#FDFCF0] border border-[#D4BE96]/40 rounded-xl shadow-2xl p-8 md:p-10";
@@ -85,13 +54,59 @@ const geoImages: Record<number, string> = {
 
 export default function PaginaBio() {
   const { t, lang } = useI18n();
+  const en = lang === "en";
   useSectionAudio("home");
+
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Massimo Di Stefano",
+    alternateName: en ? "Massimo Di Stefano artist" : "Massimo Di Stefano artista",
+    jobTitle: en
+      ? "Visual Artist and Visionary Cosmic Painter"
+      : "Artista Visivo e Pittore Cosmico Visionario",
+    description: en
+      ? "Massimo Di Stefano is an Italian visual artist. His research develops through matter painting, photography and digital art, around the tension between matter and spirit and a cosmic, visionary perspective."
+      : "Massimo Di Stefano è un artista visivo italiano. La sua ricerca si sviluppa attraverso pittura materica, fotografia e arte digitale, attorno alla tensione tra materia e spirito e a una visione cosmica e visionaria.",
+    url: en ? "https://www.massimodistefano.com/en/bio" : "https://www.massimodistefano.com/bio",
+    mainEntityOfPage: en ? "https://www.massimodistefano.com/en/bio" : "https://www.massimodistefano.com/bio",
+    image: "https://www.massimodistefano.com/images/bio/massimo-di-stefano-portrait-1.jpg",
+    nationality: { "@type": "Country", name: en ? "Italy" : "Italia" },
+    birthPlace: { "@type": "Place", name: en ? "Italy" : "Italia" },
+    workLocation: { "@type": "Place", name: en ? "Sant'Egidio, Perugia, Italy" : "Sant'Egidio, Perugia, Italia" },
+    knowsAbout: en
+      ? [
+          "Matter painting",
+          "Contemporary art",
+          "Fine art photography",
+          "Digital art",
+          "Cosmic and visionary art",
+          "Garden design",
+        ]
+      : [
+          "Pittura materica",
+          "Arte contemporanea",
+          "Fotografia artistica",
+          "Arte digitale",
+          "Arte cosmica e visionaria",
+          "Garden design",
+        ],
+    award: en
+      ? "Exposure Award — Louvre Museum, Paris (2015)"
+      : "Exposure Award — Museo del Louvre, Parigi (2015)",
+    sameAs: [
+      "https://www.facebook.com/massimodistefanoarte",
+      "https://www.instagram.com/massimodistefano65/",
+      "https://x.com/disty65",
+      "https://linktr.ee/radmax",
+    ],
+  };
 
   return (
     <main className="min-h-screen bg-background text-foreground antialiased font-sans">
       <SEOHead
-        title={lang === "en" ? "Massimo Di Stefano — Visual Artist | Biography" : "Massimo Di Stefano — Artista Visivo | Biografia"}
-        description={lang === "en" ? "Official biography of Massimo Di Stefano, visual artist. Artistic journey, research, painting, photography and digital art." : "Biografia ufficiale di Massimo Di Stefano, artista visivo. Percorso artistico, ricerca, pittura, fotografia e arte digitale."}
+        title={en ? "Massimo Di Stefano — Visual Artist | Biography" : "Massimo Di Stefano — Artista Visivo | Biografia"}
+        description={en ? "Official biography of Massimo Di Stefano, visual artist. Artistic journey, research, painting, photography and digital art." : "Biografia ufficiale di Massimo Di Stefano, artista visivo. Percorso artistico, ricerca, pittura, fotografia e arte digitale."}
         canonicalPath="/bio"
         jsonLd={personJsonLd}
       />
@@ -113,7 +128,11 @@ export default function PaginaBio() {
           <div className="mb-20 text-center">
             <h1 className="mb-4 text-4xl font-light tracking-wider text-white md:text-6xl uppercase">
               <span className="block md:inline">Massimo Di Stefano</span>
-              <span className="sr-only"> — Artista Visivo e Pittore Cosmico Visionario</span>
+              <span className="sr-only">
+                {en
+                  ? " — Visual Artist and Visionary Cosmic Painter"
+                  : " — Artista Visivo e Pittore Cosmico Visionario"}
+              </span>
             </h1>
             <p className="mx-auto max-w-2xl text-lg text-muted-foreground tracking-wide">
               {t("bio.header.tagline")}
@@ -140,7 +159,11 @@ export default function PaginaBio() {
             {/* SEZIONE 2 - AL LAVORO */}
             <section className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
               <div className="md:col-span-5 md:order-1 aspect-[4/5] rounded-lg overflow-hidden border border-white/10 shadow-2xl">
-                <img src="/images/bio/massimo-di-stefano-at-work-1.webp" className="w-full h-full object-cover" alt="Lavoro materico" />
+                <img
+                  src="/images/bio/massimo-di-stefano-at-work-1.webp"
+                  className="w-full h-full object-cover"
+                  alt={en ? "Matter painting at work — Massimo Di Stefano" : "Lavoro materico"}
+                />
               </div>
               <div className={`md:col-span-7 md:order-2 space-y-6 ${IVORY_CARD}`}>
                 <CardTitle text={t("bio.sec2.title")} />
@@ -214,14 +237,22 @@ export default function PaginaBio() {
                 </CardText>
               </div>
               <div className="md:col-span-5 aspect-[4/5] rounded-lg overflow-hidden border border-white/10 shadow-2xl">
-                <img src="/images/bio/massimo-di-stefano-tshirt-1.webp" className="w-full h-full object-cover" alt="T-shirt d'artista - Massimo Di Stefano" />
+                <img
+                  src="/images/bio/massimo-di-stefano-tshirt-1.webp"
+                  className="w-full h-full object-cover"
+                  alt={en ? "Artist T-shirt — Massimo Di Stefano" : "T-shirt d'artista - Massimo Di Stefano"}
+                />
               </div>
             </section>
 
             {/* SEZIONE 5: VISIONE COSMICA */}
             <section className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
               <div className="md:col-span-5 md:order-1 aspect-[4/5] rounded-lg overflow-hidden border border-white/10 shadow-2xl">
-                <img src="/images/bio/massimo-di-stefano-cosmic-1.webp" className="w-full h-full object-cover" alt="Ricerca Cosmica - Massimo Di Stefano" />
+                <img
+                  src="/images/bio/massimo-di-stefano-cosmic-1.webp"
+                  className="w-full h-full object-cover"
+                  alt={en ? "Cosmic research — Massimo Di Stefano" : "Ricerca Cosmica - Massimo Di Stefano"}
+                />
               </div>
               <div className={`md:col-span-7 md:order-2 space-y-6 ${IVORY_CARD}`}>
                 <CardTitle text={t("bio.cosmo.title")} />

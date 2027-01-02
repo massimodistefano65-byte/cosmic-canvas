@@ -87,7 +87,7 @@ interface Props {
 const DisciplinePage = ({ disciplineKey }: Props) => {
   const { t, lang } = useI18n();
   const config = disciplines[disciplineKey];
- useSectionAudio(disciplineKey === "photography" ? "painting" : disciplineKey);
+  useSectionAudio(disciplineKey === "photography" ? "painting" : disciplineKey);
 
   // Blocca il salvataggio durante il ripristino (FIX scroll restoration)
   const isRestoring = useRef(true);
@@ -143,7 +143,12 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
   const [filters, setFilters] = useState<FiltersState>(emptyFilters);
   const [filterOpen, setFilterOpen] = useState(false);
 
-  const isTshirt = config.key === "t-shirt";
+  const en = lang === "en";
+  const activeSeoTitle = en ? seoEn[config.key]?.title ?? config.seoTitle : config.seoTitle;
+  const activeSeoDescription = en ? seoEn[config.key]?.description ?? config.seoDescription : config.seoDescription;
+  const baseGalleryUrl = en
+    ? `https://www.massimodistefano.com/en/${config.key}`
+    : `https://www.massimodistefano.com/${config.key}`;
 
   const filteredArtworks = artworks.filter((a) => {
     if (!matchesQuery(a.title, filters.query)) return false;
@@ -178,9 +183,9 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `${config.seoTitle}`,
-    description: config.seoDescription,
-    url: `https://www.massimodistefano.com/${config.key}`,
+    name: activeSeoTitle,
+    description: activeSeoDescription,
+    url: baseGalleryUrl,
     numberOfItems: artworks.length,
     itemListElement: artworks.map((a, i) => ({
       "@type": "ListItem",
@@ -188,11 +193,11 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
       item: {
         "@type": "VisualArtwork",
         name: a.title,
-        url: `https://www.massimodistefano.com/${config.key}/${a.id}`,
+        url: `${baseGalleryUrl}/${a.id}`,
         image: a.preview ? `https://www.massimodistefano.com${a.preview}` : undefined,
         artist: { "@type": "Person", name: "Massimo Di Stefano" },
         dateCreated: a.year,
-        artMedium: a.technique,
+        artMedium: en && a.techniqueEn?.trim() ? a.techniqueEn.trim() : a.technique,
       },
     })),
   };
@@ -200,8 +205,8 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title={lang === "en" ? seoEn[config.key]?.title ?? config.seoTitle : config.seoTitle}
-        description={lang === "en" ? seoEn[config.key]?.description ?? config.seoDescription : config.seoDescription}
+        title={activeSeoTitle}
+        description={activeSeoDescription}
         canonicalPath={`/${config.key}`}
         jsonLd={jsonLd}
       />
@@ -222,7 +227,7 @@ const DisciplinePage = ({ disciplineKey }: Props) => {
             state={{ section: config.key }}
             onClick={() => window.scrollTo(0, 0)}
             className="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors drop-shadow-[0_0_6px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)]"
-          aria-label={lang === "en" ? `Back to home, ${config.h1} section` : `Torna alla homepage, sezione ${config.h1}`}
+          aria-label={en ? `Back to home, ${config.h1} section` : `Torna alla homepage, sezione ${config.h1}`}
         >
           <ArrowLeft size={20} aria-hidden="true" />
           <span>{t("discipline.back")}</span>
